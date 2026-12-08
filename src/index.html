@@ -435,13 +435,6 @@ function rememberedCount(e,p){
  if(p.setCountConfirmed&&validCount(e.sets.length,e.id))return e.sets.length;
  return validCount(v,e.id)?v:validCount(e.sets.length,e.id)?e.sets.length:recommendedSetCount(e.id)
 }
-function countSetup(p){
- return '<section class="set-setup"><div class="page-kicker">BEFORE YOU TRAIN · '+esc(weekdays[day])+'</div><h1>Set up your workout.</h1><p>'+esc(p.name)+' · '+esc(current())+' · Session '+(p.sessionNumber||1)+'</p><div class="program-banner"><div class="row between"><div><div class="eyebrow">TOTAL WORKING SETS</div><h2 id="setSetupTotal" aria-live="polite">'+p.ex.reduce((n,e)=>n+rememberedCount(e,p),0)+'</h2></div><button type="button" id="defaultSetCounts">Use defaults</button></div><small>Choose how many sets you want for each exercise. '+(p.additionalSession?'Your usual set counts are prefilled. Changes apply to this session only.':'Choices are saved for the next matching workout.')+' Warm-up sets are separate.</small></div><form id="setCountForm">'+p.ex.map((e,i)=>{
- const n=rememberedCount(e,p),recommended=recommendedSetCount(e.id),saved=setCountPrefs()[countContext()]?.[e.id];
- return '<div class="set-setup-row"><div class="grow"><h3>'+esc(E[e.id][0])+'</h3><small>Program: '+recommended+' sets'+(validCount(saved,e.id)?' · Saved: '+saved:'')+'</small></div><div class="count-controls"><button type="button" data-countstep="'+i+',-1" aria-label="Remove one '+esc(E[e.id][0])+' set">−</button><input type="number" inputmode="numeric" aria-label="'+esc(E[e.id][0])+' working sets" name="count_'+i+'" data-setcount="'+i+'" data-defaultcount="'+recommended+'" min="1" max="'+countLimit(e.id)+'" step="1" value="'+n+'" required><button type="button" data-countstep="'+i+',1" aria-label="Add one '+esc(E[e.id][0])+' set">+</button></div></div>'
- }).join('')+'<div class="panel"><h3>Saved automatically</h3><p>Each program and weekday has its own set preferences.'+(mode!=='football'?' Deload weeks remember lighter-week choices separately.':'')+' Use the recommended count or fewer if you are tired, new to lifting, or recovering.</p></div><button class="primary full" type="submit">Save sets & '+(current()>today()?'view workout':'start workout')+' →</button></form></section>'
-}
-function updateCountTotal(){let total=0;for(const input of app.querySelectorAll('[data-setcount]')){let n=Number(input.value);if(Number.isFinite(n)&&n>=1)total+=Math.min(+input.max,Math.floor(n))}let el=$('setSetupTotal');if(el)el.textContent=total}
 function applySetCounts(p,counts){
  if(workoutStarted(p))throw Error('This workout already has logged sets.');
  if(counts.length!==p.ex.length||p.ex.some((e,i)=>!validCount(counts[i],e.id)))throw Error('Choose a valid set count for every exercise.');
@@ -457,35 +450,21 @@ const setSetupWorkouts=workouts;
 workouts=function(){
  if(!account||!S.profile||baselinePage||checkinOpen||formSelected||day>4)return setSetupWorkouts();
  const p=plan(),q=readinessFor(current());
- if(q?.sore==='pain'||!p.ex.length||workoutStarted(p))return setSetupWorkouts();
- if(!p.setCountConfirmed)return countSetup(p);
- const html=setSetupWorkouts();
- return '<div class="row between set-count-summary"><small>'+p.ex.reduce((n,e)=>n+e.sets.length,0)+' working sets planned</small><button type="button" id="editSetCounts">Edit sets</button></div>'+html
+ if(q?.sore!=='pain'&&p.ex.length&&!p.setCountConfirmed&&!workoutStarted(p)){
+  // Load saved counts silently, preserving any existing set values. Never
+  // overwrite preferences or already logged/skipped work during navigation.
+  for(const e of p.ex){
+   const n=rememberedCount(e,p);
+   if(e.sets.length>n)e.sets=e.sets.slice(0,n);
+   else while(e.sets.length<n){
+    const j=e.sets.length,last=e.sets.at(-1),z=rec(e.id,j);
+    e.sets.push(p.additionalSession&&last?{...z,w:last.w,target:last.target,reps:last.target,why:last.why,done:false}:{...z,done:false})
+   }
+  }
+  p.setCountConfirmed=true;focusChoice=null;save()
+ }
+ return setSetupWorkouts()
 };
-app.addEventListener('click',ev=>{
- const b=ev.target.closest('button');if(!b||!account||!S.profile)return;
- if(b.id==='editSetCounts'){
-  ev.preventDefault();ev.stopImmediatePropagation();
-  if(day>4)return;const p=plan();if(workoutStarted(p))return;
-  p.setCountConfirmed=false;save();render();window.scrollTo(0,0);return
- }
- if(b.id==='defaultSetCounts'||b.dataset.countstep){
-  ev.preventDefault();ev.stopImmediatePropagation();
-  if(b.id==='defaultSetCounts'){for(const input of app.querySelectorAll('[data-setcount]'))input.value=input.dataset.defaultcount}
-  else{const [i,delta]=b.dataset.countstep.split(',').map(Number);const input=app.querySelector('[data-setcount="'+i+'"]');if(input)input.value=Math.max(1,Math.min(+input.max,(Math.floor(+input.value)||1)+delta))}
-  updateCountTotal()
- }
-},true);
-app.addEventListener('input',ev=>{if(ev.target.dataset.setcount!==undefined)updateCountTotal()},true);
-app.addEventListener('submit',ev=>{
- if(ev.target.id!=='setCountForm'||!account||!S.profile)return;
- ev.preventDefault();ev.stopImmediatePropagation();
- try{
-  const p=plan(),f=ev.target.elements,counts=p.ex.map((e,i)=>Number(f['count_'+i].value));applySetCounts(p,counts);msg=p.additionalSession?'Extra-session set counts saved.':'Set counts saved for this workout and future matching sessions.';render();window.scrollTo(0,0)
- }catch(e){msg=e.message||'Could not save set counts.';render()}
-},true);
-
-
 /* Allow set counts to be changed directly on the active exercise, without
    erasing completed work or replacing the current set's target reps. */
 function minimumLiveCount(e,j){return Math.max(1,j+1,...e.sets.map((z,k)=>z.done?k+1:0))}
@@ -580,7 +559,7 @@ workouts=function(){
   return '<div class="page-kicker">WORKOUT SAVED</div><h1>'+esc(p.name)+'</h1><p>Your completed sets are saved. This session is closed.</p><button data-tab="progress" class="primary full">View progress</button>'+(canRestartToday()?repeatButton():'')
  }
  let html=restartWorkouts();
- if(p.additionalSession&&!html.includes('setCountForm'))html='<div class="program-session"><div class="eyebrow">TODAY · SESSION '+p.sessionNumber+'</div></div>'+html;
+ if(p.additionalSession)html='<div class="program-session"><div class="eyebrow">TODAY · SESSION '+p.sessionNumber+'</div></div>'+html;
  if(canRestartToday())html+=repeatButton();return html
 };
 const restartHome=home;
