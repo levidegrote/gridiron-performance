@@ -21,6 +21,31 @@ nav button{min-width:0;padding-left:1px;padding-right:1px}nav button span{white-
 /* Gradient finish, scoped to calculator and shared bar illustration. */
 .plate-calc{padding-bottom:16px}.plate-calc h1{margin-bottom:18px}.calc-weight-panel,.calc-bar-panel{padding:16px;border:1px solid #353b36;border-radius:16px;background:linear-gradient(145deg,#222823 0%,#141817 48%,#0e1112 100%);box-shadow:0 10px 24px #0003,inset 0 1px 0 #ffffff08}.calc-weight-panel>label{margin-top:0;color:#d3ddd4}.calc-weight-panel .row{align-items:center;margin:10px 0}.calc-weight-panel .biginput{background:transparent!important;border:0!important;box-shadow:none;font-size:clamp(32px,8vw,48px);font-weight:850;min-width:0;color:#f6faf6}.calc-weight-panel .step{background:linear-gradient(145deg,#353c39,#171c1c)!important;border:1px solid #4a514c;box-shadow:0 4px 12px #0004;border-radius:12px}.calc-weight-panel .step.primary{background:linear-gradient(145deg,#edff9a,#d2ff38 55%,#a6d91e)!important;border:1px solid #d6ff60;color:#111}.calc-bar-panel{margin-top:14px}.calc-bar-panel .eyebrow{margin-bottom:10px;color:#d2ff38}.calc-bar-panel input{background:linear-gradient(135deg,#252c29,#141817);border:1px solid #414b42;border-radius:10px}.calc-bar-panel .plate-bar-options button{background:linear-gradient(145deg,#303732,#171d1a);border:1px solid #414a42;border-radius:10px}.calc-bar-panel .plate-bar-options button.active{background:linear-gradient(145deg,#e7ff86,#c7f832 65%,#a9d928);color:#101510;border-color:#d2ff38}.plate-graphic{background:radial-gradient(ellipse at 50% 18%,#26302b 0%,#171d1b 48%,#0d1011 90%);border:1px solid #3b4640;border-radius:16px;box-shadow:inset 0 1px 0 #ffffff0d,0 6px 18px #0003}.plate-tokens .plate-token{background-image:linear-gradient(145deg,#ffffff35,#ffffff00 40%,#00000035)!important;box-shadow:0 2px 5px #0005}.plate-calc .plate-graphic{margin:14px 0;padding:16px 10px}.plate-calc .plate-graphic .plate-number{display:none}.plate-calc .plate-description{margin-top:0}.plate-calc .plate-graphic svg{filter:drop-shadow(0 4px 5px #0007)}.plate-calc small{line-height:1.5}.plate-calc .calc-bar-panel>small{display:block;margin-top:8px}
 
+
+/* Global opaque gradient finish. Preserve layout, contrast and existing controls. */
+:root{--gradient-lime:linear-gradient(145deg,#efffa2 0%,#d2ff38 48%,#a7d721 100%);--gradient-surface:linear-gradient(145deg,#252c28 0%,#191e1c 43%,#111416 100%);--gradient-control:linear-gradient(145deg,#303633 0%,#212624 50%,#181b1d 100%);--gradient-dark:linear-gradient(160deg,#191e1c 0%,#101314 55%,#090b0c 100%)}
+html,body{background:#090b0c}body{background:radial-gradient(ellipse at 50% 0%,#252f24 0%,#151a18 28%,#0c0f10 62%,#090b0c 100%);background-attachment:fixed}
+.brandmark,.elite-hero{background:var(--gradient-lime);color:#111600}
+button:not(.textlink):not([data-tab]):not(.primary):not(.active):not(.selected-program):not(.plate-size):not(.header-share):not(.header-program):not(.account-chip),.plate-calc .calc-bar-panel .plate-bar-options button:not(.active){background:var(--gradient-control);border-color:#414a43}
+button.primary,button.active:not([data-tab]),.program-option.selected-program{background:var(--gradient-lime);color:#111600;border-color:#d2ff38}
+button.step:not(.primary){background:var(--gradient-control);border-color:#414a43}
+button:disabled{cursor:not-allowed}
+button.textlink{background:transparent;border-color:transparent}
+input:not(.biginput):not([type=checkbox]):not([type=radio]),select,textarea{background:var(--gradient-control);border-color:#414a43}
+input.biginput{background:transparent}
+.program-banner,.program-session,.elite-metrics,.elite-profile,.platebox,.elite-settings-row,.panel,.muscle-entry,.plate-calc-entry{background:var(--gradient-surface);border:1px solid #323a34;border-radius:12px;box-shadow:inset 0 1px 0 #ffffff08}
+.panel,.elite-settings-row,.elite-profile,.muscle-entry,.plate-calc-entry{padding:14px 12px;margin:10px 0}
+.panel.focus{padding:16px 12px}
+.elite-metrics{padding:10px 0}
+.elite-schedule-row,.program-option:not(.selected-program),.elite-day,.calendar button:not(.selected){background:var(--gradient-control);border-color:#333c35}
+.elite-day.today,.calendar button.selected{background:var(--gradient-lime);color:#101510;border-color:#d2ff38}
+.elite-day.today small,.elite-day.today .week-day-type,.calendar button.selected small,.calendar button.selected .calendar-day-type{color:#1c2905}
+nav{background:linear-gradient(160deg,#202720,#111613 48%,#0b0e0f);border-top:1px solid #3c463b;backdrop-filter:none}
+nav button,nav button.active{background:transparent;border:0}
+.plate-graphic .loaded-plate{opacity:1;fill-opacity:1}
+.plate-graphic .plate-token{opacity:1}
+@media(max-width:380px){.panel.focus{padding:12px 8px}.elite-settings-row,.panel{padding-left:10px;padding-right:10px}}
+
 </style></head><body><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
 window.addEventListener("error",function(e){var a=document.getElementById("app"); if(a && !a.querySelector("form")){var p=document.createElement("p");p.textContent="App error: "+e.message;a.appendChild(p);}});
 'use strict';
@@ -1078,7 +1103,8 @@ function actualWorkoutStack(z,b){
 function plateTotal(bar,ps){return Number(bar)+2*ps.reduce((s,v)=>s+v,0)}
 function barGraphic(weight,bar,stack=null){
  const ps=stack===null?plateStack(weight,bar):stack,valid=ps!==null&&stackWidth(ps)<=sleeveInches,shown=valid?[...ps].sort((a,b)=>b-a):[];
- const gradientDefs='<defs>'+plateValues.map(v=>'<linearGradient id="plateShade'+String(v).replace(".","_")+'" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="'+plateColors[v]+'"/><stop offset="35%" stop-color="'+plateColors[v]+'" stop-opacity=".78"/><stop offset="100%" stop-color="'+plateColors[v]+'"/></linearGradient>').join('')+'<linearGradient id="steelShade" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#cbd3d7"/><stop offset="45%" stop-color="#7c888e"/><stop offset="60%" stop-color="#aab4b9"/><stop offset="100%" stop-color="#465158"/></linearGradient></defs>';
+ const plateShades={2.5:['#42474b','#292e32','#101315'],5:['#42474b','#292e32','#101315'],10:['#58ca83','#28a967','#126039'],25:['#ffe68a','#f4cd35','#b08a13'],45:['#ff777b','#e43b42','#a71d2a']};
+ const gradientDefs='<defs>'+plateValues.map(v=>'<linearGradient id="plateShade'+String(v).replace(".","_")+'" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="'+plateShades[v][0]+'"/><stop offset="45%" stop-color="'+plateShades[v][1]+'"/><stop offset="100%" stop-color="'+plateShades[v][2]+'"/></linearGradient>').join('')+'<linearGradient id="steelShade" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#cbd3d7"/><stop offset="45%" stop-color="#7c888e"/><stop offset="60%" stop-color="#aab4b9"/><stop offset="100%" stop-color="#465158"/></linearGradient></defs>';
  const scale=28,heights={45:216,25:216,10:216,5:118,2.5:118};
  const rects=shown.map((v,i)=>{
   const height=heights[v],x=50+stackWidth(shown.slice(0,i))*scale,pw=plateWidths[v]*scale-1.3,y=(248-height)/2;
