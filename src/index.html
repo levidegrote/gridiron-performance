@@ -686,7 +686,7 @@ function actualBar(id,w){
  if(kind==='trap')return 45;
  if(Number.isFinite(w)&&w>=45)return 45;
  if(Number.isFinite(w)&&w>0&&w<45)return 15;
- return S.profile?.age>=18&&S.config?.experience==='intermediate'?45:15
+ return 45
 }
 function startingEquipmentLoad(id){
  if(!S.profile||S.profile.age<13||E[id][6]||['split','calf','land'].includes(id))return 0;
