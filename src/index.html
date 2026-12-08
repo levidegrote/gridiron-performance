@@ -1302,11 +1302,11 @@ applyLink=function(e,j,w){
  delete z.loadedPlates;widthCheckedLink(e,j,w)
 };
 
-function barPathLink(){return '<a class="barpath-link" href="./bar-path.html">Lift analysis · Body + bar tracking ↗</a>'}
+function barPathLink(){return '<a class="barpath-link" href="./bar-path.html?v=20261208-camera2">Lift analysis · Body + bar tracking ↗</a>'}
 // The Track tab is the dedicated analysis entry; no duplicate links on Log or Calculator.
 app.addEventListener('click',ev=>{
  const b=ev.target.closest('button[data-tab="barpath"]');if(!b)return;
- ev.preventDefault();ev.stopImmediatePropagation();save();window.location.href='./bar-path.html';
+ ev.preventDefault();ev.stopImmediatePropagation();save();window.location.href='./bar-path.html?v=20261208-camera2';
 },true);
 function applyLandingTab(){const t=String(window.location?.hash||'').slice(1);if(['home','workouts','schedule','progress','calculator','profile'].includes(t))tab=t}
 const tidySettings=profile;
