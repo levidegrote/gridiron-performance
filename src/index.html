@@ -495,19 +495,19 @@ app.addEventListener('change',ev=>{if(ev.target.dataset.livecount!==undefined){e
 
 
 /* Difficulty-based progression, with loading and recovery safeguards. */
-const difficultyIncrease=[10,10,10,10,10,5,2.5,0];
+const difficultyIncrease=[10,10,10,10,10,10,5,2.5];
 function effortAdjustment(e,x,r,context={}){
  const w=Math.max(0,Number(x.w)||0),age=Number(S.profile?.age)||0,step=loadStep(e.id);
  const noAuto=!!E[e.id][6],missed=Number(x.reps)<Number(x.target),deload=context.deload??(mode!=='football'&&[4,8].includes(cycleWeek())),q=context.readiness??readinessFor(current());
  if(noAuto)return {delta:0,reason:'Technique-focused exercise — no automatic weight change'};
- if(r===9||r===10){
-  return {delta:-Math.min(w,r===10?5:2.5),reason:'Difficulty '+r+' — reduce load'}
+ if(r===10){
+  return {delta:-Math.min(w,barKind(e.id)?5:2.5),reason:'Difficulty 10 — reduce load'}
  }
  if(missed||(deload&&r>=8)){
   const drop=Math.min(w,Math.max(.25,Math.floor(Math.min(step,w*.05)*4)/4));
   return {delta:-drop,reason:missed?'Missed reps — reduce load':'Deload week — reduce load'}
  }
- if(r===7||r===8)return {delta:0,reason:'Difficulty '+r+' — maintain weight'};
+ if(r===8||r===9)return {delta:0,reason:'Difficulty '+r+' — maintain weight'};
  if(!Number.isInteger(r)||r<0||r>7)return {delta:0,reason:'Maintain weight'};
  if(!w||age<13)return {delta:0,reason:'Start with a comfortable supervised technique load'};
  if(deload||caution(q))return {delta:0,reason:deload?'Deload week — maintain a lighter load':'Recovery check-in — no increase today'};
@@ -825,7 +825,7 @@ function learnedSetRecommendation(id,j,d,base){
  if(barKind(id)&&next>0){const min=actualBar(id,w);if(w>=min)next=Math.max(min,next);else if(next<min)next=0}
  next=Math.max(0,Math.floor(next*4)/4);
  const label=rating==null?'unrated':'difficulty '+rating;
- return {...base,w:next,why:'Last set '+prev.set+': '+w+' lb × '+prev.reps+' ('+label+'). '+reason+'.',learnedFrom:prev.session+':'+prev.set+':'+prev.stamp+':effort-v3'}
+ return {...base,w:next,why:'Last set '+prev.set+': '+w+' lb × '+prev.reps+' ('+label+'). '+reason+'.',learnedFrom:prev.session+':'+prev.set+':'+prev.stamp+':effort-v4'}
 }
 const learningRec=rec;
 rec=function(id,j,d=current()){return learnedSetRecommendation(id,j,d,learningRec(id,j,d))};
