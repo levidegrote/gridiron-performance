@@ -847,7 +847,8 @@ function selectEquipmentBar(w){
  const old=actualBar(e.id,e.sets[j].w);barPrefs()[kind]=w;barWeight=w;
  // Selecting an actual bar updates empty-bar recommendations, not logged sets.
  for(let k=j;k<e.sets.length;k++){const z=e.sets[k];if(z.done)continue;
-  if(z.w===old||z.w===0||z.w<w){z.w=w;z.why='Selected empty bar. Confirm you can lift it with good technique; choose a lighter bar if needed.'}
+  if(z.w===old||z.w===0||z.w<w){z.w=w;delete z.loadedPlates;z.why='Selected empty bar. Confirm you can lift it with good technique; choose a lighter bar if needed.'}
+  else if(!plateStack(z.w,w)){z.w=fittedBarLoad(z.w,w)||w;delete z.loadedPlates;z.why='Selected empty bar — load adjusted to fit its sleeve.'}
  }
  save()
 }
@@ -1140,7 +1141,10 @@ function calendarTraining(d){
  const i=(parse(d).getDay()+6)%7;return i<5&&!!S.schedule[i]?.ex.length
 }
 /* Shared barbell renderer and independent plate calculator. */
-const sleeveInches=14,plateWidths={2.5:.75,5:1,10:1,25:1.5,45:2};
+const sleeveInches=14;
+function sleeveForBar(bar){return Number(bar)===15?12:14}
+function maxBarLoad(bar){return Number(bar)+2*Math.floor(sleeveForBar(bar)/2)*45}
+const plateWidths={2.5:.75,5:1,10:1,25:1.5,45:2};
 const plateValues=[2.5,5,10,25,45],plateColors={2.5:'#292e32',5:'#292e32',10:'#28a967',25:'#f4cd35',45:'#e43b42'},plateText={2.5:'#fff',5:'#fff',10:'#fff',25:'#15191a',45:'#fff'};
 let plateCalcOpen=false,calcBar=45,calcPlates=[],calcRemove=false,workoutPlateRemove=false;
 function stackWidth(ps){return ps.reduce((n,v)=>n+plateWidths[v],0)}
@@ -1158,22 +1162,22 @@ const fittingStacks=(()=>{
 function plateStack(weight,bar){
  const units=(Number(weight)-Number(bar))/5;
  if(!Number.isFinite(units)||units<0||Math.abs(units-Math.round(units))>1e-7)return null;
- const fit=fittingStacks[Math.round(units)];return fit?[...fit.plates].sort((a,b)=>b-a):null
+ const fit=fittingStacks[Math.round(units)];return fit&&fit.width<=sleeveForBar(bar)?[...fit.plates].sort((a,b)=>b-a):null
 }
 function fittedBarLoad(weight,bar){
  if(weight<bar)return 0;
  let n=Math.min(fittingStacks.length-1,Math.floor((weight-bar+1e-8)/5));
- while(n>0&&!fittingStacks[n])n--;
+ while(n>0&&(!fittingStacks[n]||fittingStacks[n].width>sleeveForBar(bar)))n--;
  return Math.round((bar+5*n)*100)/100
 }
 function actualWorkoutStack(z,b){
  const ps=z?.loadedPlates;
- if(Array.isArray(ps)&&ps.every(v=>plateValues.includes(v))&&stackWidth(ps)<=sleeveInches&&Math.abs(plateTotal(b,ps)-z.w)<1e-7)return [...ps];
+ if(Array.isArray(ps)&&ps.every(v=>plateValues.includes(v))&&stackWidth(ps)<=sleeveForBar(b)&&Math.abs(plateTotal(b,ps)-z.w)<1e-7)return [...ps];
  return plateStack(z.w,b)
 }
 function plateTotal(bar,ps){return Number(bar)+2*ps.reduce((s,v)=>s+v,0)}
 function barGraphic(weight,bar,stack=null){
- const ps=stack===null?plateStack(weight,bar):stack,valid=ps!==null&&stackWidth(ps)<=sleeveInches,shown=valid?[...ps].sort((a,b)=>b-a):[];
+ const ps=stack===null?plateStack(weight,bar):stack,valid=ps!==null&&stackWidth(ps)<=sleeveForBar(bar),shown=valid?[...ps].sort((a,b)=>b-a):[];
  const plateShades={2.5:['#42474b','#292e32','#101315'],5:['#42474b','#292e32','#101315'],10:['#58ca83','#28a967','#126039'],25:['#ffe68a','#f4cd35','#b08a13'],45:['#ff777b','#e43b42','#a71d2a']};
  const gradientDefs='<defs>'+plateValues.map(v=>'<linearGradient id="plateShade'+String(v).replace(".","_")+'" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="'+plateShades[v][0]+'"/><stop offset="45%" stop-color="'+plateShades[v][1]+'"/><stop offset="100%" stop-color="'+plateShades[v][2]+'"/></linearGradient>').join('')+'<linearGradient id="steelShade" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#cbd3d7"/><stop offset="45%" stop-color="#7c888e"/><stop offset="60%" stop-color="#aab4b9"/><stop offset="100%" stop-color="#465158"/></linearGradient><linearGradient id="clampBody" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#51575a"/><stop offset="28%" stop-color="#22272a"/><stop offset="65%" stop-color="#101214"/><stop offset="100%" stop-color="#303638"/></linearGradient><linearGradient id="clampLever" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#676d70"/><stop offset="35%" stop-color="#34393c"/><stop offset="100%" stop-color="#101214"/></linearGradient></defs>';
  const scale=28,heights={45:216,25:216,10:216,5:118,2.5:118};
@@ -1183,32 +1187,41 @@ function barGraphic(weight,bar,stack=null){
  }).join('');
  const used=stackWidth(shown),end=50+used*scale;
  const collar=shown.length?'<g class="quick-release-clamp" transform="translate('+end+' 0)" role="img" aria-label="Black quick-release barbell clamp"><title>Black quick-release clamp</title><path d="M3 92 Q0 95 0 104 V143 Q0 151 5 154 L22 154 Q27 151 27 144 V104 Q27 97 22 94 L18 94 18 90Z" fill="url(#clampBody)" stroke="#080a0b" stroke-width="1.5"/><path d="M4 100 L4 146 M8 99 L8 149 M22 102 L22 146" fill="none" stroke="#62686b" stroke-width="1.5"/><rect x="10" y="105" width="9" height="38" rx="2" fill="#111416" stroke="#3d4447"/><path d="M5 93 L5 85 Q6 80 11 80 L24 82 Q29 84 28 89 L25 97 10 97Z" fill="url(#clampLever)" stroke="#090b0c" stroke-width="1.2"/><path d="M10 85 L24 87 M10 89 L23 91" stroke="#92989b" stroke-width="1.4" stroke-linecap="round"/><circle cx="22" cy="99" r="2.8" fill="#82898d" stroke="#171b1d"/><path d="M7 151 H20" stroke="#747a7d" stroke-width="1.4" stroke-linecap="round"/></g>':'';
- return '<div class="plate-graphic"><svg viewBox="0 0 480 248" role="img" aria-label="One side of a '+weight+' pound balanced barbell">'+gradientDefs+'<rect x="0" y="115" width="50" height="18" rx="2" fill="url(#steelShade)"/><rect x="50" y="109" width="424" height="30" rx="4" fill="url(#steelShade)" stroke="#606b70"/><rect x="27" y="94" width="23" height="60" rx="3" fill="#788388" stroke="#424b4e"/>'+rects+collar+'</svg><div class="plate-number">'+Number(weight).toLocaleString()+' <span style="font-size:15px;color:var(--muted)">lb</span></div>'+(valid?'':'<div class="plate-description">Weight cannot fit on the 14-inch sleeve with these plates</div>')+'<div class="eyebrow" style="text-align:center">PLATES PER SIDE</div><div class="plate-tokens">'+(valid?(shown.map(v=>'<span class="plate-token" style="background:'+plateColors[v]+';color:'+plateText[v]+'">'+v+'</span>').join('')||'<small>Empty bar</small>'):'<small>Adjust the weight or bar selection</small>')+'</div>'+(valid?'':'<small style="display:block;text-align:center">Adjust the load to fit the sleeve</small>')+'</div>'
+ return '<div class="plate-graphic"><svg viewBox="0 0 480 248" role="img" aria-label="One side of a '+weight+' pound balanced barbell">'+gradientDefs+'<rect x="0" y="115" width="50" height="18" rx="2" fill="url(#steelShade)"/><rect x="50" y="109" width="'+(sleeveForBar(bar)*scale+32)+'" height="30" rx="4" fill="url(#steelShade)" stroke="#606b70"/><rect x="27" y="94" width="23" height="60" rx="3" fill="#788388" stroke="#424b4e"/>'+rects+collar+'</svg><div class="plate-number">'+Number(weight).toLocaleString()+' <span style="font-size:15px;color:var(--muted)">lb</span></div>'+(valid?'':'<div class="plate-description">Weight cannot fit on the '+sleeveForBar(bar)+'-inch sleeve with these plates</div>')+'<div class="eyebrow" style="text-align:center">PLATES PER SIDE</div><div class="plate-tokens">'+(valid?(shown.map(v=>'<span class="plate-token" style="background:'+plateColors[v]+';color:'+plateText[v]+'">'+v+'</span>').join('')||'<small>Empty bar</small>'):'<small>Adjust the weight or bar selection</small>')+'</div>'+(valid?'':'<small style="display:block;text-align:center">Adjust the load to fit the sleeve</small>')+'</div>'
 }
 platesMarkup=function(weight,bar,stack=null){return barGraphic(weight,bar,stack)};
 function plateButtons(where){
  const remove=where==='calc'?calcRemove:workoutPlateRemove;
  return '<div class="plate-picker"><div class="eyebrow">TAP A PLATE · EACH SIDE</div><div class="plate-tools"><button type="button" data-plate-mode="'+where+',add" class="'+(!remove?'active':'')+'">+ Add</button><button type="button" data-plate-mode="'+where+',remove" class="'+(remove?'active':'')+'">− Remove</button><button type="button" data-plate-clear="'+where+'">Clear plates</button></div><div class="plate-buttons">'+plateValues.map(v=>'<button type="button" class="plate-size" data-plate-pick="'+where+','+v+'" aria-label="'+(remove?'Remove ':'Add ')+v+' lb per side" style="background:'+plateColors[v]+';color:'+plateText[v]+'">'+(remove?'−':'+')+v+'<small>LB · '+plateWidths[v]+' in</small></button>').join('')+'</div></div>'
 }
+function selectCalculatorBar(b){
+ if(!Number.isFinite(b)||b<1||b>150)return false;
+ calcBar=b;msg='';
+ if(stackWidth(calcPlates)>sleeveForBar(b)){
+  const target=fittedBarLoad(plateTotal(b,calcPlates),b);
+  calcPlates=plateStack(target,b)||[];msg='Load adjusted to fit the '+sleeveForBar(b)+'-inch sleeve.';
+ }
+ return true
+}
 function calculatorWeightControls(){
  const w=plateTotal(calcBar,calcPlates);
- return '<label for="calcTotalWeight">TOTAL BARBELL WEIGHT (LB)</label><div class="row"><button type="button" class="step" data-calc-step="-5" aria-label="Decrease total weight by 5 pounds" '+(w<=calcBar?'disabled':'')+'>−</button><input class="biginput grow" id="calcTotalWeight" aria-label="Total barbell weight in pounds" type="number" min="'+calcBar+'" max="'+(calcBar+630)+'" step="5" value="'+w+'"><button type="button" class="step primary" data-calc-step="5" aria-label="Increase total weight by 5 pounds" '+(w>=calcBar+630?'disabled':'')+'>+</button></div><small>Tap ±2.5 lb per side (±5 lb total) · or type your own weight.</small><div id="calcWeightStatus" class="calc-status" role="status"></div>'
+ return '<label for="calcTotalWeight">TOTAL BARBELL WEIGHT (LB)</label><div class="row"><button type="button" class="step" data-calc-step="-5" aria-label="Decrease total weight by 5 pounds" '+(w<=calcBar?'disabled':'')+'>−</button><input class="biginput grow" id="calcTotalWeight" aria-label="Total barbell weight in pounds" type="number" min="'+calcBar+'" max="'+(maxBarLoad(calcBar))+'" step="5" value="'+w+'"><button type="button" class="step primary" data-calc-step="5" aria-label="Increase total weight by 5 pounds" '+(w>=maxBarLoad(calcBar)?'disabled':'')+'>+</button></div><small>Tap ±2.5 lb per side (±5 lb total) · or type your own weight.</small><div id="calcWeightStatus" class="calc-status" role="status"></div>'
 }
 function setCalculatorWeight(w){
  w=Number(w);if(!Number.isFinite(w)||w<calcBar){msg='Enter a weight at least as heavy as the empty bar.';return false}
- const ps=plateStack(w,calcBar);if(!ps){msg='That weight cannot be balanced with the available plates on a 14-inch sleeve.';return false}
+ const ps=plateStack(w,calcBar);if(!ps){msg='That weight cannot be balanced with the available plates on a '+sleeveForBar(calcBar)+'-inch sleeve.';return false}
  calcPlates=ps;msg='';return true
 }
 function stepCalculatorWeight(delta){
  const w=plateTotal(calcBar,calcPlates),step=delta<0?-5:5;
- for(let n=w+step;n>=calcBar&&n<=calcBar+630;n+=step){if(plateStack(n,calcBar)){return setCalculatorWeight(n)}}
+ for(let n=w+step;n>=calcBar&&n<=maxBarLoad(calcBar);n+=step){if(plateStack(n,calcBar)){return setCalculatorWeight(n)}}
  msg=delta<0?'Already at the empty bar weight.':'No heavier load fits the sleeve.';return false
 }
 function plateCalcPage(){
  return '<section class="plate-calc"><div class="page-kicker">TRAINING TOOL</div><h1>Plate calculator.</h1><div class="calc-weight-panel">'+calculatorWeightControls()+'</div>'+barGraphic(plateTotal(calcBar,calcPlates),calcBar,calcPlates)+'<div class="calc-bar-panel"><div class="eyebrow">BAR SETTINGS</div><label>Empty bar</label><div class="plate-bar-options">'+[15,45].map(v=>'<button type="button" data-calc-bar="'+v+'" class="'+(calcBar===v?'active':'')+'">'+v+' lb bar</button>').join('')+'</div><label for="calcBarCustom">Other bar weight (lb)</label><input id="calcBarCustom" type="number" min="1" max="150" step=".5" value="'+calcBar+'"><small>Verify the actual bar weight. Total includes both sides.</small></div></section>'
 }
 function plateCalcEntry(){return '<div class="plate-calc-entry"><h3>Plate calculator</h3><p>Build a balanced barbell load with colored plates.</p><button type="button" id="openPlateCalc" class="full">Open plate calculator →</button></div>'}
-function calculatorPick(v){if(!plateValues.includes(v))return;if(calcRemove){const i=calcPlates.lastIndexOf(v);if(i>=0)calcPlates.splice(i,1)}else if(stackWidth(calcPlates)+plateWidths[v]<=sleeveInches){calcPlates.push(v);msg=''}else msg='Sleeve full: this plate would exceed 14 inches per side.'}
+function calculatorPick(v){if(!plateValues.includes(v))return;if(calcRemove){const i=calcPlates.lastIndexOf(v);if(i>=0)calcPlates.splice(i,1)}else if(stackWidth(calcPlates)+plateWidths[v]<=sleeveForBar(calcBar)){calcPlates.push(v);msg=''}else msg='Sleeve full: this plate would exceed '+sleeveForBar(calcBar)+' inches per side.'}
 function workoutPlatePick(v,clear=false){
  if(tab!=='workouts'||day>4||current()>today()||readinessFor(current())?.sore==='pain')return false;
  const p=plan(),a=activeSet(p);if(!a||p.finished)return false;const [i,j]=a,e=p.ex[i],z=e.sets[j];if(!barKind(e.id))return false;
@@ -1217,7 +1230,7 @@ function workoutPlatePick(v,clear=false){
  if(!ps){msg='Choose a balanced load or clear plates first.';return false}
  if(!clear){
   if(workoutPlateRemove){const k=ps.lastIndexOf(v);if(k<0){msg='That plate is not loaded.';return false}ps.splice(k,1)}
-  else{if(stackWidth(ps)+plateWidths[v]>sleeveInches){msg='Sleeve full: this plate would exceed 14 inches per side.';return false}ps.push(v)}
+  else{if(stackWidth(ps)+plateWidths[v]>sleeveForBar(b)){msg='Sleeve full: this plate would exceed '+sleeveForBar(b)+' inches per side.';return false}ps.push(v)}
  }
  applyLink(e,j,plateTotal(b,ps));z.loadedPlates=ps;msg='';save();return true
 }
@@ -1229,14 +1242,14 @@ app.addEventListener('click',ev=>{
  ev.preventDefault();ev.stopImmediatePropagation();
  if(b.id==='openPlateCalc'){plateCalcOpen=true;tab='calculator';window.scrollTo(0,0)}
  else if(b.id==='closePlateCalc'){plateCalcOpen=false;tab='profile';window.scrollTo(0,0)}
- else if(b.dataset.calcBar!==undefined&&tab==='calculator'){calcBar=Number(b.dataset.calcBar);msg=''}
+ else if(b.dataset.calcBar!==undefined&&tab==='calculator')selectCalculatorBar(Number(b.dataset.calcBar));
  else if(b.dataset.calcStep!==undefined&&tab==='calculator')stepCalculatorWeight(Number(b.dataset.calcStep));
  else if(b.dataset.plateMode){const [where,m]=b.dataset.plateMode.split(',');if(where==='calc')calcRemove=m==='remove';else workoutPlateRemove=m==='remove'}
  else if(b.dataset.platePick){const [where,v]=b.dataset.platePick.split(',');if(where==='calc'&&tab==='calculator')calculatorPick(Number(v));else if(where==='workout')workoutPlatePick(Number(v))}
  else if(b.dataset.plateClear){if(b.dataset.plateClear==='calc'&&tab==='calculator')calcPlates=[];else if(b.dataset.plateClear==='workout')workoutPlatePick(0,true)}
  render()
 },true);
-app.addEventListener('change',ev=>{if(ev.target.id==='calcTotalWeight'&&tab==='calculator'){ev.stopImmediatePropagation();setCalculatorWeight(ev.target.value);const w=plateTotal(calcBar,calcPlates);ev.target.value=w;const graph=app.querySelector('.plate-calc .plate-graphic');if(graph)graph.outerHTML=barGraphic(w,calcBar,calcPlates);const minus=app.querySelector('[data-calc-step="-5"]'),plus=app.querySelector('[data-calc-step="5"]');if(minus)minus.disabled=w<=calcBar;if(plus)plus.disabled=w>=calcBar+630;const status=$('calcWeightStatus');if(status)status.textContent=msg;return}if(ev.target.id==='calcBarCustom'&&tab==='calculator'){ev.stopImmediatePropagation();const n=Number(ev.target.value);if(n>=1&&n<=150)calcBar=n;render()}},true);
+app.addEventListener('change',ev=>{if(ev.target.id==='calcTotalWeight'&&tab==='calculator'){ev.stopImmediatePropagation();setCalculatorWeight(ev.target.value);const w=plateTotal(calcBar,calcPlates);ev.target.value=w;const graph=app.querySelector('.plate-calc .plate-graphic');if(graph)graph.outerHTML=barGraphic(w,calcBar,calcPlates);const minus=app.querySelector('[data-calc-step="-5"]'),plus=app.querySelector('[data-calc-step="5"]');if(minus)minus.disabled=w<=calcBar;if(plus)plus.disabled=w>=maxBarLoad(calcBar);const status=$('calcWeightStatus');if(status)status.textContent=msg;return}if(ev.target.id==='calcBarCustom'&&tab==='calculator'){ev.stopImmediatePropagation();const n=Number(ev.target.value);if(n>=1&&n<=150)selectCalculatorBar(n);render()}},true);
 
 
 // Enforce capacity for typed weights and manual step buttons, while leaving
@@ -1246,7 +1259,7 @@ applyLink=function(e,j,w){
  const z=e.sets[j];if(!z||z.done)return;
  if(barKind(e.id)&&w>0){
   const b=actualBar(e.id,z.w||w);
-  if(!plateStack(w,b)){msg='That weight cannot be loaded with the available plates on a 14-inch sleeve.';return}
+  if(!plateStack(w,b)){msg='That weight cannot be loaded with the available plates on a '+sleeveForBar(b)+'-inch sleeve.';return}
  }
  delete z.loadedPlates;widthCheckedLink(e,j,w)
 };
