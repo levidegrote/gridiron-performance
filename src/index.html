@@ -545,8 +545,8 @@ function restartToday(){
  const n=Math.max(1,...S.completedSessions[d].map(p=>Number(p.sessionNumber)||1))+1;
  const ex=S.schedule[day].ex.map(id=>{
   const base=make(id),previous=old.ex.find(e=>e.id===id),logged=previous?.sets.filter(z=>z.done)||[];
-  const last=logged.at(-1),first=base.sets[0]||rec(id,0),w=last?Math.min(Number(first.w)||0,Math.floor(Math.max(0,Number(last.w)||0)*.85*4)/4):Math.floor(Math.max(0,Number(first.w)||0)*.85*4)/4;
-  const count=setCountPrefs()[countContext()]?.[id],n=validCount(count,id)?count:recommendedSetCount(id);return {...base,sets:Array.from({length:n},(_,j)=>({...rec(id,j),w:achievableLoad(id,w,first.w),why:'Additional session: start light and stop if technique or recovery suffers.',done:false}))}
+  const first=base.sets[0]||rec(id,0),previousStart=previous?.sets[0],w=previousStart?.done?Math.max(0,Number(previousStart.w)||0):Math.max(0,Number(first.w)||0);
+  const count=setCountPrefs()[countContext()]?.[id],n=validCount(count,id)?count:recommendedSetCount(id);return {...base,sets:Array.from({length:n},(_,j)=>({...rec(id,j),w:achievableLoad(id,w,first.w),why:'Additional session: repeat the previous starting weight only if recovered. Stop if technique or recovery suffers.',done:false}))}
  });
  S.plans[d]={name:S.schedule[day].name,session:d+'-repeat-'+Date.now()+'-'+n,ex,finished:false,additionalSession:true,sessionNumber:n,setCountConfirmed:false};
  focusChoice=null;restEnd=0;pending=null;score=null;tab='workouts';msg='Session '+n+' ready. Your earlier logged sets are preserved. Keep extra training light.';save();return S.plans[d]
@@ -800,7 +800,7 @@ function matchingPreviousSet(id,j,d){
  const regular=mode==='football'?all:all.filter(x=>![4,8].includes(cycleWeek(x.date)));
  const source=regular.length?regular:all;
  // Prefer the same set number, even if the last session skipped that set.
- return source.filter(x=>Number(x.set)===j+1).at(-1)||source.at(-1)
+ return source.filter(x=>Number(x.set)===j+1).at(-1)||(j===0?null:source.at(-1))
 }
 function learnedSetRecommendation(id,j,d,base){
  if(!S.profile||S.profile.age<13||E[id][6])return base;
@@ -815,6 +815,7 @@ function learnedSetRecommendation(id,j,d,base){
   delta=a.delta;reason=a.reason
  }
  // A longer rep prescription, deload, or poor previous recovery is not a reason to increase.
+ if(j===0){delta=0;reason='Repeat your previous starting weight'}
  if(target>oldTarget||deload||caution(readinessFor(prev.date)))delta=Math.min(0,delta);
  let next=Math.max(0,w+delta);
  if(deload){next=Math.min(next,w*.85);reason='Deload — use lighter working weight'}
@@ -824,7 +825,7 @@ function learnedSetRecommendation(id,j,d,base){
  if(barKind(id)&&next>0){const min=actualBar(id,w);if(w>=min)next=Math.max(min,next);else if(next<min)next=0}
  next=Math.max(0,Math.floor(next*4)/4);
  const label=rating==null?'unrated':'difficulty '+rating;
- return {...base,w:next,why:'Last set '+prev.set+': '+w+' lb × '+prev.reps+' ('+label+'). '+reason+'.',learnedFrom:prev.session+':'+prev.set+':'+prev.stamp+':effort-v7'}
+ return {...base,w:next,why:'Last set '+prev.set+': '+w+' lb × '+prev.reps+' ('+label+'). '+reason+'.',learnedFrom:prev.session+':'+prev.set+':'+prev.stamp+':effort-v8'}
 }
 const learningRec=rec;
 rec=function(id,j,d=current()){return learnedSetRecommendation(id,j,d,learningRec(id,j,d))};
