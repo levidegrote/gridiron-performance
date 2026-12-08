@@ -98,6 +98,19 @@ nav{width:min(calc(100% - 20px),680px);bottom:max(10px,env(safe-area-inset-botto
 @media(max-width:400px){main{padding:14px 12px calc(108px + env(safe-area-inset-bottom))}.panel,.elite-settings-row{padding:13px 10px}.calendar{gap:3px}.calendar button{min-height:58px;font-size:14px}.calendar button small{font-size:9px}.calendar .calendar-day-type{font-size:8px}nav{width:calc(100% - 12px);padding:5px 3px;gap:0}nav button{min-height:54px}nav button span{font-size:9px!important}}
 @media(prefers-reduced-transparency:reduce){nav{background:#202c25}}
 
+
+/* Keep selected-program text readable against bright lime and center metric labels. */
+.program-option.selected-program b,.program-option.selected-program .program-num,.program-option.selected-program>span:last-child{color:#142000}
+.program-option.selected-program small{color:#34430b;font-weight:550}
+.program-option:not(.selected-program) b{color:#f5faf6}
+.program-option:not(.selected-program) small{color:#c2cdc5}
+.program-option .grow{flex:1;min-width:0}
+.elite-metrics{padding:12px 8px;align-items:stretch}
+.elite-metrics>div,.elite-metrics>div:first-child{padding:5px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}
+.elite-metrics .stat{color:#f7faf8;line-height:1.15;letter-spacing:-.7px}
+.elite-metrics .statlabel{color:#c0ccc3;font-size:11px;line-height:1.3;letter-spacing:.6px;font-weight:700}
+@media(max-width:380px){.elite-metrics>div,.elite-metrics>div:first-child{padding:4px 5px}.elite-metrics .statlabel{font-size:10px;letter-spacing:.2px}}
+
 </style></head><body><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
 window.addEventListener("error",function(e){var a=document.getElementById("app"); if(a && !a.querySelector("form")){var p=document.createElement("p");p.textContent="App error: "+e.message;a.appendChild(p);}});
 'use strict';
