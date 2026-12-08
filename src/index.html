@@ -496,9 +496,9 @@ app.addEventListener('change',ev=>{if(ev.target.dataset.livecount!==undefined){e
 
 /* Difficulty-based progression, with loading and recovery safeguards. */
 const difficultyIncrease=[10,10,10,7.5,7.5,7.5,6,5];
-function effortAdjustment(e,x,r){
+function effortAdjustment(e,x,r,context={}){
  const w=Math.max(0,Number(x.w)||0),age=Number(S.profile?.age)||0,step=loadStep(e.id);
- const noAuto=!!E[e.id][6],missed=Number(x.reps)<Number(x.target),deload=mode!=='football'&&[4,8].includes(cycleWeek()),q=readinessFor(current());
+ const noAuto=!!E[e.id][6],missed=Number(x.reps)<Number(x.target),deload=context.deload??(mode!=='football'&&[4,8].includes(cycleWeek())),q=context.readiness??readinessFor(current());
  if(noAuto)return {delta:0,reason:'Technique-focused exercise — no automatic weight change'};
  if(r===9||r===10){
   return {delta:-Math.min(w,r===10?5:2.5),reason:'Difficulty '+r+' — reduce load'}
@@ -784,6 +784,92 @@ workouts=function(){
   const p=plan();ensureProgramTargets(p)
  }
  return targetWorkouts()
+};
+
+
+/* Learn from the actual load, reps and difficulty of each matching set. */
+function learnedHistory(id,d){
+ const extra=new Set();
+ for(const [date,p] of Object.entries(S.plans||{}))if(p?.additionalSession)extra.add(p.session);
+ for(const list of Object.values(S.completedSessions||{}))if(Array.isArray(list))for(const p of list)if(p?.additionalSession)extra.add(p.session);
+ return records(id).filter(x=>x.date<d&&Number(x.w)>0&&Number(x.reps)>0&&!extra.has(x.session)&&!String(x.session).includes('-repeat-'))
+}
+function matchingPreviousSet(id,j,d){
+ const all=learnedHistory(id,d);
+ if(!all.length)return null;
+ const regular=mode==='football'?all:all.filter(x=>![4,8].includes(cycleWeek(x.date)));
+ const source=regular.length?regular:all;
+ // Prefer the same set number, even if the last session skipped that set.
+ return source.filter(x=>Number(x.set)===j+1).at(-1)||source.at(-1)
+}
+function learnedSetRecommendation(id,j,d,base){
+ if(!S.profile||S.profile.age<13||E[id][6])return base;
+ const prev=matchingPreviousSet(id,j,d);if(!prev)return base;
+ const w=Number(prev.w),rating=prev.rpe==null?null:Number(prev.rpe);
+ const target=Number(base.target)||E[id][2],oldTarget=Number(prev.target)||target;
+ const deload=mode!=='football'&&[4,8].includes(cycleWeek(d));
+ const missed=Number(prev.reps)<oldTarget;
+ let delta=0,reason='Repeat your last logged weight';
+ if(missed||Number.isInteger(rating)&&rating>=0&&rating<=10){
+  const a=regularEffort({id},{w,reps:Number(prev.reps),target:oldTarget},rating??8,{deload,readiness:{}});
+  delta=a.delta;reason=a.reason
+ }
+ // A longer rep prescription, deload, or poor previous recovery is not a reason to increase.
+ if(target>oldTarget||deload||caution(readinessFor(prev.date)))delta=Math.min(0,delta);
+ let next=Math.max(0,w+delta);
+ if(deload){next=Math.min(next,w*.85);reason='Deload — use lighter working weight'}
+ if(target>oldTarget){next=Math.min(next,w*.95);reason='Higher rep target — start conservatively'}
+ const pr=knownPR(id);
+ if(pr>0&&next>w){const cap=pr*(S.profile.age<18?.75:.85);next=Math.min(next,Math.max(w,cap))}
+ if(barKind(id)&&next>0){const min=actualBar(id,w);if(w>=min)next=Math.max(min,next);else if(next<min)next=0}
+ next=Math.max(0,Math.floor(next*4)/4);
+ const label=rating==null?'unrated':'difficulty '+rating;
+ return {...base,w:next,why:'Last set '+prev.set+': '+w+' lb × '+prev.reps+' ('+label+'). '+reason+'.',learnedFrom:prev.session+':'+prev.set+':'+prev.stamp}
+}
+const learningRec=rec;
+rec=function(id,j,d=current()){return learnedSetRecommendation(id,j,d,learningRec(id,j,d))};
+const learningMake=make;
+make=function(id){
+ const e=learningMake(id);
+ e.sets=e.sets.map((z,j)=>({...learnedSetRecommendation(id,j,current(),z),done:false}));
+ return e
+};
+function refreshLearnedSets(p){
+ if(p.finished||p.additionalSession)return;
+ let changed=false;
+ for(const e of p.ex){
+  if(e.skipped||e.sets.some(z=>z.done))continue;
+  for(let j=0;j<e.sets.length;j++){
+   const z=e.sets[j];
+   if(/Manually adjusted|Selected empty bar|Recovery check-in/.test(z.why||''))continue;
+   const learned=rec(e.id,j);
+   if(learned.learnedFrom&&learned.learnedFrom!==z.learnedFrom){
+    Object.assign(z,{w:learned.w,why:learned.why,learnedFrom:learned.learnedFrom});changed=true
+   }
+  }
+ }
+ if(changed)save()
+}
+const learningWorkouts=workouts;
+workouts=function(){
+ if(account&&S.profile&&!baselinePage&&!checkinOpen&&!formSelected&&day<=4){const p=plan();refreshLearnedSets(p)}
+ return learningWorkouts()
+};
+const liveLearningAuto=autoAdjust;
+autoAdjust=function(e,x,j){
+ const result=liveLearningAuto(e,x,j);
+ const p=S.plans[current()];
+ // The history itself is the source of truth, so reset, skip and backups
+ // cannot leave behind a stale learned weight.
+ if(p&&!p.additionalSession){
+  for(const [d,future] of Object.entries(S.plans)){
+   if(d<=current()||future.finished||future.additionalSession)continue;
+   for(const ex of future.ex)if(ex.id===e.id&&!ex.skipped&&!ex.sets.some(z=>z.done)){
+    for(const z of ex.sets)if(!/Manually adjusted|Selected empty bar/.test(z.why||''))delete z.learnedFrom
+   }
+  }
+ }
+ return result+(e.sets.slice(j+1).some(z=>!z.done)?'':' Next workout will use your individual set ratings.')
 };
 
 jumpToday();
