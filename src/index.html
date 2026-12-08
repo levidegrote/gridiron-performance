@@ -435,7 +435,7 @@ function rememberedCount(e,p){
  return validCount(v,e.id)?v:validCount(e.sets.length,e.id)?e.sets.length:recommendedSetCount(e.id)
 }
 function countSetup(p){
- return '<section class="set-setup"><div class="page-kicker">BEFORE YOU TRAIN · '+esc(weekdays[day])+'</div><h1>Set up your workout.</h1><p>'+esc(p.name)+' · '+esc(current())+'</p><div class="program-banner"><div class="row between"><div><div class="eyebrow">TOTAL WORKING SETS</div><h2 id="setSetupTotal" aria-live="polite">'+p.ex.reduce((n,e)=>n+rememberedCount(e,p),0)+'</h2></div><button type="button" id="defaultSetCounts">Use defaults</button></div><small>Choose how many sets you want for each exercise. Choices are saved for the next matching workout. Warm-up sets are separate.</small></div><form id="setCountForm">'+p.ex.map((e,i)=>{
+ return '<section class="set-setup"><div class="page-kicker">BEFORE YOU TRAIN · '+esc(weekdays[day])+'</div><h1>Set up your workout.</h1><p>'+esc(p.name)+' · '+esc(current())+'</p><div class="program-banner"><div class="row between"><div><div class="eyebrow">TOTAL WORKING SETS</div><h2 id="setSetupTotal" aria-live="polite">'+p.ex.reduce((n,e)=>n+rememberedCount(e,p),0)+'</h2></div><button type="button" id="defaultSetCounts">Use defaults</button></div><small>Choose how many sets you want for each exercise. '+(p.additionalSession?'Extra-session choices apply to this session only.':'Choices are saved for the next matching workout.')+' Warm-up sets are separate.</small></div><form id="setCountForm">'+p.ex.map((e,i)=>{
  const n=rememberedCount(e,p),recommended=recommendedSetCount(e.id),saved=setCountPrefs()[countContext()]?.[e.id];
  return '<div class="set-setup-row"><div class="grow"><h3>'+esc(E[e.id][0])+'</h3><small>Program: '+recommended+' sets'+(validCount(saved,e.id)?' · Saved: '+saved:'')+'</small></div><div class="count-controls"><button type="button" data-countstep="'+i+',-1" aria-label="Remove one '+esc(E[e.id][0])+' set">−</button><input type="number" inputmode="numeric" aria-label="'+esc(E[e.id][0])+' working sets" name="count_'+i+'" data-setcount="'+i+'" data-defaultcount="'+recommended+'" min="1" max="'+countLimit(e.id)+'" step="1" value="'+n+'" required><button type="button" data-countstep="'+i+',1" aria-label="Add one '+esc(E[e.id][0])+' set">+</button></div></div>'
  }).join('')+'<div class="panel"><h3>Saved automatically</h3><p>Each program and weekday has its own set preferences.'+(mode!=='football'?' Deload weeks remember lighter-week choices separately.':'')+' Use the recommended count or fewer if you are tired, new to lifting, or recovering.</p></div><button class="primary full" type="submit">Save sets & '+(current()>today()?'view workout':'start workout')+' →</button></form></section>'
@@ -480,7 +480,7 @@ app.addEventListener('submit',ev=>{
  if(ev.target.id!=='setCountForm'||!account||!S.profile)return;
  ev.preventDefault();ev.stopImmediatePropagation();
  try{
-  const p=plan(),f=ev.target.elements,counts=p.ex.map((e,i)=>Number(f['count_'+i].value));applySetCounts(p,counts);msg='Set counts saved for this workout and future matching sessions.';render();window.scrollTo(0,0)
+  const p=plan(),f=ev.target.elements,counts=p.ex.map((e,i)=>Number(f['count_'+i].value));applySetCounts(p,counts);msg=p.additionalSession?'Extra-session set counts saved.':'Set counts saved for this workout and future matching sessions.';render();window.scrollTo(0,0)
  }catch(e){msg=e.message||'Could not save set counts.';render()}
 },true);
 
@@ -546,6 +546,73 @@ dlg.addEventListener('click',ev=>{
  const [i,j]=pending,e=plan().ex[i],x=e.sets[j],r=Number(b.dataset.rpe),a=effortAdjustment(e,x,r),el=$('rptext');
  if(el)el.textContent='Difficulty '+r+' · '+a.reason+(a.delta>0?' (+'+a.delta+' lb)':a.delta<0?' ('+a.delta+' lb)':' (same weight)')+'.'+(a.delta>0?' Only increase with controlled technique.':'');
 },false);
+
+
+/* Repeat today's session without replacing any logged sets or usual preferences. */
+function archivedSessions(d){return Array.isArray(S.completedSessions?.[d])?S.completedSessions[d]:[]}
+function canRestartToday(){
+ if(!account||!S.profile||day>4||current()!==today()||!S.schedule[day]?.ex.length||readinessFor(today())?.sore==='pain')return false;
+ const p=S.plans[today()];return !!p&&p.ex.some(e=>e.sets.some(z=>z.done))&&(p.finished||!activeSet(p))
+}
+function restartToday(){
+ if(!canRestartToday())throw Error('Finish today’s workout before starting another session.');
+ const d=today(),old=S.plans[d],archive=archivedSessions(d);
+ if(!S.completedSessions||typeof S.completedSessions!=='object')S.completedSessions={};
+ if(!archive.some(p=>p.session===old.session))S.completedSessions[d]=[...archive,{...old,finished:true}];
+ const n=S.completedSessions[d].length+1;
+ const ex=S.schedule[day].ex.map(id=>{
+  const base=make(id),previous=old.ex.find(e=>e.id===id),logged=previous?.sets.filter(z=>z.done)||[];
+  const last=logged.at(-1),first=base.sets[0]||rec(id,0),w=last?Math.min(Number(first.w)||0,Math.floor(Math.max(0,Number(last.w)||0)*.85*4)/4):Math.floor(Math.max(0,Number(first.w)||0)*.85*4)/4;
+  return {...base,sets:[{...first,w,why:'Additional session: start light and stop if technique or recovery suffers.',done:false}]}
+ });
+ S.plans[d]={name:S.schedule[day].name,session:d+'-repeat-'+Date.now()+'-'+n,ex,finished:false,additionalSession:true,sessionNumber:n,setCountConfirmed:false};
+ focusChoice=null;restEnd=0;pending=null;score=null;tab='workouts';msg='Session '+n+' ready. Your earlier logged sets are preserved. Keep extra training light.';save();return S.plans[d]
+}
+function repeatButton(){return '<div class="program-banner repeat-session"><div class="eyebrow">EXTRA TIME?</div><h3>Start another session</h3><p>Only repeat if you feel recovered. Your first workout is saved. The additional session starts with one lighter working set per exercise.</p><button type="button" id="restartToday" class="full">Restart today’s workout ↻</button></div>'}
+const restartWorkouts=workouts;
+workouts=function(){
+ if(!account||!S.profile||baselinePage||checkinOpen||formSelected||day>4)return restartWorkouts();
+ const p=plan();
+ if(p.finished&&activeSet(p)){
+  return '<div class="page-kicker">WORKOUT SAVED</div><h1>'+esc(p.name)+'</h1><p>Your completed sets are saved. This session is closed.</p><button data-tab="progress" class="primary full">View progress</button>'+(canRestartToday()?repeatButton():'')
+ }
+ let html=restartWorkouts();
+ if(p.additionalSession)html='<div class="program-session"><div class="eyebrow">TODAY · SESSION '+p.sessionNumber+'</div><small>Additional light training. Stop if tired or sore.</small></div>'+html;
+ if(canRestartToday())html+=repeatButton();return html
+};
+const restartHome=home;
+home=function(){let html=restartHome();if(!account||!S.profile||editing||programOpen||recoveryOpen||checkinOpen)return html;let p=S.plans[today()];if(p?.finished&&S.schedule[(new Date().getDay()+6)%7]?.ex.length&&readinessFor(today())?.sore!=='pain')html+=repeatButton();return html};
+const restartProgress=progress;
+progress=function(){
+ let html=restartProgress();if(!account||!S.profile)return html;
+ const d=chosenDate,all=S.history.filter(x=>x.date===d),sessions=[...new Set(all.map(x=>x.session))];
+ if(sessions.length>1)html+='<div class="program-banner"><div class="eyebrow">SESSIONS ON '+esc(d)+'</div>'+sessions.map((id,i)=>{const rows=all.filter(x=>x.session===id);return '<div class="row between"><b>Session '+(i+1)+'</b><small>'+rows.length+' sets · '+Math.round(rows.reduce((n,x)=>n+x.w*x.reps,0)).toLocaleString()+' lb volume</small></div>'}).join('')+'</div>';
+ const p=S.plans[today()];if(d===today()&&p?.finished&&S.schedule[(new Date().getDay()+6)%7]?.ex.length&&readinessFor(today())?.sore!=='pain')html+=repeatButton();return html
+};
+/* Extra sessions should not overwrite the normal week's set choices. */
+const normalRememberedCount=rememberedCount;
+rememberedCount=function(e,p){return p.additionalSession?e.sets.length:normalRememberedCount(e,p)};
+const normalApplySetCounts=applySetCounts;
+applySetCounts=function(p,counts){
+ if(!p.additionalSession)return normalApplySetCounts(p,counts);
+ if(workoutStarted(p)||counts.length!==p.ex.length||p.ex.some((e,i)=>!validCount(counts[i],e.id)))throw Error('Choose valid counts before logging.');
+ for(let i=0;i<p.ex.length;i++){const e=p.ex[i],n=counts[i];if(n<e.sets.length)e.sets=e.sets.slice(0,n);while(e.sets.length<n){const last=e.sets.at(-1);e.sets.push({...last,reps:last.target,done:false})}}
+ p.setCountConfirmed=true;focusChoice=null;save()
+};
+const normalLiveResize=resizeLiveSets;
+resizeLiveSets=function(p,i,j,n){
+ if(!p.additionalSession)return normalLiveResize(p,i,j,n);
+ const prefs=JSON.stringify(setCountPrefs());const e=normalLiveResize(p,i,j,n);S.setCountPrefs=JSON.parse(prefs);save();return e
+};
+const regularEffort=effortAdjustment;
+effortAdjustment=function(e,x,r){const a=regularEffort(e,x,r);return S.plans[current()]?.additionalSession&&a.delta>0?{delta:0,reason:'Additional session — keep the load light'}:a};
+app.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b||b.id!=='restartToday')return;
+ ev.preventDefault();ev.stopImmediatePropagation();jumpToday();
+ if(!canRestartToday()){msg='Finish today’s training before starting an extra session.';render();return}
+ if(!confirm('Start an additional session? Your earlier sets stay saved. Extra training is optional; keep it light and skip it if tired or sore.'))return;
+ try{restartToday();render();window.scrollTo(0,0)}catch(e){msg=e.message;render()}
+},true);
 
 jumpToday();
 render();setInterval(tick,500);
