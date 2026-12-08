@@ -149,7 +149,7 @@ S.readiness=S.readiness||{};S.preferences=S.preferences||{checkin:true};let chec
 function readinessFor(d=today()){return S.readiness[d]}
 function readinessPanel(){let q=readinessFor()||{};return '<div class="page-kicker">DAILY CHECK-IN</div><h1>Ready to train?</h1><p>Choose how you feel today. This is a training aid, not a medical assessment.</p><form id="readinessForm"><label>Energy</label><select name="energy"><option value="good" '+(q.energy==='good'?'selected':'')+'>Good / normal</option><option value="low" '+(q.energy==='low'?'selected':'')+'>Low energy</option><option value="verylow" '+(q.energy==='verylow'?'selected':'')+'>Very tired</option></select><label>Muscle soreness</label><select name="sore"><option value="normal" '+(q.sore==='normal'?'selected':'')+'>None or normal</option><option value="high" '+(q.sore==='high'?'selected':'')+'>Unusually sore</option><option value="pain" '+(q.sore==='pain'?'selected':'')+'>Pain or possible injury</option></select>'+(S.recovery.showSleep?'<label>Sleep last night (optional hours)</label><input type="number" min="0" max="24" step=".5" name="sleep" value="'+(q.sleep??'')+'">':'')+'<button type="submit" class="primary full">Save check-in</button><button id="cancelCheckin" type="button" class="full">Back</button></form>'}
 function caution(q){return !!q&&(q.energy==='verylow'||q.energy==='low'||q.sore==='high'||q.sore==='pain'||(S.recovery.showSleep&&typeof q.sleep==='number'&&Number.isFinite(q.sleep)&&q.sleep<(S.profile.age<13?9:S.profile.age<18?8:7)))}
-function applyReadiness(p){let q=readinessFor(current());if(!caution(q)||p.readinessApplied||p.ex.some(e=>e.sets.some(x=>x.done)))return;for(let e of p.ex){if(E[e.id][6])continue;for(let x of e.sets){if(x.w>0){x.w=roundDown(x.w*.95,e.id);x.why='Recovery check-in: conservative starting load. Adjust for technique.'}}}p.readinessApplied=true;save()}
+function applyReadiness(p){let q=readinessFor(current());if(!caution(q)||p.readinessApplied||p.ex.some(e=>e.sets.some(x=>x.done)))return;for(let e of p.ex){if(E[e.id][6])continue;for(let x of e.sets){if(x.w>0){x.w=achievableLoad(e.id,x.w*.95,x.w);x.why='Recovery check-in: conservative starting load. Adjust for technique.'}}}p.readinessApplied=true;save()}
 const smartWorkout=workouts;
 workouts=function(){if(checkinOpen)return readinessPanel();if(baselinePage||day>4)return smartWorkout();let p=plan(),q=readinessFor(current());if(q?.sore==='pain')return '<div class="page-kicker">RECOVERY FIRST</div><h1>Training paused.</h1><p>You reported pain or possible injury. Avoid painful training and speak with a qualified coach or healthcare professional before resuming.</p><button id="openCheckin" class="full">Review check-in</button>';applyReadiness(p);let html=smartWorkout();if(current()===today()&&S.preferences.checkin&&!q)return '<div class="elite-settings-row"><div class="elite-title">OPTIONAL CHECK-IN</div><button id="openCheckin" class="full">How are you feeling today? →</button></div>'+html;return html};
 const priorAuto=autoAdjust;
@@ -545,7 +545,7 @@ function restartToday(){
  const ex=S.schedule[day].ex.map(id=>{
   const base=make(id),previous=old.ex.find(e=>e.id===id),logged=previous?.sets.filter(z=>z.done)||[];
   const last=logged.at(-1),first=base.sets[0]||rec(id,0),w=last?Math.min(Number(first.w)||0,Math.floor(Math.max(0,Number(last.w)||0)*.85*4)/4):Math.floor(Math.max(0,Number(first.w)||0)*.85*4)/4;
-  const count=setCountPrefs()[countContext()]?.[id],n=validCount(count,id)?count:recommendedSetCount(id);return {...base,sets:Array.from({length:n},(_,j)=>({...rec(id,j),w,why:'Additional session: start light and stop if technique or recovery suffers.',done:false}))}
+  const count=setCountPrefs()[countContext()]?.[id],n=validCount(count,id)?count:recommendedSetCount(id);return {...base,sets:Array.from({length:n},(_,j)=>({...rec(id,j),w:achievableLoad(id,w,first.w),why:'Additional session: start light and stop if technique or recovery suffers.',done:false}))}
  });
  S.plans[d]={name:S.schedule[day].name,session:d+'-repeat-'+Date.now()+'-'+n,ex,finished:false,additionalSession:true,sessionNumber:n,setCountConfirmed:false};
  focusChoice=null;restEnd=0;pending=null;score=null;tab='workouts';msg='Session '+n+' ready. Your earlier logged sets are preserved. Keep extra training light.';save();return S.plans[d]
@@ -870,6 +870,66 @@ autoAdjust=function(e,x,j){
   }
  }
  return result+(e.sets.slice(j+1).some(z=>!z.done)?'':' Next workout will use your individual set ratings.')
+};
+
+
+/* Round automatic loads down to the available equipment, never above the
+   progression ceiling. Plates must be matched on both sides of a bar. */
+function achievableLoad(id,w,reference=w){
+ w=Math.max(0,Number(w)||0);
+ if(!w||E[id][6])return w;
+ if(barKind(id)){
+  const b=actualBar(id,Number(reference));
+  if(w<b)return 0;
+  return Math.round((b+5*Math.floor((w-b+1e-8)/5))*100)/100
+ }
+ return Math.floor((w+1e-8)/2.5)*2.5
+}
+function attainableRecommendation(id,z){
+ if(E[id][6]||!Number.isFinite(Number(z.w)))return z;
+ const n=achievableLoad(id,z.w);
+ if(n===z.w)return z;
+ return {...z,w:n,why:(z.why||'Recommended load.')+' Rounded to available equipment.'}
+}
+const plateRec=rec;
+rec=function(id,j,d=current()){return attainableRecommendation(id,plateRec(id,j,d))};
+const plateMake=make;
+make=function(id){let e=plateMake(id);e.sets=e.sets.map(z=>attainableRecommendation(id,z));return e};
+const plateEffort=effortAdjustment;
+effortAdjustment=function(e,x,r){
+ const a=plateEffort(e,x,r),w=Math.max(0,Number(x.w)||0);
+ if(E[e.id][6]||!w)return a;
+ let next=achievableLoad(e.id,w+a.delta,w);
+ if(barKind(e.id)){
+  const b=actualBar(e.id,w);
+  if(w>=b&&next<b)next=b
+ }
+ const delta=Math.round((next-w)*100)/100;
+ return {delta,reason:delta===a.delta?a.reason:delta===0?'Hold — no suitable plate or equipment increment available':a.reason+' (matched to available weights)'}
+};
+function alignPlannedWeights(p){
+ if(p.finished)return;
+ let changed=false;
+ for(const e of p.ex){
+  if(e.skipped)continue;
+  for(const z of e.sets){
+   if(z.done||/Manually adjusted|Selected empty bar/.test(z.why||''))continue;
+   const n=achievableLoad(e.id,z.w);
+   if(n!==z.w){z.w=n;z.why=(z.why||'Recommended load.')+' Rounded to available equipment.';changed=true}
+  }
+ }
+ if(changed)save()
+}
+const alignedWorkout=workouts;
+workouts=function(){
+ if(account&&S.profile&&!baselinePage&&!checkinOpen&&!formSelected&&day<=4)alignPlannedWeights(plan());
+ return alignedWorkout()
+};
+const resetSettingsProfile=profile;
+profile=function(){
+ const html=resetSettingsProfile();
+ if(!account||!S.profile||baselinePage||formSelected||formLibraryOpen)return html;
+ return html+'<div class="elite-settings-row"><h3>Session management</h3><p>Reset only today’s first workout. Your other sessions, PRs and preferences stay saved.</p>'+(canResetFirst()?'<button type="button" id="resetFirstSession" class="full reset-session">Reset Session 1 ↺</button>':'<button type="button" class="full reset-session" disabled>Reset Session 1 ↺</button><small>No first session to reset today.</small>')+'</div>'
 };
 
 jumpToday();
