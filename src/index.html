@@ -520,10 +520,12 @@ function effortAdjustment(e,x,r){
  const w=Math.max(0,Number(x.w)||0),age=Number(S.profile?.age)||0,step=loadStep(e.id);
  const noAuto=!!E[e.id][6],missed=Number(x.reps)<Number(x.target),deload=mode!=='football'&&[4,8].includes(cycleWeek()),q=readinessFor(current());
  if(noAuto)return {delta:0,reason:'Technique-focused exercise — no automatic weight change'};
- if(missed||r>=9||(deload&&r>=8)){
-  const fraction=r===10?.10:.05,limit=r===10?(step===5?10:5):step;
-  const drop=Math.min(w,Math.max(.25,Math.floor(Math.min(limit,w*fraction)*4)/4));
-  return {delta:-drop,reason:missed?'Missed reps — reduce load':'Very hard set — reduce load'}
+ if(r===9||r===10){
+  return {delta:-Math.min(w,r===10?5:2.5),reason:'Difficulty '+r+' — reduce load'}
+ }
+ if(missed||(deload&&r>=8)){
+  const drop=Math.min(w,Math.max(.25,Math.floor(Math.min(step,w*.05)*4)/4));
+  return {delta:-drop,reason:missed?'Missed reps — reduce load':'Deload week — reduce load'}
  }
  if(r===8)return {delta:0,reason:'Difficulty 8 — maintain weight'};
  if(!Number.isInteger(r)||r<0||r>7)return {delta:0,reason:'Maintain weight'};
