@@ -1142,8 +1142,8 @@ function calendarTraining(d){
 }
 /* Shared barbell renderer and independent plate calculator. */
 const sleeveInches=14;
-function sleeveForBar(bar){return Number(bar)===15?6:14}
-function maxBarLoad(bar){return Number(bar)+2*Math.floor(sleeveForBar(bar)/2)*45}
+function sleeveForBar(bar){return Number(bar)===15?5:14}
+function maxBarLoad(bar){return fittedBarLoad(Number(bar)+630,Number(bar))}
 const plateWidths={2.5:.75,5:1,10:1,25:1.5,45:2};
 const plateValues=[2.5,5,10,25,45],plateColors={2.5:'#292e32',5:'#292e32',10:'#28a967',25:'#f4cd35',45:'#e43b42'},plateText={2.5:'#fff',5:'#fff',10:'#fff',25:'#15191a',45:'#fff'};
 let plateCalcOpen=false,calcBar=45,calcPlates=[],calcRemove=false,workoutPlateRemove=false;
