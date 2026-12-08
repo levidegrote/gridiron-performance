@@ -427,7 +427,7 @@ if(rememberedAccount)activateAccount(rememberedAccount);else{forgetSession();acc
 function setCountPrefs(){if(!S.setCountPrefs||typeof S.setCountPrefs!=='object'||Array.isArray(S.setCountPrefs))S.setCountPrefs={};return S.setCountPrefs}
 function countContext(){return String(day)+(mode!=='football'&&[4,8].includes(cycleWeek())?':deload':':regular')}
 function recommendedSetCount(id){return mode==='football'?E[id][1]:prescription(id).sets}
-function countLimit(id){return Math.max(6,recommendedSetCount(id))}
+function countLimit(id){return Math.max(12,recommendedSetCount(id))}
 function validCount(n,id){return Number.isInteger(n)&&n>=1&&n<=countLimit(id)}
 function workoutStarted(p){return !!p.finished||p.ex.some(e=>e.skipped||e.sets.some(x=>x.done))}
 function rememberedCount(e,p){
