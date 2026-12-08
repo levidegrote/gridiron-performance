@@ -512,9 +512,10 @@ function effortAdjustment(e,x,r,context={}){
  if(!w||age<13)return {delta:0,reason:'Start with a comfortable supervised technique load'};
  if(deload||caution(q))return {delta:0,reason:deload?'Deload week — maintain a lighter load':'Recovery check-in — no increase today'};
  const maxPct=r<=4?.10:r<=6?(age<18?.05:.075):.05;
- const liftCap=step===5?10:2.5;
- const desired=difficultyIncrease[r],limit=Math.min(desired,liftCap,w*maxPct);
- const delta=[10,7.5,6,5,2.5,1,.5,.25].find(v=>v<=limit+1e-9)||0;
+ // Barbell difficulty increases are per side; logged weights are total.
+ const barbell=!!barKind(e.id),liftCap=barbell?20:2.5;
+ const desired=difficultyIncrease[r]*(barbell?2:1),limit=Math.min(desired,liftCap,w*maxPct);
+ const delta=(barbell?[20,10,5]:[2.5,1,.5,.25]).find(v=>v<=limit+1e-9)||0;
  return {delta,reason:delta?'Difficulty '+r+' — increase weight':'Maintain weight until a suitable small increase is available'}
 }
 autoAdjust=function(e,x,j){
@@ -824,7 +825,7 @@ function learnedSetRecommendation(id,j,d,base){
  if(barKind(id)&&next>0){const min=actualBar(id,w);if(w>=min)next=Math.max(min,next);else if(next<min)next=0}
  next=Math.max(0,Math.floor(next*4)/4);
  const label=rating==null?'unrated':'difficulty '+rating;
- return {...base,w:next,why:'Last set '+prev.set+': '+w+' lb × '+prev.reps+' ('+label+'). '+reason+'.',learnedFrom:prev.session+':'+prev.set+':'+prev.stamp+':effort-v2'}
+ return {...base,w:next,why:'Last set '+prev.set+': '+w+' lb × '+prev.reps+' ('+label+'). '+reason+'.',learnedFrom:prev.session+':'+prev.set+':'+prev.stamp+':effort-v3'}
 }
 const learningRec=rec;
 rec=function(id,j,d=current()){return learnedSetRecommendation(id,j,d,learningRec(id,j,d))};
