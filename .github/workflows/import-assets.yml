@@ -1,0 +1,41 @@
+name: Import existing Gridiron assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-assets.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd719a01bbe5b1630ceea73d27596464c9af683
+      - name: Download original app images and icons
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, urllib.request
+          base = 'https://gridiron-performance.vercel.app/'
+          assets = ["src/apple-touch-icon.png","src/forms/01-squat.webp","src/forms/02-front-squat.webp","src/forms/03-box-squat.webp","src/forms/04-deadlift.webp","src/forms/05-romanian-deadlift.webp","src/forms/06-sumo-deadlift.webp","src/forms/07-bench-press.webp","src/forms/08-incline-bench-press.webp","src/forms/09-close-grip-bench-press.webp","src/forms/10-dumbbell-bench.webp","src/forms/11-overhead-press.webp","src/forms/12-push-press.webp","src/forms/13-barbell-row.webp","src/forms/14-pendlay-row.webp","src/forms/15-dumbbell-row.webp","src/forms/16-pull-ups.webp","src/forms/17-chin-ups.webp","src/forms/18-lat-pulldown.webp","src/forms/19-face-pulls.webp","src/forms/20-lunges.webp","src/forms/21-bulgarian-split-squat.webp","src/forms/22-hip-thrust.webp","src/forms/23-good-morning.webp","src/forms/24-leg-press.webp","src/forms/25-leg-curl.webp","src/forms/26-calf-raises.webp","src/forms/27-shrugs.webp","src/forms/28-farmer-s-walk.webp","src/forms/29-box-jump.webp","src/forms/30-medicine-ball-slam.webp","src/forms/31-plank.webp","src/forms/32-side-plank.webp","src/forms/33-hip-thoracic-mobility.webp","src/forms/34-bicep-curls.webp","src/forms/35-hammer-curls.webp","src/forms/36-tricep-extensions.webp","src/forms/37-tricep-pushdowns.webp","src/forms/38-lateral-raises.webp","src/forms/39-front-raises.webp","src/forms/40-cable-fly.webp","src/icon-192.png","src/icon-512.png"]
+          for name in assets:
+              with urllib.request.urlopen(base + name, timeout=30) as response:
+                  data = response.read()
+              if name.endswith('.webp'):
+                  assert data[:4] == b'RIFF' and data[8:12] == b'WEBP', name
+              elif name.endswith('.png'):
+                  assert data[:8] == bytes([137,80,78,71,13,10,26,10]), name
+              path = pathlib.Path('src') / name
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_bytes(data)
+          print(f'Imported {len(assets)} assets')
+          PY
+      - name: Commit imported assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/forms src/apple-touch-icon.png src/icon-192.png src/icon-512.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Import original Gridiron form images and app icons"
+            git push
+          fi
