@@ -1,41 +1,76 @@
-name: Import existing Gridiron assets
+name: Publish Gridiron website
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/import-assets.yml']
+    paths: ['src/**', '.github/workflows/import-assets.yml']
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
+concurrency:
+  group: gridiron-pages
+  cancel-in-progress: false
 jobs:
-  import-assets:
+  prepare:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@11bd719a01bbe5b1630ceea73d27596464c9af683
-      - name: Download original app images and icons
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+      - name: Restore missing form images and icons
         shell: bash
         run: |
           python3 - <<'PY'
-          import pathlib, urllib.request
+          import pathlib, urllib.request, time
           base = 'https://gridiron-performance.vercel.app/'
-          assets = ["src/apple-touch-icon.png","src/forms/01-squat.webp","src/forms/02-front-squat.webp","src/forms/03-box-squat.webp","src/forms/04-deadlift.webp","src/forms/05-romanian-deadlift.webp","src/forms/06-sumo-deadlift.webp","src/forms/07-bench-press.webp","src/forms/08-incline-bench-press.webp","src/forms/09-close-grip-bench-press.webp","src/forms/10-dumbbell-bench.webp","src/forms/11-overhead-press.webp","src/forms/12-push-press.webp","src/forms/13-barbell-row.webp","src/forms/14-pendlay-row.webp","src/forms/15-dumbbell-row.webp","src/forms/16-pull-ups.webp","src/forms/17-chin-ups.webp","src/forms/18-lat-pulldown.webp","src/forms/19-face-pulls.webp","src/forms/20-lunges.webp","src/forms/21-bulgarian-split-squat.webp","src/forms/22-hip-thrust.webp","src/forms/23-good-morning.webp","src/forms/24-leg-press.webp","src/forms/25-leg-curl.webp","src/forms/26-calf-raises.webp","src/forms/27-shrugs.webp","src/forms/28-farmer-s-walk.webp","src/forms/29-box-jump.webp","src/forms/30-medicine-ball-slam.webp","src/forms/31-plank.webp","src/forms/32-side-plank.webp","src/forms/33-hip-thoracic-mobility.webp","src/forms/34-bicep-curls.webp","src/forms/35-hammer-curls.webp","src/forms/36-tricep-extensions.webp","src/forms/37-tricep-pushdowns.webp","src/forms/38-lateral-raises.webp","src/forms/39-front-raises.webp","src/forms/40-cable-fly.webp","src/icon-192.png","src/icon-512.png"]
-          for name in assets:
-              with urllib.request.urlopen(base + name, timeout=30) as response:
-                  data = response.read()
+          assets = ["apple-touch-icon.png","forms/01-squat.webp","forms/02-front-squat.webp","forms/03-box-squat.webp","forms/04-deadlift.webp","forms/05-romanian-deadlift.webp","forms/06-sumo-deadlift.webp","forms/07-bench-press.webp","forms/08-incline-bench-press.webp","forms/09-close-grip-bench-press.webp","forms/10-dumbbell-bench.webp","forms/11-overhead-press.webp","forms/12-push-press.webp","forms/13-barbell-row.webp","forms/14-pendlay-row.webp","forms/15-dumbbell-row.webp","forms/16-pull-ups.webp","forms/17-chin-ups.webp","forms/18-lat-pulldown.webp","forms/19-face-pulls.webp","forms/20-lunges.webp","forms/21-bulgarian-split-squat.webp","forms/22-hip-thrust.webp","forms/23-good-morning.webp","forms/24-leg-press.webp","forms/25-leg-curl.webp","forms/26-calf-raises.webp","forms/27-shrugs.webp","forms/28-farmer-s-walk.webp","forms/29-box-jump.webp","forms/30-medicine-ball-slam.webp","forms/31-plank.webp","forms/32-side-plank.webp","forms/33-hip-thoracic-mobility.webp","forms/34-bicep-curls.webp","forms/35-hammer-curls.webp","forms/36-tricep-extensions.webp","forms/37-tricep-pushdowns.webp","forms/38-lateral-raises.webp","forms/39-front-raises.webp","forms/40-cable-fly.webp","icon-192.png","icon-512.png"]
+          def valid(name, data):
               if name.endswith('.webp'):
-                  assert data[:4] == b'RIFF' and data[8:12] == b'WEBP', name
-              elif name.endswith('.png'):
-                  assert data[:8] == bytes([137,80,78,71,13,10,26,10]), name
+                  return data[:4] == b'RIFF' and data[8:12] == b'WEBP'
+              return data[:8] == bytes([137,80,78,71,13,10,26,10])
+          for name in assets:
               path = pathlib.Path('src') / name
+              if path.exists() and valid(name, path.read_bytes()):
+                  continue
               path.parent.mkdir(parents=True, exist_ok=True)
-              path.write_bytes(data)
-          print(f'Imported {len(assets)} assets')
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(base + name, timeout=40) as response:
+                          data = response.read()
+                      if not valid(name, data):
+                          raise ValueError('Invalid image: ' + name)
+                      path.write_bytes(data)
+                      break
+                  except Exception:
+                      if attempt == 2:
+                          raise
+                      time.sleep(2 ** attempt)
+          print(f'Verified {len(assets)} assets')
           PY
-      - name: Commit imported assets
+      - name: Save restored assets in repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/forms src/apple-touch-icon.png src/icon-192.png src/icon-512.png
           if ! git diff --cached --quiet; then
-            git commit -m "Import original Gridiron form images and app icons"
-            git push
+            git commit -m "Restore original Gridiron images and icons"
+            git push origin HEAD:main
           fi
+      - name: Package website
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: src
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish on GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
