@@ -511,17 +511,11 @@ function effortAdjustment(e,x,r,context={}){
  if(!Number.isInteger(r)||r<0||r>7)return {delta:0,reason:'Maintain weight'};
  if(!w||age<13)return {delta:0,reason:'Start with a comfortable supervised technique load'};
  if(deload||caution(q))return {delta:0,reason:deload?'Deload week — maintain a lighter load':'Recovery check-in — no increase today'};
- // All easy ratings (0–5) share the same progression ceiling.
- const maxPct=r<=5?.10:r===6?.075:.05;
- const barbell=!!barKind(e.id),liftCap=barbell?20:2.5;
+ // Use the athlete's requested plate increase without a percentage cap.
+ const barbell=!!barKind(e.id);
  const desired=difficultyIncrease[r]*(barbell?2:1);
- // An easy, completed set with the standard bar can advance by the
- // smallest balanced pair (5 lb total), even when 10% is slightly less.
- // Do not apply this exception to a 15 lb technique bar.
- const ceiling=barbell&&r<=5&&w>=45?Math.max(5,w*maxPct):w*maxPct;
- const limit=Math.min(desired,liftCap,ceiling);
- const delta=(barbell?[20,15,10,5]:[2.5,1,.5,.25]).find(v=>v<=limit+1e-9)||0;
- const reason=delta?'Difficulty '+r+' — increase weight'+(delta<desired?' (limited to a controlled progression)':''):'Maintain weight until a suitable small increase is available';
+ const delta=barbell?desired:Math.min(2.5,desired);
+ const reason=delta?'Difficulty '+r+' — increase weight'+(barbell?' by '+delta/2+' lb per side. Confirm the next load is comfortable and controlled':''):'Maintain weight';
  return {delta,reason}
 }
 autoAdjust=function(e,x,j){
@@ -830,7 +824,7 @@ function learnedSetRecommendation(id,j,d,base){
  if(barKind(id)&&next>0){const min=actualBar(id,w);if(w>=min)next=Math.max(min,next);else if(next<min)next=0}
  next=Math.max(0,Math.floor(next*4)/4);
  const label=rating==null?'unrated':'difficulty '+rating;
- return {...base,w:next,why:'Last set '+prev.set+': '+w+' lb × '+prev.reps+' ('+label+'). '+reason+'.',learnedFrom:prev.session+':'+prev.set+':'+prev.stamp+':effort-v5'}
+ return {...base,w:next,why:'Last set '+prev.set+': '+w+' lb × '+prev.reps+' ('+label+'). '+reason+'.',learnedFrom:prev.session+':'+prev.set+':'+prev.stamp+':effort-v6'}
 }
 const learningRec=rec;
 rec=function(id,j,d=current()){return learnedSetRecommendation(id,j,d,learningRec(id,j,d))};
