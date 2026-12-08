@@ -111,7 +111,21 @@ nav{width:min(calc(100% - 20px),680px);bottom:max(10px,env(safe-area-inset-botto
 .elite-metrics .statlabel{color:#c0ccc3;font-size:11px;line-height:1.3;letter-spacing:.6px;font-weight:700}
 @media(max-width:380px){.elite-metrics>div,.elite-metrics>div:first-child{padding:4px 5px}.elite-metrics .statlabel{font-size:10px;letter-spacing:.2px}}
 
+
+/* Final safe-area rules: keep the header below the iPhone status bar/notch.
+   Must follow all responsive main padding shorthands. */
+:root{--app-safe-top:env(safe-area-inset-top,0px)}
+main{padding-top:calc(18px + var(--app-safe-top))}
+html{scroll-padding-top:calc(12px + var(--app-safe-top))}
+@media(max-width:400px){main{padding-top:calc(14px + var(--app-safe-top))}}
+@supports (-webkit-touch-callout:none){
+ @media(display-mode:standalone){:root{--app-safe-top:max(env(safe-area-inset-top,0px),54px)}}
+ html.ios-standalone{--app-safe-top:max(env(safe-area-inset-top,0px),54px)}
+}
+
 </style></head><body><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
+if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
+
 window.addEventListener("error",function(e){var a=document.getElementById("app"); if(a && !a.querySelector("form")){var p=document.createElement("p");p.textContent="App error: "+e.message;a.appendChild(p);}});
 'use strict';
 const positions=[['QB','Quarterback','qb'],['RB','Running back','skill'],['FB','Fullback','hybrid'],['WR','Wide receiver','skill'],['TE','Tight end','hybrid'],['OT','Offensive tackle','line'],['OG','Offensive guard','line'],['C','Center','line'],['DE','Defensive end','line'],['DT','Defensive tackle','line'],['NT','Nose tackle','line'],['ILB','Inside linebacker','hybrid'],['OLB','Outside linebacker','hybrid'],['CB','Cornerback','skill'],['FS','Free safety','skill'],['SS','Strong safety','skill'],['K','Kicker','special'],['P','Punter','special'],['LS','Long snapper','special']];
