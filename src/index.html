@@ -311,6 +311,18 @@ body .auth-shell h1{font-size:clamp(32px,8vw,45px)}
 @media(min-width:650px){.v4-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.v4-session-hero{padding:30px}.v4-session-hero h2{max-width:75%}.v4-week-day{min-height:90px}}
 @media(max-width:390px){body header.v4-header{padding:8px 7px;gap:5px}body header.v4-header .brandmark{width:32px;height:32px;font-size:19px}body header.v4-header .grow b{font-size:15px}body header.v4-header .header-program{font-size:10px;padding:6px}.v4-week-strip{gap:3px}.v4-week-day{border-radius:14px}.v4-set-inputs{gap:6px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.v4-rep-zone,.v4-count-zone{padding:9px 5px}body nav.ui-dock button span{font-size:9px!important}.v4-plan-overview{gap:6px}}
 
+
+/* Set console: override legacy :has() step sizes with explicit grid tracks.
+   Keep the controls in their own cards at every supported screen width. */
+body .panel.focus .v4-set-inputs{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:stretch}
+body .panel.focus .v4-set-inputs>div{box-sizing:border-box;min-width:0;width:100%;padding:12px 10px;overflow:hidden}
+body .panel.focus .v4-set-inputs .v4-rep-zone>.row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;width:100%;min-width:0;margin:0;align-items:center}
+body .panel.focus .v4-set-inputs .v4-rep-zone>.row>button.step{box-sizing:border-box;width:44px;min-width:0;max-width:100%;height:44px;min-height:44px;margin:0;padding:0;font-size:22px;border-radius:14px;justify-self:stretch}
+body .panel.focus .v4-set-inputs .v4-rep-zone>.row>#focusReps{box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:0;padding:0!important;font-size:clamp(24px,6vw,32px)!important;letter-spacing:-.05em}
+body .panel.focus .v4-set-inputs .v4-count-zone>#liveSetCount{box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:0}
+body .panel.focus .v4-count-zone small{overflow-wrap:anywhere}
+@media(max-width:460px){body .panel.focus .v4-set-inputs{grid-template-columns:minmax(0,1fr);gap:10px}body .panel.focus .v4-set-inputs .v4-rep-zone>.row{grid-template-columns:52px minmax(0,1fr) 52px;gap:10px}body .panel.focus .v4-set-inputs .v4-rep-zone>.row>button.step{width:52px;min-height:48px;height:48px}body .panel.focus .v4-count-zone small{font-size:11px}}
+
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
