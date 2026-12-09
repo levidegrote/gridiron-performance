@@ -1658,7 +1658,7 @@ function uiColorLuminance(rgb){
 function uiSurfaceBrightness(layers,island){
  for(const n of layers){
   if(island.contains(n)||n.closest?.('.ui-island')||n.id==='uiExpand')continue;
-  if(n.closest?.('.elite-hero,.program-option.selected-program,.calendar button.selected,.elite-day.today'))return true;
+  if(n.closest?.('.v4-session-hero,.v4-week-day.is-today,.elite-hero,.program-option.selected-program,.calendar button.selected,.elite-day.today'))return true;
   // Images are not sampled as pixels. Use an opaque-enough tint over media.
   if(n.closest?.('.plate-graphic,.form-illustration,.difficulty-hero,img,video,canvas'))return false;
   if(n===document.body||n===uiRoot||n===app)continue;
@@ -1850,7 +1850,7 @@ const v4OldProgress=progress;
 progress=function(){
  let html=v4OldProgress();
  const wr=S.history.filter(x=>v4Week().includes(x.date)),sum=wr.reduce((n,x)=>n+Number(x.w)*Number(x.reps),0);
- const summary='<section class="v4-output-card v4-log-summary"><div class="v4-section-heading"><h2>Last 7-day training week</h2><small>'+v4Number(sum)+' lb volume</small></div>'+v4WeekChart(v4Week(),wr)+'</section>';
+ const summary='<section class="v4-output-card v4-log-summary"><div class="v4-section-heading"><h2>This week’s activity</h2><small>'+v4Number(sum)+' lb volume</small></div>'+v4WeekChart(v4Week(),wr)+'</section>';
  html=html.replace('<h1>Progress</h1>','<h1>Training log.</h1>'+summary);
  return html
 };
