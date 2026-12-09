@@ -139,34 +139,35 @@ header{position:relative;flex-shrink:0}
 :root[data-ui-theme=light][data-ui-material=tinted]{--ui-glass:rgba(226,244,199,.94)}
 :root[data-ui-material=clear]{--ui-glass:rgba(20,29,24,.76)}
 :root[data-ui-theme=light][data-ui-material=clear]{--ui-glass:rgba(250,253,247,.85)}
-html body{background:radial-gradient(ellipse at 8% 0%,#293e2f,#131d17 38%,#0d1210 83%);background-attachment:fixed;color:var(--ui-ink)}
-html[data-ui-theme=light] body{background:radial-gradient(ellipse at 8% 0%,#d9e7ce,#eef3eb 42%,#f5f7f3 86%);background-attachment:fixed}
+/* Restore classic page geometry and dark surfaces; keep modern optical controls. */
 body main#app{padding-bottom:calc(132px + env(safe-area-inset-bottom));max-width:720px}
-body h1,body h2,body h3{color:var(--ui-ink);letter-spacing:-.035em}
-body p,body small,body label{color:var(--ui-muted)}
-body .eyebrow,body .page-kicker,body .accent,body .tag,body .notice,body .todaylabel,body summary,body .textlink{color:var(--ui-accent)}
-body .panel,body .elite-settings-row,body .elite-profile,body .elite-metrics,body .program-banner,body .program-session,body .calc-weight-panel,body .calc-bar-panel,body .muscle-entry,body .gym-equipment>div,body .platebox{background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:24px;box-shadow:0 2px 12px #0000000b;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--ui-ink)}
-body .panel .panel,body .elite-settings-row .panel{background:var(--ui-raised);border-radius:16px;box-shadow:none}
-body .panel.focus{border-radius:28px;padding:18px 16px}
-body .platebox{padding:10px;border-radius:20px}body .plate-graphic,body .platebox .plate-graphic{background:radial-gradient(ellipse at 50% 30%,#35463b,#141e19 75%);border-radius:14px;backdrop-filter:none;-webkit-backdrop-filter:none;color:#f5faf5}
-body .plate-graphic .eyebrow,body .plate-graphic small,body .plate-graphic .plate-description,body .plate-graphic .plate-number{color:#e5f2e5}
-body .plate-graphic .loaded-plate,body .plate-graphic .quick-release-clamp{opacity:1;fill-opacity:1}
-body button:not([data-tab]):not(.primary):not(.active):not(.selected-program):not(.textlink):not(.plate-size),body select,body input:not(.biginput):not([type=checkbox]):not([type=radio]):not([type=range]),body textarea{background:var(--ui-raised);color:var(--ui-ink);border-color:var(--ui-line);border-radius:16px;box-shadow:none}
-body button.primary,body button.active:not([data-tab]),body .program-option.selected-program,body .elite-hero,body .brandmark{background:linear-gradient(145deg,#ecff9d,#d2ff38 58%,#b1de22);color:#152000;border-color:#d2ff38;box-shadow:inset 0 1px 0 #ffffffae,0 4px 16px #a9e12718}
-body .elite-hero{border-radius:30px;padding:23px 20px}body .elite-hero h2,body .elite-hero p,body .elite-hero .eyebrow{color:#1d2e00}
-body .elite-hero button.full{background:#142008!important;color:#f1ffc8}
-body .program-option.selected-program b,body .program-option.selected-program small,body .program-option.selected-program .program-num,body .program-option.selected-program>span:last-child{color:#223400}
-body .program-option:not(.selected-program),body .elite-day,body .elite-schedule-row,body .calendar button:not(.selected){background:var(--ui-raised);border-color:var(--ui-line);color:var(--ui-ink);border-radius:16px}
-body .program-option:not(.selected-program) b,body .program-option:not(.selected-program) small,body .elite-metrics .stat,body .gym-equipment b,body .form-list-row span{color:var(--ui-ink)!important}
-body .elite-metrics .statlabel,body .gym-equipment small,body .elite-title{color:var(--ui-muted)}
-body .calendar button.logged:not(.selected){background:var(--ui-raised);color:var(--ui-accent);border-color:var(--ui-line)}
-body .calendar button.selected,body .elite-day.today{background:#d2ff38!important;color:#152300!important}
-body .calendar button.selected small,body .elite-day.today small{color:#243500!important}
-body .calendar button:not(.selected) .calendar-day-type,body .elite-day:not(.today) .week-day-type{color:var(--ui-accent)}
-body .focus input.biginput,body #calcTotalWeight{color:var(--ui-ink);background:transparent!important}
-body .coach{background:var(--ui-raised);color:var(--ui-ink)}
-body .elite-section{margin-top:28px}body .elite-week{gap:6px}body .elite-schedule{gap:10px}
-body .elite-schedule-row{padding:14px 12px;min-height:70px}body .datebox{background:var(--ui-surface);color:var(--ui-ink);border-radius:12px}
+html[data-ui-theme=light] body{background:radial-gradient(ellipse at 8% 0%,#293e2f,#131d17 38%,#0d1210 83%);background-attachment:fixed;color:var(--ui-ink)}
+html[data-ui-theme=light] body{background:radial-gradient(ellipse at 8% 0%,#d9e7ce,#eef3eb 42%,#f5f7f3 86%);background-attachment:fixed}
+html[data-ui-theme=light] body h1,html[data-ui-theme=light] body h2,html[data-ui-theme=light] body h3{color:var(--ui-ink)}
+html[data-ui-theme=light] body p,html[data-ui-theme=light] body small,html[data-ui-theme=light] body label{color:var(--ui-muted)}
+html[data-ui-theme=light] body .eyebrow,html[data-ui-theme=light] body .page-kicker,html[data-ui-theme=light] body .accent,html[data-ui-theme=light] body .tag,html[data-ui-theme=light] body .notice,html[data-ui-theme=light] body .todaylabel,html[data-ui-theme=light] body summary,html[data-ui-theme=light] body .textlink{color:var(--ui-accent)}
+html[data-ui-theme=light] body .panel,html[data-ui-theme=light] body .elite-settings-row,html[data-ui-theme=light] body .elite-profile,html[data-ui-theme=light] body .elite-metrics,html[data-ui-theme=light] body .program-banner,html[data-ui-theme=light] body .program-session,html[data-ui-theme=light] body .calc-weight-panel,html[data-ui-theme=light] body .calc-bar-panel,html[data-ui-theme=light] body .muscle-entry,html[data-ui-theme=light] body .gym-equipment>div,html[data-ui-theme=light] body .platebox{background:var(--ui-surface);box-shadow:0 2px 12px #0000000b;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--ui-ink)}
+html[data-ui-theme=light] body .panel .panel,html[data-ui-theme=light] body .elite-settings-row .panel{background:var(--ui-raised);box-shadow:none}
+html[data-ui-theme=light] body .plate-graphic,html[data-ui-theme=light] body .platebox .plate-graphic{background:radial-gradient(ellipse at 50% 30%,#35463b,#141e19 75%);backdrop-filter:none;-webkit-backdrop-filter:none;color:#f5faf5}
+html[data-ui-theme=light] body .plate-graphic .eyebrow,html[data-ui-theme=light] body .plate-graphic small,html[data-ui-theme=light] body .plate-graphic .plate-description,html[data-ui-theme=light] body .plate-graphic .plate-number{color:#e5f2e5}
+html[data-ui-theme=light] body .plate-graphic .loaded-plate,html[data-ui-theme=light] body .plate-graphic .quick-release-clamp{opacity:1;fill-opacity:1}
+html[data-ui-theme=light] body button:not([data-tab]):not(.primary):not(.active):not(.selected-program):not(.textlink):not(.plate-size),html[data-ui-theme=light] body select,html[data-ui-theme=light] body input:not(.biginput):not([type=checkbox]):not([type=radio]):not([type=range]),html[data-ui-theme=light] body textarea{background:var(--ui-raised);color:var(--ui-ink);border-color:var(--ui-line);box-shadow:none}
+html[data-ui-theme=light] body button.primary,html[data-ui-theme=light] body button.active:not([data-tab]),html[data-ui-theme=light] body .program-option.selected-program,html[data-ui-theme=light] body .elite-hero,html[data-ui-theme=light] body .brandmark{background:linear-gradient(145deg,#ecff9d,#d2ff38 58%,#b1de22);color:#152000;border-color:#d2ff38;box-shadow:inset 0 1px 0 #ffffffae,0 4px 16px #a9e12718}
+html[data-ui-theme=light] body .elite-hero h2,html[data-ui-theme=light] body .elite-hero p,html[data-ui-theme=light] body .elite-hero .eyebrow{color:#1d2e00}
+html[data-ui-theme=light] body .elite-hero button.full{background:#142008!important;color:#f1ffc8}
+html[data-ui-theme=light] body .program-option.selected-program b,html[data-ui-theme=light] body .program-option.selected-program small,html[data-ui-theme=light] body .program-option.selected-program .program-num,html[data-ui-theme=light] body .program-option.selected-program>span:last-child{color:#223400}
+html[data-ui-theme=light] body .program-option:not(.selected-program),html[data-ui-theme=light] body .elite-day,html[data-ui-theme=light] body .elite-schedule-row,html[data-ui-theme=light] body .calendar button:not(.selected){background:var(--ui-raised);border-color:var(--ui-line);color:var(--ui-ink)}
+html[data-ui-theme=light] body .program-option:not(.selected-program) b,html[data-ui-theme=light] body .program-option:not(.selected-program) small,html[data-ui-theme=light] body .elite-metrics .stat,html[data-ui-theme=light] body .gym-equipment b,html[data-ui-theme=light] body .form-list-row span{color:var(--ui-ink)!important}
+html[data-ui-theme=light] body .elite-metrics .statlabel,html[data-ui-theme=light] body .gym-equipment small,html[data-ui-theme=light] body .elite-title{color:var(--ui-muted)}
+html[data-ui-theme=light] body .calendar button.logged:not(.selected){background:var(--ui-raised);color:var(--ui-accent);border-color:var(--ui-line)}
+html[data-ui-theme=light] body .calendar button.selected,html[data-ui-theme=light] body .elite-day.today{background:#d2ff38!important;color:#152300!important}
+html[data-ui-theme=light] body .calendar button.selected small,html[data-ui-theme=light] body .elite-day.today small{color:#243500!important}
+html[data-ui-theme=light] body .calendar button:not(.selected) .calendar-day-type,html[data-ui-theme=light] body .elite-day:not(.today) .week-day-type{color:var(--ui-accent)}
+html[data-ui-theme=light] body .focus input.biginput,html[data-ui-theme=light] body #calcTotalWeight{color:var(--ui-ink);background:transparent!important}
+html[data-ui-theme=light] body .coach{background:var(--ui-raised);color:var(--ui-ink)}
+html[data-ui-theme=light] body .datebox{background:var(--ui-surface);color:var(--ui-ink)}
+
+
 body .ui-settings-groups{display:grid;gap:22px}body .ui-settings-group{min-width:0}
 body .ui-group-heading{font-size:13px;font-weight:800;color:var(--ui-muted);text-transform:uppercase;letter-spacing:1px;margin:12px 4px 8px}
 body .ui-settings-group>.elite-settings-row,body .ui-settings-group>.program-banner{margin:8px 0;padding:16px}
@@ -203,7 +204,7 @@ body button:active:not(:disabled):not([data-tab]){transform:scale(.96);box-shado
 body :focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
 body dialog.difficulty-screen[open]{animation:ui-sheet .38s cubic-bezier(.19,1.2,.35,1) both}
 @keyframes ui-sheet{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:400px){body header.ui-header{padding:8px 7px;gap:5px}body header.ui-header .eyebrow{font-size:8px;letter-spacing:.3px}body header.ui-header .header-program{font-size:11px;padding:8px 6px}body header.ui-header .header-share,body header.ui-header .account-chip{min-width:33px;padding:6px}body nav.ui-dock button span{font-size:9px!important}body .panel.focus{padding:14px 11px}}
+@media(max-width:400px){body header.ui-header{padding:8px 7px;gap:5px}body header.ui-header .eyebrow{font-size:8px;letter-spacing:.3px}body header.ui-header .header-program{font-size:11px;padding:8px 6px}body header.ui-header .header-share,body header.ui-header .account-chip{min-width:33px;padding:6px}body nav.ui-dock button span{font-size:9px!important}html[data-ui-theme=light] body .panel.focus{padding:14px 11px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body .ui-island:before{background:var(--ui-surface)}}
 @media(prefers-reduced-transparency:reduce){body .ui-island:before{background:var(--ui-surface);backdrop-filter:none;-webkit-backdrop-filter:none}}
 html[data-ui-motion=off] body *,html[data-ui-motion=off] body *:before,html[data-ui-motion=off] body *:after{animation-duration:.001ms!important;transition-duration:.001ms!important}
@@ -233,6 +234,13 @@ body .focus .live-set-stepper{display:grid;grid-template-columns:56px minmax(0,1
 body .focus .live-set-stepper>input#liveSetCount{min-width:0;width:100%;max-width:100%;margin:0;text-align:center;color:var(--ui-ink);background:transparent!important;border:0!important;box-shadow:none}
 body .focus .live-set-stepper>button.step{box-sizing:border-box;width:56px;min-width:0;max-width:100%;height:66px;padding:0;margin:0;border-radius:18px}
 body .focus .live-set-stepper>button:disabled{opacity:.35}
+
+/* Classic content spacing with the updated Liquid Glass control material. */
+body header.ui-header{min-height:54px;margin-bottom:16px;border-radius:24px}
+body nav.ui-dock{border-radius:36px}
+body nav.ui-dock button{min-height:56px}
+body .focus .live-set-stepper>button.step{min-height:56px}
+
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -1665,7 +1673,7 @@ function uiBindDock(dock){
 const uiRender=render;
 render=function(){
  if(uiGesture){clearTimeout(uiGesture.timer);uiGesture=null}
- uiRender();uiSettingsGroups();
+ uiRender(); // Original Settings order, with appearance choices appended.
  const header=app.querySelector('header');if(header)header.classList.add('ui-island','ui-header');
  uiDock=app.querySelector('nav');if(uiDock&&uiDock.style.display!=='none'){
   uiBindDock(uiDock);
