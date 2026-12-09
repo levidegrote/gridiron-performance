@@ -130,6 +130,7 @@ html.ios-device,html.ios-standalone{--app-header-top:max(76px,calc(18px + env(sa
 }
 header{position:relative;flex-shrink:0}
 
+.bench-setup svg{display:block;width:100%;max-width:420px;height:auto;margin:8px auto;background:radial-gradient(ellipse at center,#283831,#111819);border:1px solid #ffffff20;border-radius:15px}.bench-setup p{font-size:13px}.gym-equipment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.gym-equipment>div{padding:10px;border:1px solid #ffffff20;border-radius:12px;background:var(--glass-fill)}.gym-equipment b,.gym-equipment small{display:block}.gym-equipment b{font-size:13px;color:#f5faf6}.gym-equipment small{font-size:11px;line-height:1.4;margin-top:4px}@media(max-width:360px){.gym-equipment{grid-template-columns:1fr}}
 </style></head><body><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -1316,6 +1317,88 @@ profile=function(){
  if(html.includes(heading))html=heading+html.replace(heading,'');
  return html
 };
+
+/* Gym-specific equipment inventory, based on the recorded facility. Keep legacy
+   exercise definitions solely so previously logged sessions remain readable. */
+const gymReplacement={trap:'deadlift',land:'ohp',legcurl:'dbrdl',latpull:'dbrow'};
+const gymUnavailable=new Set(Object.keys(gymReplacement));
+const gymAllowed=id=>!!E[id]&&!gymUnavailable.has(id);
+const gymEquipment=[
+ ['Barbells & plates','Straight bars, racks and colored plates'],
+ ['Adjustable benches','Flat and inclined backrests'],
+ ['Dumbbells','Rack of free weights'],
+ ['Cable stations','Adjustable pulley stations'],
+ ['Plyometric boxes','Soft jump boxes'],
+ ['Medicine balls','Ball rack; use only in an approved training area'],
+ ['Treadmills','Motorized and curved/manual'],
+ ['Exercise bikes','Stationary bikes']
+];
+equipmentLabels.gym='My gym equipment';
+function gymExerciseIds(ids){
+ const out=[];
+ for(const id of ids||[]){
+  const next=gymReplacement[id]||id;
+  if(gymAllowed(next)&&!out.includes(next))out.push(next);
+ }
+ return out
+}
+const preGymDefaults=defaults;
+defaults=function(){return preGymDefaults().map(d=>({...d,ex:gymExerciseIds(d.ex)}))};
+for(const config of Object.values(muscleExercises))for(const k of Object.keys(config))config[k]=gymExerciseIds(config[k]);
+const preGymPlan=plan;
+plan=function(){
+ const p=preGymPlan();if(!p||p.finished||p.gymInventoryVersion===1)return p;
+ let changed=false;const existing=new Set(p.ex.filter(e=>gymAllowed(e.id)).map(e=>e.id)),next=[];
+ for(const e of p.ex){
+  if(gymAllowed(e.id)){next.push(e);continue}
+  changed=true;
+  const replacement=gymReplacement[e.id];
+  if(e.sets.some(z=>z.done)){e.skipped=true;e.skippedAt=Date.now();next.push(e)}
+  if(!e.skipped||e.sets.some(z=>!z.done)){
+   if(replacement&&gymAllowed(replacement)&&!existing.has(replacement)){
+    next.push(make(replacement));existing.add(replacement)
+   }
+  }
+ }
+ if(changed){p.ex=next;focusChoice=null;save()}
+ p.gymInventoryVersion=1;return p
+};
+opts=function(selected){
+ return Object.keys(E).filter(gymAllowed).map(id=>'<option value="'+id+'" '+(id===selected?'selected':'')+'>'+esc(E[id][0])+'</option>').join('')
+};
+// Preserve original high-quality matching form assets. Hide guides requiring
+// unconfirmed equipment; do not remove any previously logged lift records.
+const unavailableGuides=new Set(['24-leg-press.webp','25-leg-curl.webp','18-lat-pulldown.webp','41-trap-bar-deadlift.svg','44-single-arm-landmine-press.svg']);
+for(let i=formFiles.length-1;i>=0;i--)if(unavailableGuides.has(formFiles[i]))formFiles.splice(i,1);
+const gymBaselineIds=baselineIds;baselineIds=function(){return gymBaselineIds().filter(gymAllowed)};
+E.row[0]='Chest-supported dumbbell row';
+E.row[4]='Set an adjustable bench to a comfortable incline (about 30–45°). Support your chest and pull elbows back without jerking. Weight per dumbbell.';
+E.incline[4]='Set the bench backrest to about 30° (use the nearest suitable setting). Keep wrists stacked and lower the dumbbells under control. Weight per dumbbell.';
+E.dbbench[4]='Set the bench flat (0°). Keep wrists stacked and feet planted. Weight per dumbbell.';
+E.ohp[4]='Use a standing stance or a nearly upright adjustable bench (about 75–85°). Keep ribs stacked. Weight per dumbbell.';
+const benchGuideByExercise={bench:0,pausebench:0,dbbench:0,incline:30,row:45,ohp:80,split:0,dbrow:0};
+const benchGuideByFile={'07-bench-press.webp':0,'08-incline-bench-press.webp':30,'09-close-grip-bench-press.webp':0,'10-dumbbell-bench.webp':0,'15-dumbbell-row.webp':0,'21-bulgarian-split-squat.webp':0,'42-chest-supported-dumbbell-row.svg':45,'43-incline-dumbbell-press.svg':30,'54-dumbbell-overhead-press.svg':80,'63-paused-bench-press.svg':0};
+function benchAngleGraphic(deg){
+ const pivotX=175,pivotY=105,len=120,rad=deg*Math.PI/180,ex=pivotX-len*Math.cos(rad),ey=pivotY-len*Math.sin(rad);
+ // The inset draws the same adjustable purple-padded bench in each position.
+ const arcX=pivotX-34*Math.cos(rad),arcY=pivotY-34*Math.sin(rad);
+ return '<svg class="bench-angle-svg" viewBox="0 -25 320 220" role="img" aria-label="Adjustable bench set to approximately '+deg+' degrees"><defs><linearGradient id="benchFrame" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#555e62"/><stop offset="1" stop-color="#121719"/></linearGradient><linearGradient id="benchPad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a984ce"/><stop offset=".48" stop-color="#73529a"/><stop offset="1" stop-color="#41285e"/></linearGradient></defs><path d="M23 174H297" stroke="#54605b" stroke-width="2"/><path d="M58 169H133M191 169H272M99 167L123 132 247 167M172 132L180 106M129 132H244" fill="none" stroke="#090c0e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M58 169H133M191 169H272M99 167L123 132 247 167M172 132L180 106M129 132H244" fill="none" stroke="url(#benchFrame)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M148 132L'+(pivotX-60*Math.cos(rad))+' '+(pivotY-60*Math.sin(rad))+'" stroke="#868e90" stroke-width="7" stroke-linecap="round"/><path d="M'+pivotX+' '+pivotY+'L'+ex+' '+ey+'" stroke="#20162a" stroke-width="19" stroke-linecap="round"/><path d="M'+pivotX+' '+pivotY+'L'+ex+' '+ey+'" stroke="url(#benchPad)" stroke-width="15" stroke-linecap="round"/><rect x="185" y="97" width="74" height="17" rx="7" fill="url(#benchPad)" stroke="#20162a"/><circle cx="'+pivotX+'" cy="'+pivotY+'" r="4" fill="#d2ff38"/><path d="M'+pivotX+' '+pivotY+'H45" stroke="#b3c0b8" stroke-dasharray="4 5" opacity=".65"/>'+(deg?'<path d="M141 105 A34 34 0 0 1 '+arcX+' '+arcY+'" fill="none" stroke="#d2ff38" stroke-width="2.5"/>':'')+'<text x="266" y="30" text-anchor="middle" fill="#d2ff38" font-size="30" font-weight="850">'+deg+'°</text></svg>'
+}
+function benchSetupPanel(deg){
+ return '<div class="panel bench-setup"><div class="eyebrow">ADJUSTABLE BENCH</div><h2>'+(deg===0?'Flat bench':'Set the backrest')+'</h2>'+benchAngleGraphic(deg)+'<p>Suggested position: '+deg+'°. '+(deg?'Use the closest available bench setting.':'Keep the backrest flat.')+' Lock the adjustment before lifting.</p></div>'
+}
+const preGymFormImage=formImagePage;
+formImagePage=function(){
+ const sel=formSelected,deg=sel.id?benchGuideByExercise[sel.id]:benchGuideByFile[sel.key];
+ return preGymFormImage()+(deg!==undefined?benchSetupPanel(deg):'')
+};
+const preGymProfile=profile;
+profile=function(){
+ const html=preGymProfile();if(baselinePage||formSelected||formLibraryOpen)return html;
+ return html+'<div class="elite-settings-row"><div class="eyebrow">MY GYM</div><h3>Available equipment</h3><p>New workouts use the equipment confirmed in your gym video.</p><div class="gym-equipment">'+gymEquipment.map(([name,description])=>'<div><b>'+esc(name)+'</b><small>'+esc(description)+'</small></div>').join('')+'</div><small>Other selectorized machines are excluded until their exact type is confirmed. Existing training history is kept.</small></div>'
+};
+if(S.profile){syncSchedule();if(!gymAllowed(chart))chart='bench'}
+
 jumpToday();applyLandingTab();
 render();setInterval(tick,500);
 </script></body></html>
