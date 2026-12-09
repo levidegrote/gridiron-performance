@@ -251,6 +251,27 @@ body .inline-weighted-example{margin:8px 0 13px;padding:10px 12px;background:var
 body .inline-weighted-example summary{font-size:13px;color:var(--ui-accent);font-weight:750;cursor:pointer;min-height:28px}
 body .inline-weighted-example img{margin-top:10px;max-height:260px}
 body .inline-weighted-example p{font-size:12px;line-height:1.45;margin:8px 0 0}
+
+/* One image at a time, readable phone-sized coaching, no desktop grid. */
+body .phone-form-card{display:block;width:100%;max-width:100%;min-width:0;margin:12px 0 16px}
+body .phone-form-card .inline-exercise-art{margin:0 0 9px}
+body .phone-photo-frame{display:block;width:100%;max-width:100%;overflow:hidden;border-radius:16px;background:#101713;border:1px solid #b4d95055;box-shadow:0 3px 13px #0003}
+body .phone-photo-cell{display:block;aspect-ratio:9/4;width:100%;background-image:url('./forms/athlete-six-lifts.png');background-size:200% 300%;background-repeat:no-repeat}
+body .phone-photo-frame img{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;border:0;border-radius:0}
+body .phone-photo-labels{display:flex;justify-content:space-between;gap:8px;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.6px;color:var(--ui-accent);padding:7px 4px 0}
+body .phone-form-card figcaption{font-size:12px;margin:5px 0 0;line-height:1.45}
+body .phone-form-instructions,body .phone-original-form{border:1px solid var(--ui-line);border-radius:15px;padding:10px 12px;background:var(--ui-surface);margin:9px 0;max-width:100%}
+body .phone-form-instructions summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px;font-size:14px;font-weight:800;cursor:pointer;color:var(--ui-accent);list-style:none}
+body .phone-form-instructions summary::-webkit-details-marker{display:none}
+body .phone-step-count{color:var(--ui-muted);font-size:11px;font-weight:650;white-space:nowrap}
+body .phone-step-count:after{content:'  +';color:var(--ui-accent);font-size:16px}
+body .phone-form-instructions[open] .phone-step-count:after{content:'  −'}
+body .phone-form-instructions ol{list-style:none;counter-reset:formstep;margin:8px 0 0;padding:0;display:grid;gap:10px}
+body .phone-form-instructions li{display:grid;grid-template-columns:25px minmax(0,1fr);gap:9px;align-items:start;font-size:14px;line-height:1.45;color:var(--ui-ink);counter-increment:formstep}
+body .phone-form-instructions li:before{content:counter(formstep);display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#d2ff38;color:#142000;font-size:12px;font-weight:850}
+body .phone-form-tip{font-size:12px;color:var(--ui-muted);border-top:1px solid var(--ui-line);margin:12px 0 0;padding-top:10px}
+body .inline-weighted-example img{border:1px solid #b4d95055;max-height:none}
+@media(max-width:400px){body .phone-form-instructions{padding:9px 10px}body .phone-form-instructions li{font-size:13px}body .phone-photo-frame{border-radius:13px}}
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -1720,28 +1741,43 @@ uiLight?.addEventListener?.('change',uiApply);uiReduced?.addEventListener?.('cha
 uiApply();
 
 
-/* Inline exercise artwork: one local guide per exercise; no equipment,
-   recommendation, logging or weight progression changes. */
-const weightedSprintAsset='64-weighted-vest-acceleration.svg';
-function weightedSprintExample(){
- return '<details class="inline-weighted-example"><summary>Weighted acceleration example</summary><img src="./forms/'+weightedSprintAsset+'" alt="Athlete wearing a weighted vest during a sprint start and acceleration" loading="lazy" decoding="async"><p>Optional variation only, if your coach approves and a properly fitted vest is available. The programmed 10-yard acceleration is unloaded (0 lb). Do not sprint with loose plates or dumbbells.</p></details>'
+
+/* Phone-first exercise guide cards. New athlete artwork for six core lifts;
+   preserve existing diagrams for remaining exercises. */
+const phoneFormSteps={"squat":["Quads · glutes · core","Set the bar across your upper back; use rack safeties.","Brace, bend hips and knees, and keep feet planted.","Stand smoothly through your whole foot."],"bench":["Chest · triceps · shoulders","Lie flat with feet planted; use safeties or a spotter.","Lower the bar toward your chest under control.","Press up with wrists stacked over elbows."],"rdl":["Hamstrings · glutes","Stand tall with the bar close to your thighs.","Keep knees soft and hinge at your hips.","Extend your hips to stand without leaning back."],"row":["Upper back · biceps","Lock the adjustable bench near 30–45°; support your chest.","Pull dumbbells toward your ribs, elbows moving back.","Lower slowly without swinging."],"split":["Quads · glutes","Place your rear foot on a stable flat bench.","Lower with your front knee aligned with your foot.","Push through your front foot to stand; switch sides."],"front":["Quads · core","Support the bar across the front of your shoulders; keep elbows high.","Brace and bend hips and knees.","Stand through your whole foot with torso controlled."],"incline":["Upper chest · shoulders · triceps","Lock the bench near 30° and hold dumbbells above your chest.","Lower with wrists stacked over elbows.","Press up smoothly."],"face":["Rear shoulders · upper back","Set a rope cable near face height; take a stable stance.","Pull toward your face and separate the rope ends.","Return slowly without arching."],"shrug":["Upper traps","Stand tall with dumbbells at your sides.","Raise your shoulders straight up.","Lower smoothly without rolling shoulders."],"curl":["Biceps","Stand with dumbbells by your sides.","Bend your elbows without moving your upper arms.","Lower under control."],"calf":["Calves","Stand on one foot near a stable support.","Rise onto the ball of your foot.","Lower slowly, then switch legs."],"pallof":["Core · anti-rotation","Stand sideways to a cable at chest height.","Press the handle straight forward from your chest.","Return without rotating your torso."],"jump":["Leg power","Stand in front of a low, stable box.","Swing your arms, jump and land softly on top.","Stand and step down; stop if landing quality drops."],"broad":["Leg power","Start with feet hip-width and hips hinged slightly.","Swing your arms and jump forward.","Land softly on both feet and reset."],"sprint":["Legs · glutes · acceleration","Start in a staggered stance behind the line.","Drive into the ground and pump your arms.","Accelerate through 10 yards, then slow safely and recover."],"cod":["Legs · agility","Place markers five yards to either side of the middle.","Sprint five yards, change direction and sprint ten yards.","Turn and sprint five yards back; brake under control."],"med":["Core · rotational power","Stand sideways in an approved throwing area with a medicine ball.","Rotate through your hips and release toward a safe target.","Reset and repeat on both sides."],"hip":["Hip mobility","Sit with bent knees and feet on the floor.","Rotate both knees from one side to the other.","Move slowly without forcing your range."],"deadbug":["Core · trunk control","Lie on your back, arms up and knees bent.","Extend opposite arm and leg, keeping your lower back controlled.","Return and alternate sides while breathing."],"neck":["Neck control","Sit or stand tall with a neutral neck.","Press gently against your hand without moving your head.","Hold five seconds, release; never use added weight."],"deadlift":["Glutes · hamstrings · back","Set feet beneath the bar and grip outside your legs.","Brace, push through the floor and stand with bar close.","Hinge and bend knees to lower; reset."],"pausebench":["Chest · triceps","Set up on a flat bench with safeties or spotter.","Lower and pause gently at the chest without bouncing.","Press back up smoothly."],"ohp":["Shoulders · triceps","Hold dumbbells at shoulder height; stand or use an upright bench.","Brace and press overhead without arching.","Lower under control."],"dbrow":["Upper back · biceps","Support one hand on a stable flat bench.","Pull your dumbbell toward your hip without twisting.","Lower slowly and switch sides."],"dbbench":["Chest · shoulders · triceps","Lie on a flat bench with feet planted.","Lower dumbbells to a comfortable depth.","Press up with wrists stacked."],"goblet":["Quads · glutes · core","Hold one dumbbell close to your chest.","Sit between your hips with feet planted.","Stand tall without rushing."],"dbrdl":["Hamstrings · glutes","Hold dumbbells in front of thighs with knees soft.","Hinge at hips and keep weights close to legs.","Stand by extending your hips."],"triceps":["Triceps","Face a high cable, elbows beside your body.","Press the handle down while upper arms stay still.","Return slowly."],"bwSquat":["Quads · glutes","Stand with feet about shoulder-width.","Bend hips and knees, keeping feet planted.","Stand smoothly with knees aligned."],"pushup":["Chest · shoulders · triceps","Place hands on the floor or a stable elevated surface.","Keep your body aligned and lower your chest.","Press up without sagging."],"bridge":["Glutes · hamstrings","Lie on your back with knees bent and feet planted.","Press through your feet and lift your hips.","Lower without over-arching your back."],"reverseLunge":["Quads · glutes","Stand with feet hip-width.","Step one foot back and lower under control.","Push through the front foot and switch sides."],"birdDog":["Core · back stability","Begin on hands and knees with a neutral spine.","Reach opposite arm and leg without twisting.","Return and alternate sides."],"proneY":["Upper back · shoulders","Lie face down, arms in a Y, thumbs up.","Lift arms gently without shrugging or arching.","Lower under control; avoid added weight unless coached."],"plank":["Core · trunk stability","Support yourself on forearms and toes.","Keep a straight, comfortable body line; breathe normally.","Hold for the prescribed time and lower to rest."]};
+const photoLiftCells={squat:[0,0],bench:[1,0],rdl:[0,1],row:[1,1],split:[0,2],front:[1,2]};
+const weightedSprintAsset='athlete-weighted-acceleration.png';
+function exercisePhoto(id){
+ const key=formMatches[id],cell=photoLiftCells[id],name=E[id][0];
+ if(cell)return '<div class="phone-photo-frame" role="img" aria-label="'+esc(name)+' illustrated setup and movement"><div class="phone-photo-cell" style="background-position:'+cell[0]*100+'% '+cell[1]*50+'%"></div></div><div class="phone-photo-labels"><span>01 · Setup</span><span>02 · Movement</span></div>';
+ return key?'<div class="phone-photo-frame"><img src="./forms/'+esc(key)+'" alt="'+esc(name)+' exercise form reference" decoding="async"></div>':'';
 }
-function currentExerciseArtwork(id){
- const key=formMatches[id];if(!key||!gymAllowed(id))return '';
- return '<figure class="inline-exercise-art"><img src="./forms/'+esc(key)+'" alt="'+esc(E[id][0])+' exercise form reference" decoding="async"><figcaption>Exercise form · Open View form for coaching cues.</figcaption></figure>'+(id==='sprint'?weightedSprintExample():'')
+function weightedSprintExample(){
+ return '<details class="inline-weighted-example"><summary>Optional weighted-vest example</summary><img src="./forms/'+weightedSprintAsset+'" alt="Athlete wearing a weighted vest during acceleration" loading="lazy" decoding="async"><p>Only if your coach approves and a suitable vest is available. Your programmed sprint is unloaded (0 lb). Do not run with dumbbells or loose plates.</p></details>'
+}
+function currentExerciseArtwork(id,expanded=false){
+ if(!gymAllowed(id)||!phoneFormSteps[id])return '';
+ const [muscles,...steps]=phoneFormSteps[id],photo=exercisePhoto(id);
+ if(!photo)return '';
+ return '<section class="phone-form-card" aria-label="'+esc(E[id][0])+' technique"><figure class="inline-exercise-art">'+photo+'<figcaption>'+esc(muscles)+'</figcaption></figure><details class="phone-form-instructions" '+(expanded?'open':'')+'><summary><span>How to perform</span><span class="phone-step-count">3 steps</span></summary><ol>'+steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="phone-form-tip">'+esc(E[id][4])+'</p></details>'+(id==='sprint'?weightedSprintExample():'')+'</section>'
 }
 const illustratedWorkout=workouts;
 workouts=function(){
- let html=illustratedWorkout();
+ const html=illustratedWorkout();
  if(!account||!S.profile||baselinePage||formSelected||checkinOpen||day>4||!html.includes('class="panel focus"'))return html;
  const p=plan(),a=activeSet(p);if(!a)return html;
  const id=p.ex[a[0]].id,art=currentExerciseArtwork(id);
- if(!art)return html;
- // Put the guide below the exercise name, above weight and rep controls.
- return html.replace('<h1>'+E[id][0]+'</h1>','<h1>'+E[id][0]+'</h1>'+art)
+ return art?html.replace('<h1>'+E[id][0]+'</h1>','<h1>'+E[id][0]+'</h1>'+art):html
 };
 const illustratedFormPage=formImagePage;
-formImagePage=function(){const html=illustratedFormPage();return formSelected?.id==='sprint'?html+weightedSprintExample():html};
+formImagePage=function(){
+ let html=illustratedFormPage();
+ const id=formSelected?.id||Object.keys(formMatches).find(k=>gymAllowed(k)&&formMatches[k]===formSelected?.key);
+ if(!id||!phoneFormSteps[id])return html;
+ const art=currentExerciseArtwork(id,true);
+ const original=html.match(/<a href="\.\/forms\/[^"]+" target="_blank" rel="noopener"><img class="form-illustration"[\s\S]*?<\/a><p class="section-note">[\s\S]*?<\/p>/);
+ return original?html.replace(original[0],art+(photoLiftCells[id]?'<details class="phone-original-form"><summary>Original technique diagram</summary>'+original[0]+'</details>':'')):html.replace('</h1>','</h1>'+art)
+};
 
 jumpToday();applyLandingTab();
 render();setInterval(tick,500);
