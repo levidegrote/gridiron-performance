@@ -209,7 +209,26 @@ body dialog.difficulty-screen[open]{animation:ui-sheet .38s cubic-bezier(.19,1.2
 html[data-ui-motion=off] body *,html[data-ui-motion=off] body *:before,html[data-ui-motion=off] body *:after{animation-duration:.001ms!important;transition-duration:.001ms!important}
 @media(prefers-reduced-motion:reduce){body *,body *:before,body *:after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 
-</style></head><body><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
+
+/* Optical and accessibility audit. Keep the physical plate art opaque. */
+.ui-optics-defs{position:absolute;pointer-events:none;width:0;height:0;overflow:hidden}
+html[data-ui-optics=on] body .ui-island:before{backdrop-filter:url(#uiGlassRefraction) blur(22px) saturate(165%)}
+body header.ui-header.ui-bright{--ui-glass:rgba(242,250,230,.94);--ui-glass-ink:#17251a;--ui-glass-accent:#365600}
+body nav.ui-dock.ui-bright{--ui-glass:rgba(242,250,230,.94)}
+body .ui-island:not(.ui-bright){--ui-glass-ink:#f5fff4}
+html[data-ui-theme=light] body .ui-island:not(.ui-bright){--ui-glass-ink:#17251a}
+body .account-welcome,body .elite-metrics .statlabel{color:var(--ui-muted)}
+body .account-welcome b,body .restbanner:not(:empty){color:var(--ui-accent)}
+body dialog.difficulty-screen{color:#f7faf7;background:linear-gradient(155deg,#29362efa,#131c1cf7)}
+body dialog.difficulty-screen h2,body dialog.difficulty-screen strong,body dialog.difficulty-screen .difficulty-stats strong{color:#f7faf7}
+body dialog.difficulty-screen small,body dialog.difficulty-screen label,body dialog.difficulty-screen .difficulty-counter{color:#c6d4cb}
+body dialog.difficulty-screen .eyebrow{color:#d2ff38}
+body dialog.difficulty-screen .difficulty-log{color:#152000;background:linear-gradient(145deg,#ebff92,#d2ff38,#b7e32c)}
+body dialog.difficulty-screen .difficulty-back{color:#d2ff38}
+@media(prefers-reduced-transparency:reduce){html[data-ui-optics=on] body .ui-island:before,body .ui-island:before{background:var(--ui-glass);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+@media(prefers-contrast:more){body .ui-island:before{background:#18251d;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html[data-ui-theme=light] body .ui-island:before,body .ui-island.ui-bright:before{background:#f4faef}body .ui-island{border-color:#78867c}}
+
+</style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -1483,6 +1502,11 @@ function uiApply(){
  uiRoot.dataset.uiTheme=theme==='system'?(uiLight?.matches?'light':'dark'):theme;
  uiRoot.dataset.uiMaterial=['standard','tinted','clear'].includes(uiPrefs.material)?uiPrefs.material:'standard';
  uiRoot.dataset.uiMotion=uiPrefs.motion&&!uiReduced?.matches?'on':'off';
+ // SVG backdrop displacement is an optional Chromium enhancement. Safari
+ // retains the blur, tint, rim and moving highlights without this filter.
+ const ua=navigator.userAgent||'';
+ const opticalSupport=/Chrome\/|Chromium\/|Edg\//.test(ua)&&!/iPhone|iPad|iPod|CriOS/.test(ua)&&window.CSS?.supports?.('backdrop-filter','url(#uiGlassRefraction) blur(20px)');
+ uiRoot.dataset.uiOptics=opticalSupport&&!window.matchMedia?.('(prefers-reduced-transparency: reduce)')?.matches?'on':'off';
  try{localStorage.setItem(uiKey,JSON.stringify(uiPrefs))}catch{}
 }
 function uiAppearance(){
@@ -1542,14 +1566,35 @@ function uiLightAt(x,y){
  uiRoot.style.setProperty('--ui-light-y',Math.round(Math.max(0,Math.min(100,y)))+'%');
  uiRoot.style.setProperty('--ui-edge-angle',Math.round(100+x*1.3)+'deg')
 }
+function uiColorLuminance(rgb){
+ const m=String(rgb).match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+))?\s*\)$/i);
+ if(!m||m[4]!==undefined&&Number(m[4])<.65)return null;
+ const c=m.slice(1,4).map(v=>{const n=Math.max(0,Math.min(255,Number(v)))/255;return n<=.04045?n/12.92:Math.pow((n+.055)/1.055,2.4)});
+ return c[0]*.2126+c[1]*.7152+c[2]*.0722
+}
+function uiSurfaceBrightness(layers,island){
+ for(const n of layers){
+  if(island.contains(n)||n.closest?.('.ui-island')||n.id==='uiExpand')continue;
+  if(n.closest?.('.elite-hero,.program-option.selected-program,.calendar button.selected,.elite-day.today'))return true;
+  // Images are not sampled as pixels. Use an opaque-enough tint over media.
+  if(n.closest?.('.plate-graphic,.form-illustration,.difficulty-hero,img,video,canvas'))return false;
+  if(n===document.body||n===uiRoot||n===app)continue;
+  if(typeof window.getComputedStyle==='function'){
+   const l=uiColorLuminance(window.getComputedStyle(n).backgroundColor);
+   if(l!==null)return l>.48
+  }
+ }
+ return uiRoot.dataset.uiTheme==='light'
+}
 function uiSampleBackdrop(){
- if(!uiDock||!document.elementsFromPoint||uiGesture)return;
- const r=uiDock.getBoundingClientRect();if(!r.width)return;
- // Sample actual DOM surfaces underneath the glass, not the user's camera.
- const layers=document.elementsFromPoint(r.left+r.width*.5,r.top+r.height*.5);
- const underlying=layers.find(n=>!uiDock.contains(n)&&n.id!=='uiExpand'&&n.closest?.('.elite-hero,.program-option.selected-program,.form-illustration,.plate-graphic'));
- const bright=!!underlying?.closest('.elite-hero,.program-option.selected-program');
- uiDock.classList.toggle('ui-bright',bright)
+ if(!document.elementsFromPoint||uiGesture)return;
+ const islands=[uiDock,app.querySelector('header.ui-header')].filter(Boolean);
+ for(const island of islands){
+  const r=island.getBoundingClientRect();if(!r.width||!r.height)continue;
+  // Sample three actual underlying DOM surfaces, giving the middle more weight.
+  const y=r.top+r.height*.5,values=[.2,.5,.8].map(x=>uiSurfaceBrightness(document.elementsFromPoint(r.left+r.width*x,y),island));
+  island.classList.toggle('ui-bright',values.filter(Boolean).length>=2)
+ }
 }
 function uiOnScroll(){
  if(uiScrollQueued)return;uiScrollQueued=true;
@@ -1566,6 +1611,7 @@ function uiReleaseGesture(cancel=false,e=null){
   if(e?.cancelable)e.preventDefault();
   try{if(g.dock.hasPointerCapture(g.id))g.dock.releasePointerCapture(g.id)}catch{}
   g.dock.classList.remove('ui-dragging');
+  if(!cancel&&e&&Number.isFinite(e.clientX))g.index=uiNearestSlot(g.centers,e.clientX);
   if(!cancel){const button=g.buttons[g.index];if(button?.isConnected){button.click();uiSetCompact(false)}}
  }
  uiSnapDock()
@@ -1583,6 +1629,7 @@ function uiBindDock(dock){
  dock.addEventListener('pointerdown',e=>{
   const button=e.target.closest('button[data-tab]');
   if(!button||e.button!==0||e.isPrimary===false||uiGesture)return;
+  uiSuppressUntil=0; // A fresh intentional tap must not be swallowed after a slide.
   const buttons=uiDockButtons(dock),centers=buttons.map(b=>{const r=b.getBoundingClientRect();return r.left+r.width/2});
   const g={dock,buttons,centers,id:e.pointerId,x:e.clientX,startX:e.clientX,startY:e.clientY,index:buttons.indexOf(button),dragging:false,timer:null};
   uiGesture=g;g.timer=setTimeout(()=>uiActivateGesture(g),160)
@@ -1605,7 +1652,7 @@ render=function(){
  const header=app.querySelector('header');if(header)header.classList.add('ui-island','ui-header');
  uiDock=app.querySelector('nav');if(uiDock&&uiDock.style.display!=='none'){
   uiBindDock(uiDock);
-  requestAnimationFrame(uiSnapDock);
+  requestAnimationFrame(()=>{uiSnapDock();uiSampleBackdrop()});
  }
  let expand=$('uiExpand');
  if(!expand&&uiDock){expand=document.createElement('button');expand.id='uiExpand';expand.type='button';expand.className='ui-island';expand.setAttribute('aria-label','Expand navigation');expand.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';app.append(expand)}
