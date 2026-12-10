@@ -660,6 +660,19 @@ html[data-fit-workout="true"][data-fit-stage="tight"] body .workout-week-heading
 html[data-fit-workout="true"] body #app{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 html[data-fit-workout="true"][data-fit-stage="tight"] body .fit-coach-dialog .athlete-coaching{display:grid}
 
+
+/* Dock never obscures the last control; allow safe scrolling only when fitting fails. */
+html[data-fit-workout="true"] body main#app{padding-bottom:0!important}
+html[data-fit-workout="true"][data-fit-overflow="true"] body main#app{padding-bottom:calc(65px + env(safe-area-inset-bottom,0px))!important}
+html[data-fit-workout="true"][data-fit-overflow="false"] body{min-height:100dvh}
+html[data-fit-workout="true"] body .fit-coach-dialog:not([open]){display:none!important}
+html[data-fit-workout="true"][data-fit-stage="minimal"] body .reference-layout .four-photo-guide:not(.two-photo-guide){grid-template-columns:repeat(4,minmax(0,1fr))}
+html[data-fit-workout="true"][data-fit-stage="minimal"] body .reference-layout .individual-photos figcaption{font-size:8px;border:0;background:#101019dc;left:2px;bottom:2px;max-width:calc(100% - 4px);border-radius:5px}
+html[data-fit-workout="true"][data-fit-stage="minimal"] body .reference-layout .workout-action-card p{display:none}
+html[data-fit-workout="true"][data-fit-stage="minimal"] body .fit-coach-dialog .athlete-coaching{display:grid}
+html[data-fit-workout="true"] body .fit-coach-dialog .athlete-coaching .coach-muscle-figures svg{max-height:150px;width:100%;height:auto}
+html[data-fit-workout="true"] body .fit-coach-dialog .face-muscle-art{max-height:180px;width:auto;max-width:100%}
+html[data-fit-workout="true"] body .fit-coach-dialog .reference-equipment img{max-width:100%;height:auto}
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script src="./forms/athletes/index.js"></script><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -2537,12 +2550,16 @@ function fitMeasure(){
   if(rows){pose=Math.max(50,Math.min(84,Math.floor(pose+(limit-focus.getBoundingClientRect().bottom-window.scrollY)/rows)));root.style.setProperty('--fit-pose-height',pose+'px')}
  }else button.textContent='Technique & coaching →';
  // Keep the bottom reachable even for large accessibility fonts / very short screens.
+ // On very short displays use a single row of photos, leaving logging controls intact.
+ if(focus.getBoundingClientRect().bottom+window.scrollY>limit+1&&rows>1){
+  root.dataset.fitStage='minimal';root.style.setProperty('--fit-pose-height','58px');
+ }
  root.dataset.fitOverflow=String(focus.getBoundingClientRect().bottom+window.scrollY>limit+1);
 }
 function fitSchedule(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitMeasure)}
 const fitPreviousRender=render;
 render=function(){
- const root=document.documentElement;root.dataset.fitWorkout='false';root.dataset.fitStage='normal';
+ const root=document.documentElement;root.dataset.fitWorkout='false';root.dataset.fitStage='normal';root.dataset.fitOverflow='true';
  fitPreviousRender();
  const focus=app.querySelector('.panel.focus.reference-layout');
  const compact=tab==='workouts'&&!!focus&&window.innerWidth<=600&&window.innerHeight>window.innerWidth&&!baselinePage&&!formSelected&&!checkinOpen&&!programOpen;
