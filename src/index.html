@@ -383,6 +383,65 @@ html[data-workout-page="true"][data-ui-theme="dark"] body nav.ui-dock .ui-select
 html[data-workout-page="true"] body .visual-extra-details{margin-top:9px}
 @media(max-width:450px){html[data-workout-page="true"] body .athlete-coaching.has-bar{grid-template-columns:minmax(0,1fr)}html[data-workout-page="true"] body .bar-coaching .platebox .row button{min-height:42px;font-size:13px}html[data-workout-page="true"] body .bar-coaching .plate-graphic svg{max-height:200px}html[data-workout-page="true"] body .athlete-coaching>section{padding:12px}}
 
+
+/* Compact photo-led workout cockpit. All interactive controls retain their existing IDs. */
+html[data-workout-page="true"] body #app{padding-inline:clamp(8px,2.7vw,18px)}
+html[data-workout-page="true"] body .panel.focus.reference-layout{padding:10px;display:grid;gap:9px;border:1px solid #9864cc8a;background:linear-gradient(145deg,#201729,#11121c 46%);box-shadow:0 0 24px #8e43dc22,inset 0 1px 0 #d6a9ff30}
+html[data-workout-page="true"] body .reference-layout>h1{font-size:clamp(26px,6.6vw,38px);margin:0;line-height:1.08;text-transform:capitalize}
+html[data-workout-page="true"] body .reference-layout>.eyebrow{margin:0;letter-spacing:.07em}
+html[data-workout-page="true"] body .reference-layout .athlete-workout-guide{display:grid;gap:8px;margin:0;min-width:0}
+html[data-workout-page="true"] body .reference-layout .visual-howto-heading{display:none}
+html[data-workout-page="true"] body .reference-layout .inline-exercise-art{margin:0}
+html[data-workout-page="true"] body .four-photo-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+html[data-workout-page="true"] body .four-photo-guide figure{margin:0;min-width:0;overflow:hidden;border:1px solid #ba83ec85;border-radius:13px;background:#10111c}
+html[data-workout-page="true"] body .four-photo-frame{display:block;aspect-ratio:2/1;background-size:200% 200%;background-repeat:no-repeat;background-color:#10111c}
+html[data-workout-page="true"] body .four-photo-guide figcaption{display:flex;align-items:center;gap:5px;font-weight:800;font-size:clamp(9px,2.6vw,12px);padding:5px 6px;color:#f8f4ff;line-height:1.25;min-height:29px;text-transform:uppercase}
+html[data-workout-page="true"] body .four-photo-guide figcaption b{width:18px;height:18px;flex:0 0 18px;border-radius:50%;background:#c57aff;color:#170923;display:grid;place-items:center;font-size:10px}
+html[data-workout-page="true"] body .reference-layout .athlete-credit{font-size:10px;margin:4px 2px 0}
+html[data-workout-page="true"] body .reference-layout .athlete-coaching.has-bar{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:7px;margin:0}
+html[data-workout-page="true"] body .reference-layout .athlete-coaching{margin:0;gap:7px}
+html[data-workout-page="true"] body .reference-layout .athlete-coaching>section{padding:8px;min-width:0;border-radius:14px;background:linear-gradient(145deg,#1d1a28,#13141e);border-color:#a88cc14f;color:#f6f1ff}
+html[data-workout-page="true"] body .reference-layout .athlete-coaching h3{font-size:clamp(12px,3.2vw,16px);margin:0 0 5px}
+html[data-workout-page="true"] body .reference-layout .coach-muscle-figures{display:grid;grid-template-columns:1fr 1fr;gap:3px;max-width:230px;margin:2px auto 5px}
+html[data-workout-page="true"] body .coach-muscle-figures .muscle-figure{min-width:0;margin:0}
+html[data-workout-page="true"] body .coach-muscle-figures .muscle-figure svg{width:100%;height:auto;max-height:145px;margin:0 auto}
+html[data-workout-page="true"] body .coach-muscle-figures .muscle-figure small{display:none}
+html[data-workout-page="true"] body .coach-muscle-figures .silhouette{fill:#3c3947;stroke:#aaa3b5;stroke-width:1.3}
+html[data-workout-page="true"] body .coach-muscle-figures [data-coach-muscle]{fill:#666170;stroke:#292632;stroke-width:1.1}
+html[data-workout-page="true"] body .coach-muscle-figures .primary-muscle{fill:#b94df3;stroke:#e7b5ff;stroke-width:1.2}
+html[data-workout-page="true"] body .coach-muscle-figures .secondary-muscle{fill:#9259c6;stroke:#d0b2ec;stroke-width:1.1}
+html[data-workout-page="true"] body .coach-muscle-caption{font-size:clamp(10px,2.6vw,12px);line-height:1.35;margin:3px 0;color:#e6deee}
+html[data-workout-page="true"] body .coach-muscle-caption b{color:#d99bff}
+html[data-workout-page="true"] body .reference-layout .bar-coaching{padding:7px}
+html[data-workout-page="true"] body .reference-layout .bar-coaching .plate-graphic svg{height:auto;max-height:150px;width:100%;max-width:100%;aspect-ratio:480/248}
+html[data-workout-page="true"] body .reference-layout .bar-coaching .platebox>.eyebrow{display:none}
+html[data-workout-page="true"] body .reference-layout .bar-coaching .platebox>small{font-size:9px;line-height:1.3;margin-top:5px}
+html[data-workout-page="true"] body .reference-layout .bar-coaching .platebox .row button{font-size:10px;padding:5px 2px;min-height:32px}
+html[data-workout-page="true"] body .reference-layout .workout-entry-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;align-items:stretch}
+html[data-workout-page="true"] body .reference-layout .workout-entry-card{min-width:0;padding:8px;border:1px solid #a88cc14f;border-radius:14px;background:linear-gradient(145deg,#201b2c,#13141d)}
+html[data-workout-page="true"] body .reference-layout .workout-entry-card label{font-size:9px;line-height:1.3;letter-spacing:.045em;margin:0 0 4px;color:#d9d1e3}
+html[data-workout-page="true"] body .reference-layout .entry-line+.entry-line{border-top:1px solid #a88cc12d;margin-top:7px;padding-top:7px}
+html[data-workout-page="true"] body .reference-layout .entry-line .row{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:3px;margin:0;align-items:center;width:100%}
+html[data-workout-page="true"] body .reference-layout .entry-line .row>.step{width:36px;min-width:0;max-width:100%;height:42px;min-height:42px;margin:0;padding:0;border-radius:11px;font-size:20px;line-height:1}
+html[data-workout-page="true"] body .reference-layout .entry-line input.biginput{width:100%;min-width:0;max-width:100%;height:42px;font-size:clamp(19px,5vw,27px)!important;padding:0 1px;margin:0;text-align:center;color:#f7f2ff}
+html[data-workout-page="true"] body .reference-layout .entry-line input[type=number]{appearance:textfield;-moz-appearance:textfield}
+html[data-workout-page="true"] body .reference-layout .entry-line input[type=number]::-webkit-inner-spin-button,html[data-workout-page="true"] body .reference-layout .entry-line input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+html[data-workout-page="true"] body .reference-layout .workout-action-card{display:flex;flex-direction:column;justify-content:center;gap:8px}
+html[data-workout-page="true"] body .reference-layout .workout-action-card .donebtn{min-height:54px;width:100%;margin:0;padding:8px 4px;font-size:clamp(13px,3.8vw,19px);line-height:1.2;border-radius:15px;white-space:normal}
+html[data-workout-page="true"] body .reference-layout .workout-action-card .skip-exercise-row{margin:0;display:block}
+html[data-workout-page="true"] body .reference-layout .workout-action-card .skip-exercise{width:100%;min-height:44px;margin:0;border:1px solid #b2a0ca65;border-radius:15px;font-size:12px;padding:6px 3px;color:#f4edff}
+html[data-workout-page="true"] body .reference-layout .workout-action-card p{font-size:10px;line-height:1.4;margin:0!important;text-align:center;color:#c7bfd4}
+html[data-workout-page="true"] body .reference-layout .workout-action-card .set-heading-copy{font-size:10px;color:#d6b3fc}
+html[data-workout-page="true"] body .reference-layout .workout-action-card #liveSetHeading{font-size:11px;line-height:1.35;text-align:center;display:block;color:#ddc4ff}
+html[data-workout-page="true"] body .reference-layout .visual-extra-details{margin:0;border-radius:12px;padding:7px 10px}
+html[data-workout-page="true"] body .reference-layout .entry-details{padding:9px 11px;border:1px solid #a88cc13f;border-radius:12px;background:#181622;color:#e4dced;margin:0}
+html[data-workout-page="true"] body .reference-layout .entry-details summary{font-size:12px;font-weight:650}
+html[data-workout-page="true"] body .reference-layout .entry-details p,html[data-workout-page="true"] body .reference-layout .entry-details small{font-size:11px;line-height:1.5;margin:6px 0;display:block}
+@media(max-width:340px){html[data-workout-page="true"] body .reference-layout .workout-entry-grid{grid-template-columns:1fr}html[data-workout-page="true"] body .reference-layout .entry-line .row{grid-template-columns:44px minmax(0,1fr) 44px}html[data-workout-page="true"] body .reference-layout .entry-line .row>.step{width:44px}html[data-workout-page="true"] body .reference-layout .athlete-coaching.has-bar{grid-template-columns:minmax(0,1fr)}}
+html[data-ui-theme="light"][data-workout-page="true"] body .panel.focus.reference-layout,html[data-ui-theme="light"][data-workout-page="true"] body .reference-layout .workout-entry-card,html[data-ui-theme="light"][data-workout-page="true"] body .reference-layout .athlete-coaching>section,html[data-ui-theme="light"][data-workout-page="true"] body .reference-layout .entry-details{background:var(--ui-surface);color:var(--ui-ink)}
+html[data-ui-theme="light"][data-workout-page="true"] body .reference-layout :is(.coach-muscle-caption,.workout-entry-card label,.workout-action-card p,.workout-action-card .skip-exercise,.entry-line input.biginput){color:var(--ui-ink)}
+html[data-ui-theme="light"][data-workout-page="true"] body .reference-layout :is(.coach-muscle-caption b,#liveSetHeading){color:var(--ui-accent)}
+
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -1985,6 +2044,79 @@ render=function(){
   const slot=document.createElement('section');slot.className='bar-coaching';slot.setAttribute('aria-label','Live barbell loading diagram');
   slot.append(bar);coaching.append(slot);coaching.classList.add('has-bar');
  }
+};
+
+
+/* Four verified image cells for bench. Other guides retain their existing exercise-specific poses. */
+const benchReferenceSheet="data:image/webp;base64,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";
+const previousReferencePhoto=exercisePhoto;
+exercisePhoto=function(id){
+ if(id!=='bench'&&id!=='pausebench')return previousReferencePhoto(id);
+ const captions=['Start position',id==='pausebench'?'Pause at chest':'Lower under control','Press up','Finish position'];
+ return '<div class="four-photo-guide">'+captions.map((label,i)=>'<figure><div class="four-photo-frame" role="img" aria-label="'+esc(label)+'" style="background-image:url('+benchReferenceSheet+');background-position:'+(i%2*100)+'% '+(Math.floor(i/2)*100)+'%"></div><figcaption><b>'+(i+1)+'</b>'+esc(label)+'</figcaption></figure>').join('')+'</div><p class="athlete-credit">AI-generated form illustration. Use a spotter or rack safeties.</p>'
+};
+const coachMuscleSets={
+ bench:[['chest'],['shoulders','triceps']],pausebench:[['chest'],['shoulders','triceps']],dbbench:[['chest'],['shoulders','triceps']],incline:[['chest'],['shoulders','triceps']],pushup:[['chest'],['shoulders','triceps','core']],
+ squat:[['quads','glutes'],['core','hamstrings']],front:[['quads','glutes'],['core']],goblet:[['quads','glutes'],['core']],bwSquat:[['quads','glutes'],['core']],split:[['quads','glutes'],['hamstrings']],reverseLunge:[['quads','glutes'],['hamstrings']],
+ rdl:[['hamstrings','glutes'],['back','core']],dbrdl:[['hamstrings','glutes'],['back','core']],deadlift:[['glutes','hamstrings'],['back','quads','core']],trap:[['glutes','quads'],['hamstrings','back']],bridge:[['glutes'],['hamstrings','core']],
+ row:[['back'],['biceps','traps']],dbrow:[['back'],['biceps','core']],face:[['shoulders','traps'],['back']],shrug:[['traps'],[]],curl:[['biceps'],[]],ohp:[['shoulders'],['triceps','core']],land:[['shoulders'],['chest','triceps','core']],triceps:[['triceps'],[]],calf:[['calves'],[]],
+ pallof:[['core'],[]],deadbug:[['core'],[]],birdDog:[['core','glutes'],['back']],proneY:[['traps','shoulders'],['back']],plank:[['core'],['shoulders']],jump:[['quads','glutes','calves'],['hamstrings']],broad:[['quads','glutes','calves'],['hamstrings']],sprint:[['glutes','hamstrings','quads'],['calves','core']],cod:[['quads','glutes'],['calves','core']],med:[['core'],['shoulders','glutes']],hip:[[],[]],neck:[[],[]]
+};
+function addWorkoutMuscleMap(section,id){
+ const [primary,secondary]=coachMuscleSets[id]||[[],[]];
+ if(!primary.length&&!secondary.length)return;
+ const wrap=document.createElement('div');wrap.className='coach-muscle-figures';wrap.setAttribute('aria-label','Simplified front and back muscle diagram');wrap.innerHTML=muscleFigure(false)+muscleFigure(true);
+ for(const n of wrap.querySelectorAll('[data-muscle]')){
+  const k=n.dataset.muscle;n.removeAttribute('data-muscle');n.setAttribute('data-coach-muscle',k);n.setAttribute('class',primary.includes(k)?'primary-muscle':secondary.includes(k)?'secondary-muscle':'');
+ }
+ const previous=section.querySelector('.athlete-muscles');
+ if(previous)previous.remove();
+ section.append(wrap);
+ for(const [name,keys] of [['Primary',primary],['Secondary',secondary]]){
+  if(!keys.length)continue;
+  const p=document.createElement('p');p.className='coach-muscle-caption';p.innerHTML='<b>'+name+':</b> '+esc(keys.map(k=>muscleNames[k]||k).join(', '));section.append(p);
+ }
+}
+const referenceWorkoutRender=render;
+render=function(){
+ referenceWorkoutRender();
+ if(tab!=='workouts')return;
+ const focus=app.querySelector('.panel.focus'),guide=focus?.querySelector('.athlete-workout-guide');
+ if(!focus||!guide)return;
+ const p=plan(),a=activeSet(p);if(!a)return;
+ const id=p.ex[a[0]].id;
+ const muscles=guide.querySelector('.athlete-coaching>section:first-child');
+ if(muscles)addWorkoutMuscleMap(muscles,id);
+ const fields=['focusWeight','focusReps','liveSetCount'].map(k=>{
+  const input=focus.querySelector('#'+k),row=input?.closest('.row');
+  const label=row?.previousElementSibling;
+  return input&&row&&label?.tagName==='LABEL'?{input,row,label,note:row.nextElementSibling?.tagName==='SMALL'?row.nextElementSibling:null}:null;
+ });
+ const log=focus.querySelector('.donebtn'),skip=focus.querySelector('.skip-exercise-row');
+ if(fields.some(f=>!f)||!log||!skip)return;
+ focus.classList.add('reference-layout');
+ const heading=focus.querySelector('#liveSetHeading')?.closest('.row');
+ const feedback=skip.nextElementSibling?.tagName==='P'?skip.nextElementSibling:null;
+ const grid=document.createElement('div');grid.className='workout-entry-grid';
+ const values=document.createElement('section');values.className='workout-entry-card';values.setAttribute('aria-label','Current set controls');
+ const actions=document.createElement('section');actions.className='workout-entry-card workout-action-card';actions.setAttribute('aria-label','Log your current set');
+ const notes=document.createElement('details');notes.className='entry-details';notes.innerHTML='<summary>Weight guidance &amp; technique</summary>';
+ const coach=focus.querySelector('.coach');
+ if(coach)notes.append(coach);
+ for(const field of fields){
+  const item=document.createElement('div');item.className='entry-line';
+  if(field.input.id==='focusWeight')field.label.textContent='Current set weight (lb)';
+  if(field.input.id==='liveSetCount')field.label.textContent='Total sets';
+  item.append(field.label,field.row);values.append(item);
+  if(field.note)notes.append(field.note);
+ }
+ if(heading)actions.append(heading);
+ actions.append(log,skip);if(feedback)actions.append(feedback);
+ grid.append(values,actions);guide.after(grid);
+ const technique=guide.querySelector('.visual-extra-details');
+ if(technique)grid.after(technique);
+ const form=focus.querySelector('#formDetails');if(form){notes.append(form)}
+ if(notes.children.length>1)(technique||grid).after(notes);
 };
 
 jumpToday();applyLandingTab();
