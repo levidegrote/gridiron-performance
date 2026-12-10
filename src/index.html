@@ -1749,6 +1749,7 @@ const photoLiftCells={squat:[0,0],bench:[1,0],rdl:[0,1],row:[1,1],split:[0,2],fr
 const weightedSprintAsset='athlete-weighted-acceleration.png';
 function exercisePhoto(id){
  const key=formMatches[id],cell=photoLiftCells[id],name=E[id][0];
+ if(id==='sprint')return '<div class="phone-photo-frame"><img src="./forms/'+weightedSprintAsset+'" alt="Athlete demonstrating acceleration wearing a weighted vest" decoding="async"></div><p class="phone-form-tip">Illustration shows a weighted vest. Your programmed sprint is unloaded (0 lb); use a vest only with coach approval.</p>';
  if(cell)return '<div class="phone-photo-frame" role="img" aria-label="'+esc(name)+' illustrated setup and movement"><div class="phone-photo-cell" style="background-position:'+cell[0]*100+'% '+cell[1]*50+'%"></div></div><div class="phone-photo-labels"><span>01 · Setup</span><span>02 · Movement</span></div>';
  return key?'<div class="phone-photo-frame"><img src="./forms/'+esc(key)+'" alt="'+esc(name)+' exercise form reference" decoding="async"></div>':'';
 }
@@ -1759,7 +1760,7 @@ function currentExerciseArtwork(id,expanded=false){
  if(!gymAllowed(id)||!phoneFormSteps[id])return '';
  const [muscles,...steps]=phoneFormSteps[id],photo=exercisePhoto(id);
  if(!photo)return '';
- return '<section class="phone-form-card" aria-label="'+esc(E[id][0])+' technique"><figure class="inline-exercise-art">'+photo+'<figcaption>'+esc(muscles)+'</figcaption></figure><details class="phone-form-instructions" '+(expanded?'open':'')+'><summary><span>How to perform</span><span class="phone-step-count">3 steps</span></summary><ol>'+steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="phone-form-tip">'+esc(E[id][4])+'</p></details>'+(id==='sprint'?weightedSprintExample():'')+'</section>'
+ return '<section class="phone-form-card" aria-label="'+esc(E[id][0])+' technique"><figure class="inline-exercise-art">'+photo+'<figcaption>'+esc(muscles)+'</figcaption></figure><details class="phone-form-instructions" '+(expanded?'open':'')+'><summary><span>How to perform</span><span class="phone-step-count">3 steps</span></summary><ol>'+steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="phone-form-tip">'+esc(E[id][4])+'</p></details>'+'</section>'
 }
 const illustratedWorkout=workouts;
 workouts=function(){
