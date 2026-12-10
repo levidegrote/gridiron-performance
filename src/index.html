@@ -847,6 +847,9 @@ const extensionExercises={
  plank:['Plank',2,1,5,'One rep is a comfortable 15–30 second hold. Breathe normally.','Trunk endurance','recovery'],
 };
 Object.assign(E,extensionExercises);
+/* Additional gym-compatible football accessories and movement drills. */
+const expandedExercises={"hammerCurl":{"e":["Dumbbell hammer curl",2,10,6,"Keep palms facing in and elbows close. Weight per dumbbell.","Arm and grip strength"],"steps":["Biceps · forearms","Stand with light dumbbells and palms facing your sides.","Curl without moving your upper arms or swinging.","Lower slowly and repeat."],"muscles":[["biceps"],[]],"file":"35-hammer-curls.webp","load":5},"lateralRaise":{"e":["Dumbbell lateral raise",2,12,6,"Use light dumbbells, raise in a comfortable range without shrugging. Weight per dumbbell.","Shoulder stability"],"steps":["Shoulders · upper back","Stand tall with soft elbows and dumbbells by your sides.","Raise your arms slightly forward of your body to a comfortable height.","Lower slowly without swinging."],"muscles":[["shoulders"],["traps"]],"file":"38-lateral-raises.webp","load":5},"cableFly":{"e":["Cable chest fly",2,10,6,"Use light resistance and a comfortable range. Enter the load per cable stack.","Chest assistance"],"steps":["Chest · shoulders","Set both pulleys near chest height, choose light weight and stagger your stance.","Bring hands together in front of your chest with elbows softly bent.","Return slowly; do not overstretch the shoulders."],"muscles":[["chest"],["shoulders"]],"file":"40-cable-fly.webp","load":5},"farmerCarry":{"e":["Dumbbell farmer carry",2,1,6,"One rep is a 15–20 second walk. Weight per dumbbell; use a clear lane and stop before grip fails.","Grip and trunk stability"],"steps":["Forearms · traps · core","Pick up light dumbbells with a controlled hip hinge.","Walk tall with short, controlled steps and shoulders relaxed for 15–20 seconds.","Set the weights down safely. Rest before the next carry."],"muscles":[["traps","core"],["back"]],"file":"28-farmer-s-walk.webp","load":5},"sidePlank":{"e":["Side plank",2,1,5,"One rep is a 15–25 second hold per side. Use the bent-knee version if needed.","Lateral trunk stability","recovery"],"steps":["Core · glutes","Lie on your side with your elbow beneath your shoulder.","Lift hips into a straight line and breathe normally for 15–25 seconds.","Lower under control and repeat on the other side."],"muscles":[["core"],["glutes","shoulders"]],"file":"32-side-plank.webp"},"dbStepUp":{"e":["Dumbbell step-up",2,8,6,"Reps per leg. Use a stable low box, start unloaded and add light dumbbells only with control. Weight per dumbbell.","Single-leg drive"],"steps":["Quads · glutes","Place one foot fully on a stable low platform.","Drive through the leading foot without pushing hard from the trailing leg.","Step down slowly and repeat equally on both sides."],"muscles":[["quads","glutes"],["core","calves"]],"load":5},"lateralLunge":{"e":["Bodyweight lateral lunge",2,6,5,"Reps per side. Shift hips back and keep the working knee aligned with the foot.","Lateral strength and mobility","recovery"],"steps":["Quads · glutes","Stand tall and step comfortably to one side.","Sit hips back over the stepping leg; keep the other leg long.","Push gently back to center and alternate sides."],"muscles":[["quads","glutes"],["core"]]},"ankleMobility":{"e":["Knee-to-wall ankle mobility",2,8,4,"Reps per side. Keep heel down and move only through a comfortable range.","Ankle mobility","recovery"],"steps":["Calves · ankle mobility","Stand facing a wall with one foot a short distance away.","Guide the knee toward the wall without lifting the heel or collapsing the arch.","Return and repeat on both sides; never force range."],"muscles":[["calves"],[]]},"lateralShuffle":{"e":["5-yard lateral shuffle",2,2,5,"One rep is a controlled 5-yard shuffle out and back. Use a clear, dry space; rest fully.","Lateral footwork","speed"],"steps":["Quads · glutes · calves","Mark a clear 5-yard lane and adopt an athletic stance.","Shuffle sideways with feet apart, staying balanced and avoiding crossed feet.","Brake under control, shuffle back, and rest before repeating."],"muscles":[["quads","glutes"],["calves","core"]]},"singleLegBridge":{"e":["Single-leg glute bridge",2,8,5,"Reps per side. Keep hips level; use two legs if needed.","Glute and hip control","recovery"],"steps":["Glutes · hamstrings · core","Lie on your back with one foot planted and the other leg lifted.","Press through the planted foot to lift hips without arching your back.","Lower slowly, then switch legs."],"muscles":[["glutes"],["hamstrings","core"]]}};
+for(const [id,item] of Object.entries(expandedExercises))E[id]=item.e;
 Object.assign(formMatches,{deadlift:'04-deadlift.webp',pausebench:'07-bench-press.webp',dbrow:'15-dumbbell-row.webp',dbbench:'10-dumbbell-bench.webp',legcurl:'25-leg-curl.webp',latpull:'18-lat-pulldown.webp',triceps:'37-tricep-pushdowns.webp',dbrdl:'05-romanian-deadlift.webp',bwSquat:'01-squat.webp',reverseLunge:'20-lunges.webp',plank:'31-plank.webp'});
 const originalLoadStep=loadStep;loadStep=id=>['deadlift','pausebench'].includes(id)?5:originalLoadStep(id);
 const originalStarter=starter;starter=id=>{
@@ -1329,6 +1332,7 @@ const oldGuideName=guideName;guideName=function(k){return guideTitles[k]||oldGui
 /* Equipment-aware starting loads. Body size alone does not determine strength. */
 const straightBars=new Set(['squat','bench','front','rdl','deadlift','pausebench']);
 const equipmentLoads={row:5,incline:5,shrug:5,curl:5,face:5,pallof:5,ohp:5,dbrow:5,dbbench:5,goblet:5,dbrdl:5,legcurl:5,latpull:5,triceps:5};
+for(const [id,item] of Object.entries(expandedExercises))if(item.load)equipmentLoads[id]=item.load;
 function barKind(id){return id==='trap'?'trap':straightBars.has(id)?'straight':null}
 function barPrefs(){if(!S.equipmentBars||typeof S.equipmentBars!=='object')S.equipmentBars={};return S.equipmentBars}
 function actualBar(id,w){
@@ -1851,7 +1855,27 @@ function gymExerciseIds(ids){
  return out
 }
 const preGymDefaults=defaults;
-defaults=function(){return preGymDefaults().map(d=>({...d,ex:gymExerciseIds(d.ex)}))};
+function expandFootballWeek(base){
+ const additions=[
+  ['dbStepUp','singleLegBridge','sidePlank'],
+  ['lateralRaise','hammerCurl','triceps'],
+  ['lateralShuffle','med','deadbug'],
+  ['ankleMobility','lateralLunge','birdDog'],
+  ['farmerCarry','pushup']
+ ];
+ return base.map((d,i)=>{
+  if(!d.ex.length)return d;
+  const ids=[...new Set([...d.ex,...additions[i]])];
+  // Explosive drills precede strength and assistance work, except recovery day.
+  const power=ids.filter(id=>E[id][6]==='power'||E[id][6]==='speed');
+  const other=ids.filter(id=>!power.includes(id));
+  return {...d,ex:[...power,...other]};
+ });
+}
+defaults=function(){
+ const base=preGymDefaults().map(d=>({...d,ex:gymExerciseIds(d.ex)}));
+ return mode==='football'?expandFootballWeek(base):base;
+};
 for(const config of Object.values(muscleExercises))for(const k of Object.keys(config))config[k]=gymExerciseIds(config[k]);
 const preGymPlan=plan;
 plan=function(){
@@ -2528,6 +2552,7 @@ function series4Source(id){
 function series4Register(){
  for(const id of series4Ids)if(series4Source(id)&&gymAllowed(id)){matchingAthleteIds.add(id);if(!formFiles.includes(id))formFiles.push(id)}
  if(series4Ids.every(id=>!!series4Source(id)))formFiles.splice(0,formFiles.length,...series4Ids.filter(gymAllowed));
+ for(const id of Object.keys(expandedExercises))if(!formFiles.includes(id)&&gymAllowed(id))formFiles.push(id);
 }
 series4Register();
 const series4PreviousPhoto=exercisePhoto;
@@ -2670,6 +2695,31 @@ render=function(){
  requestAnimationFrame(()=>{uiSnapDock();uiSampleBackdrop()});
 };
 
+/* Register expanded guides without pretending a matching Series 4 poster exists. */
+for(const [id,item] of Object.entries(expandedExercises)){
+ phoneFormSteps[id]=item.steps;coachMuscleSets[id]=item.muscles;
+ if(item.file)formMatches[id]=item.file;
+ if(!formFiles.includes(id))formFiles.push(id);
+}
+const expandedGuidePhoto=exercisePhoto;
+exercisePhoto=function(id){
+ const item=expandedExercises[id];if(!item)return expandedGuidePhoto(id);
+ if(!item.file)return '<div class="panel"><div class="eyebrow">TECHNIQUE GUIDE</div><ol>'+item.steps.slice(1).map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol><small>Written coaching guide · matching photo not available yet.</small></div>';
+ return '<div class="phone-photo-frame"><img class="form-illustration" src="./forms/'+esc(item.file)+'" alt="'+esc(E[id][0])+' technique illustration" decoding="async"></div>';
+};
+formLibrary=function(){
+ const ids=formFiles.filter(gymAllowed);
+ return '<div class="row between"><div class="page-kicker">TECHNIQUE LIBRARY</div><button id="closeFormLibrary">Back</button></div><h1>Exercise form.</h1><p>'+ids.length+' exercise guides, including new written and illustrated technique guides.</p><label for="formSearch">Search exercises</label><input id="formSearch" type="search" placeholder="Search form guides" value="'+esc(formSearch)+'"><div id="formRows">'+formRows()+'</div>';
+};
+for(const [group,ids] of Object.entries({chest:['cableFly'],shoulders:['lateralRaise'],biceps:['hammerCurl'],traps:['farmerCarry'],core:['sidePlank','farmerCarry'],quads:['dbStepUp','lateralLunge'],glutes:['singleLegBridge'],calves:['ankleMobility']})){
+ for(const id of ids)if(!muscleExercises.gym[group].includes(id))muscleExercises.gym[group].push(id);
+}
+for(const [group,ids] of Object.entries({shoulders:['lateralRaise'],biceps:['hammerCurl'],traps:['farmerCarry'],core:['sidePlank'],quads:['dbStepUp'],glutes:['singleLegBridge']})){
+ for(const id of ids)if(!muscleExercises.dumbbell[group].includes(id))muscleExercises.dumbbell[group].push(id);
+}
+for(const [group,ids] of Object.entries({core:['sidePlank'],quads:['lateralLunge'],glutes:['singleLegBridge'],calves:['ankleMobility']})){
+ for(const id of ids)if(!muscleExercises.bodyweight[group].includes(id))muscleExercises.bodyweight[group].push(id);
+}
 jumpToday();applyLandingTab();
 render();setInterval(tick,500);
 </script></body></html>
