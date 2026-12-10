@@ -620,6 +620,16 @@ html body .series4-viewer img,html body .series4-viewer canvas{width:100%;height
 html body .series4-viewer [hidden],html body #series4File[hidden]{display:none!important}
 html body .series4-viewer-note{font-size:12px;margin:8px 0 0}
 
+/* Separate the workout scroll viewport from the Liquid Glass dock. */
+html[data-workout-dock="true"],html[data-workout-dock="true"] body{height:100%;overflow:hidden;overscroll-behavior:none}
+html[data-workout-dock="true"] body main#app{height:100dvh;max-height:100dvh;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0;overflow:hidden;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important}
+html[data-workout-dock="true"] body .workout-scroll-viewport{min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding-bottom:18px;scroll-padding-bottom:16px}
+html[data-workout-dock="true"] body .workout-dock-footer{position:relative;min-width:0;padding:6px 0 0;z-index:40;display:grid;gap:4px;align-content:end}
+html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock{position:relative;inset:auto;transform:none;width:100%;max-width:680px;margin:0 auto;padding:4px;border-radius:30px}
+html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button{min-height:48px;gap:3px;padding:4px 0}
+html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button svg{width:22px;height:22px}
+html[data-workout-dock="true"] body .workout-dock-footer #uiExpand{position:relative;inset:auto;justify-self:end}
+html[data-workout-dock="true"] body .workout-scroll-viewport .reference-layout .series4-guide-image img{width:100%;height:auto;max-height:none;object-fit:contain}
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script src="./forms/athletes/index.js"></script><script src="./forms/series4/index.js"></script><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -698,7 +708,7 @@ workouts=function(){return baselinePage?baselineScreen():originalWorkout()};
 const originalProfile=profile;
 profile=function(){if(baselinePage)return baselineScreen();return '<div class="panel"><h2>Personal records</h2><p>Enter known one-rep maxes to improve initial load estimates.</p><button id="openBaselines" class="primary full">Enter or edit PRs →</button></div>'+originalProfile()};
 const originalRender=render;
-render=function(){originalRender();if(baselinePage){let nav=app.querySelector('nav');if(nav)nav.style.display='none';window.scrollTo(0,0)}};
+render=function(){originalRender();if(baselinePage){let nav=app.querySelector('nav');if(nav)nav.style.display='none';appScrollTo(0,0)}};
 app.addEventListener('change',ev=>{let t=ev.target,d=t.dataset;if(d.linkmode!==undefined){ev.stopImmediatePropagation();let i=+d.linkmode,ex=plan().ex[i];S.linkModes[ex.id]=t.value;let a=activeSet(plan()),j=a&&a[0]===i?a[1]:ex.sets.findIndex(x=>!x.done);if(j>=0&&t.value!=='single'&&t.value!=='offset')applyLink(ex,j,ex.sets[j].w);save();render();return}if(d.field&&d.field.endsWith(',w')){ev.stopImmediatePropagation();let [i,j]=d.field.split(',').map(Number),ex=plan().ex[i],x=ex.sets[j];if(!x.done){applyLink(ex,j,Math.max(0,Number(t.value)||0));if(t.id==='focusWeight'){t.value=x.w;const live=$('plateLive');if(live){const b=actualBar(ex.id,x.w);live.innerHTML=platesMarkup(x.w,b,actualWorkoutStack(x,b))}}else render()}}},true);
 app.addEventListener('click',ev=>{let b=ev.target.closest('button');if(!b)return;if(b.id==='openBaselines'){ev.preventDefault();ev.stopImmediatePropagation();baselineReturn=tab;baselineExtra=null;if(tab==='workouts'&&day<=4){let a=activeSet(plan());if(a)baselineExtra=plan().ex[a[0]].id}baselinePage=true;render()}else if(b.id==='closeBaseline'){ev.preventDefault();ev.stopImmediatePropagation();baselinePage=false;tab=baselineReturn;render()}},true);
 app.addEventListener('submit',ev=>{let f=ev.target;if(f.id!=='allBaselines')return;ev.preventDefault();ev.stopImmediatePropagation();let changes=[];for(let id of baselineIds()){let raw=f.elements['w_'+id].value;if(raw==='')continue;let w=Number(raw);if(!Number.isFinite(w)||w<=0)continue;changes.push({id,w})}for(let {id,w} of changes){S.prs[id]=w;for(let [d,p] of Object.entries(S.plans)){if(d<today()||records(id).some(x=>x.date<d))continue;for(let ex of p.ex){if(ex.id!==id)continue;ex.sets.forEach((x,j)=>{if(!x.done)Object.assign(x,mode==='football'?prPrescription(id,j):programRecommendation(id,j,d,prescription(id,d,(parse(d).getDay()+6)%7)))})}}}baselinePage=false;tab=baselineReturn;msg=changes.length?'PRs saved and working sets calculated.':'No PRs entered.';save();render()},true);
@@ -742,7 +752,7 @@ const redesignProfile=profile;
 profile=function(){let html=redesignProfile();if(baselinePage)return html;html=html.replace('<h1>Settings</h1>','');return '<div class="page-kicker">YOUR ACCOUNT & TRAINING</div><h1>Settings</h1>'+html};
 const redesignRender=render;
 render=function(){redesignRender();let head=app.querySelector('header');if(head)head.innerHTML='<div class="brandmark">G</div><div><b>GRIDIRON<span class="accent">.</span></b><div class="eyebrow">PERFORMANCE</div></div><div class="brandstatus">ATHLETE<br>EDITION</div>';app.querySelectorAll('nav button').forEach(b=>{let label=({home:'Home',workouts:'Workout',schedule:'Plan',progress:'Log',calculator:'Calc',barpath:'Track',profile:'Settings'})[b.dataset.tab]||b.textContent.trim();b.innerHTML=navIcon(b.dataset.tab)+'<span style="font-size:10px;margin:0">'+esc(label)+'</span>'});if(baselinePage){let nav=app.querySelector('nav');if(nav)nav.style.display='none'}};
-app.addEventListener('click',ev=>{let b=ev.target.closest('button');if(b&&(b.dataset.tab||b.dataset.open!==undefined||b.dataset.day!==undefined)){requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))}});
+app.addEventListener('click',ev=>{let b=ev.target.closest('button');if(b&&(b.dataset.tab||b.dataset.open!==undefined||b.dataset.day!==undefined)){requestAnimationFrame(()=>appScrollTo({top:0,behavior:'instant'}))}});
 
 
 home=function(){if(!S.profile||editing)return form();let ds=dates(0),idx=(new Date().getDay()+6)%7,info=idx<5?S.schedule[idx]:{name:'Weekend recovery',ex:[]},wr=S.history.filter(x=>ds.includes(x.date)),td=S.history.filter(x=>x.date===today()),done=!!S.plans[today()]?.finished,rest=!info.ex.length,allDates=new Set(S.history.map(x=>x.date)),vol=wr.reduce((n,x)=>n+x.w*x.reps,0);let week=[...ds];for(let i=1;i<=2;i++){let d=parse(ds[4]);d.setDate(d.getDate()+i);week.push(dateStr(d))}return '<div class="page-kicker">'+parse(today()).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})+'</div><h1>Own the day.</h1><div class="elite-hero"><div class="eyebrow">'+(done?'TRAINING COMPLETE':rest?'RECOVERY':'TODAY / TRAINING')+'</div><h2>'+esc(info.name)+'</h2><p>'+(rest?'Recover. Reset. Come back ready.':info.ex.length+' exercises · '+td.length+' sets logged')+'</p><button data-tab="workouts" class="full"><span>'+(done?'Review session':rest?'View recovery day':'Start training')+'</span><span>↗</span></button></div><div class="elite-section"><h2>This week</h2><button class="textlink" data-tab="schedule">SCHEDULE ↗</button></div><div class="elite-week">'+week.map((d,i)=>'<div class="elite-day '+(d===today()?'today ':'')+(allDates.has(d)?'logged ':'')+(calendarTraining(d)?'train':'')+'"><small>'+['M','T','W','T','F','S','S'][i]+'</small><b>'+parse(d).getDate()+'</b><i></i><small class="week-day-type">'+(calendarTraining(d)?'Workout':'Rest')+'</small></div>').join('')+'</div><div class="elite-section"><h2>Training output</h2><button data-tab="progress" class="textlink">HISTORY ↗</button></div><div class="elite-metrics"><div><div class="stat">'+wr.length+'</div><div class="statlabel">SETS</div></div><div><div class="stat">'+new Set(wr.map(x=>x.date)).size+'</div><div class="statlabel">DAYS</div></div><div><div class="stat">'+(vol>=1000?(vol/1000).toFixed(1)+'k':Math.round(vol))+'</div><div class="statlabel">LB VOLUME</div></div></div><div class="elite-profile"><div><div class="elite-title">ATHLETE / '+S.profile.positions.join(' · ')+'</div><p>'+S.profile.weight+' lb · '+S.profile.feet+'′'+S.profile.inches+'″ · Age '+S.profile.age+'</p></div><button class="textlink" data-tab="profile">SETTINGS ↗</button></div>'};
@@ -763,7 +773,7 @@ let meals=[['BREAKFAST','Eggs or yogurt, oatmeal or toast, fruit, milk or fortif
 return '<div class="row between"><div class="page-kicker">OFF-FIELD PERFORMANCE</div><button id="closeRecovery">Back</button></div><h1>Recovery & fuel.</h1><div class="elite-title">SLEEP PLAN</div><div class="elite-metrics" style="grid-template-columns:1fr 1fr"><div><div class="stat" style="font-size:26px">'+clockLabel(bed)+'</div><div class="statlabel">BEDTIME</div></div><div><div class="stat" style="font-size:26px">'+clockLabel(wake)+'</div><div class="statlabel">WAKE UP</div></div></div><p>Aim for '+hours+' hours of sleep. Age-based guidance: '+range+'. Allow extra time to fall asleep; keep a consistent routine.</p><form id="recoveryTimes"><label>Required wake-up time</label><input type="time" name="wake" value="'+wake+'" required><label>Usual training time</label><input type="time" name="training" value="'+training+'" required><button class="primary full" type="submit">Save routine</button></form><div class="elite-section"><h2>Fuel for '+(rest?'recovery':'training')+'</h2></div><p>Start with three satisfying meals and snacks between them as needed. Include carbohydrates, protein, fats and fruit or vegetables. Eat enough to feel energized and comfortably satisfied; add more food when hungry or training harder. These are starting suggestions, not limits.</p>'+meals.map(m=>'<div class="elite-settings-row"><div class="elite-title">'+m[0]+'</div><p>'+m[1]+'</p></div>').join('')+(rest?'<div class="panel"><h2>Rest-day fuel</h2><p>Keep eating regular meals and snacks. Recovery and growth still require energy.</p></div>':'<div class="panel"><h2>Training-day timing</h2><p><b>'+clockLabel(shiftClock(training,-180))+'</b> — have a regular carbohydrate-rich meal if practical.</p><p><b>'+clockLabel(shiftClock(training,-60))+'</b> — optional easy-to-digest snack, such as a banana or toast.</p><p>After training — enjoy a meal or snack with carbohydrates and protein, such as yogurt and fruit or a sandwich.</p></div>')+'<div class="panel"><h2>Hydration</h2><p>Drink water throughout the day and before, during and after training. Drink more in heat or when sweating heavily.</p></div><p>Food needs vary with growth, training and health. '+(age<18?'For individualized amounts, work with a parent or guardian and a sports dietitian.':'For individualized portions or energy needs, consult a sports dietitian.')+'</p><p><a style="color:#d2ff38" href="https://www.cdc.gov/sleep/about/">CDC sleep guidance</a> · <a style="color:#d2ff38" href="https://www.healthychildren.org/English/healthy-living/nutrition/Pages/Sports-Nutrition-for-Busy-Families-and-Busy-Lifestyles.aspx">Sports nutrition guidance</a></p>'}
 const recoveryHome=home;
 home=function(){if(recoveryOpen)return recoveryGuide();let html=recoveryHome();if(!S.profile||editing)return html;let wake=S.recovery.wake||'06:30',age=Number(S.profile.age),hours=age<6?11:age<13?10:age<18?9:8;return html+'<div class="elite-settings-row"><div class="elite-title">RECOVERY & NUTRITION</div><h2>'+clockLabel(shiftClock(wake,-hours*60))+' bedtime</h2><p>'+hours+' hours sleep target · daily meals and training fuel</p><button id="openRecovery" class="full">View recovery & fuel plan →</button></div>'};
-app.addEventListener('click',ev=>{let b=ev.target.closest('button');if(!b)return;if(b.id==='openRecovery'||b.id==='closeRecovery'){ev.stopImmediatePropagation();recoveryOpen=b.id==='openRecovery';render();window.scrollTo(0,0)}else if(b.dataset.tab)recoveryOpen=false},true);
+app.addEventListener('click',ev=>{let b=ev.target.closest('button');if(!b)return;if(b.id==='openRecovery'||b.id==='closeRecovery'){ev.stopImmediatePropagation();recoveryOpen=b.id==='openRecovery';render();appScrollTo(0,0)}else if(b.dataset.tab)recoveryOpen=false},true);
 app.addEventListener('submit',ev=>{if(ev.target.id!=='recoveryTimes')return;ev.preventDefault();ev.stopImmediatePropagation();let f=ev.target;S.recovery={...S.recovery,wake:f.elements.wake.value,training:f.elements.training.value};save();render()},true);
 
 
@@ -791,8 +801,8 @@ const betterProgress=progress;
 progress=function(){let all=S.history,ids=[...new Set(all.filter(x=>x.w>0&&!E[x.ex]?.[6]).map(x=>x.ex))],best=ids.map(id=>({id,w:Math.max(...all.filter(x=>x.ex===id).map(x=>x.w))})).sort((a,b)=>b.w-a.w),week=dates(0),n=all.filter(x=>week.includes(x.date)),complete=n.filter(x=>x.reps>=x.target).length;return betterProgress()+'<div class="elite-section"><h2>Performance insights</h2></div><div class="elite-metrics" style="grid-template-columns:1fr 1fr"><div><div class="stat">'+(n.length?Math.round(100*complete/n.length)+'%':'—')+'</div><div class="statlabel">REP TARGETS MET</div></div><div><div class="stat">'+(n.some(x=>x.rpe!=null)?(n.filter(x=>x.rpe!=null).reduce((s,x)=>s+x.rpe,0)/n.filter(x=>x.rpe!=null).length).toFixed(1):'—')+'</div><div class="statlabel">AVG RPE THIS WEEK</div></div></div><h2 style="margin-top:22px">Heaviest logged sets</h2>'+(best.length?best.map(b=>'<div class="elite-settings-row row between"><b>'+esc(E[b.id][0])+'</b><span class="tag">'+b.w+' lb</span></div>').join(''):'<p>Log your first weighted set to see your records.</p>')+'<p>Heaviest logged sets are not estimated one-rep maxes.</p>'};
 const checkProfile=profile;profile=function(){let html=checkProfile();if(baselinePage)return html;return html+'<div class="elite-settings-row row between"><div><h3>Daily readiness check-in</h3><p>Optional energy and recovery feedback.</p></div><button id="toggleCheckin" class="'+(S.preferences.checkin?'primary':'')+'">'+(S.preferences.checkin?'ON':'OFF')+'</button></div>'};
 const checkHome=home;home=function(){if(checkinOpen)return readinessPanel();let html=checkHome();if(!S.profile||editing||recoveryOpen||!S.preferences.checkin)return html;let q=readinessFor();return html+'<div class="elite-settings-row"><div class="elite-title">TRAINING READINESS</div><h2>'+(q?(caution(q)?'Recovery focus':'Check-in saved'):'How are you feeling?')+'</h2><button id="openCheckin" class="full">'+(q?'Review check-in':'Daily check-in')+' →</button></div>'};
-app.addEventListener('click',ev=>{let b=ev.target.closest('button');if(!b)return;if(b.dataset.tab)checkinOpen=false;if(b.id==='openCheckin'||b.id==='cancelCheckin'){ev.stopImmediatePropagation();checkinOpen=b.id==='openCheckin';render();window.scrollTo(0,0)}else if(b.id==='toggleCheckin'){ev.stopImmediatePropagation();S.preferences.checkin=!S.preferences.checkin;save();render()}else if(b.dataset.restaction){ev.stopImmediatePropagation();restEnd=b.dataset.restaction==='add'?Math.max(Date.now(),restEnd)+30000:Date.now();tick()}},true);
-app.addEventListener('submit',ev=>{if(ev.target.id!=='readinessForm')return;ev.preventDefault();ev.stopImmediatePropagation();let f=ev.target;let d=tab==='workouts'&&day<5?current():today();S.readiness[d]={energy:f.elements.energy.value,sore:f.elements.sore.value,sleep:f.elements.sleep&&f.elements.sleep.value!==''?Number(f.elements.sleep.value):null};checkinOpen=false;save();render();window.scrollTo(0,0)},true);
+app.addEventListener('click',ev=>{let b=ev.target.closest('button');if(!b)return;if(b.dataset.tab)checkinOpen=false;if(b.id==='openCheckin'||b.id==='cancelCheckin'){ev.stopImmediatePropagation();checkinOpen=b.id==='openCheckin';render();appScrollTo(0,0)}else if(b.id==='toggleCheckin'){ev.stopImmediatePropagation();S.preferences.checkin=!S.preferences.checkin;save();render()}else if(b.dataset.restaction){ev.stopImmediatePropagation();restEnd=b.dataset.restaction==='add'?Math.max(Date.now(),restEnd)+30000:Date.now();tick()}},true);
+app.addEventListener('submit',ev=>{if(ev.target.id!=='readinessForm')return;ev.preventDefault();ev.stopImmediatePropagation();let f=ev.target;let d=tab==='workouts'&&day<5?current():today();S.readiness[d]={energy:f.elements.energy.value,sore:f.elements.sore.value,sleep:f.elements.sleep&&f.elements.sleep.value!==''?Number(f.elements.sleep.value):null};checkinOpen=false;save();render();appScrollTo(0,0)},true);
 const oldOpenRpe=openRpe;openRpe=function(i,j){const liveSet=plan().ex[i].sets[j];for(const t of app.querySelectorAll('[data-field]')){const [a,b,k]=t.dataset.field.split(',');if(+a===i&&+b===j&&['w','reps','target'].includes(k)&&t.value!==''){const v=Number(t.value);if(Number.isFinite(v))liveSet[k]=k==='w'?Math.max(0,v):Math.max(k==='target'?1:0,Math.min(100,Math.round(v)))}}save();oldOpenRpe(i,j);let p=plan(),x=p.ex[i].sets[j];let el=dlg.querySelector('p');if(el)el.textContent=E[p.ex[i].id][0]+' · '+x.w+' lb × '+x.reps+' reps';};
 
 
@@ -806,7 +816,7 @@ function formLibrary(){return '<div class="row between"><div class="page-kicker"
 function formImagePage(){let sel=formSelected,k=sel.key,id=sel.id,title=id?E[id][0]:guideName(k);return '<div class="row between"><div class="page-kicker">TECHNIQUE GUIDE</div><button id="closeFormImage">Back</button></div><h1>'+esc(title)+'</h1>'+(k?'<a href="./forms/'+k+'" target="_blank" rel="noopener"><img class="form-illustration" src="./forms/'+k+'" alt="'+esc(guideName(k))+' exercise technique illustration"></a><p class="section-note">Tap the image to open it full size. Use as a visual reference and verify form with a qualified coach.</p>':'<p>No matching illustration for this exact exercise in the supplied image library. Follow the coaching cues below.</p>')+(id?'<div class="panel"><h2>Coaching cues</h2><p>'+esc(E[id][4])+'</p><p>'+esc(E[id][5])+'</p></div>':'')}
 const formsProfile=profile;profile=function(){if(formSelected)return formImagePage();if(formLibraryOpen)return formLibrary();let html=formsProfile();if(baselinePage)return html;return html+'<div class="elite-settings-row"><h3>Exercise form library</h3><p>'+formFiles.length+' built-in illustrated guides.</p><button id="openFormLibrary" class="full">Browse form images →</button></div>'};
 const formsWorkouts=workouts;workouts=function(){if(formSelected)return formImagePage();return formsWorkouts()};
-app.addEventListener('click',ev=>{let b=ev.target.closest('button');if(!b)return;if(b.id==='visualFormGuide'){ev.preventDefault();ev.stopImmediatePropagation();let a=activeSet(plan());if(a){let id=plan().ex[a[0]].id;formSelected={id,key:formMatches[id]||null};render();window.scrollTo(0,0)}}else if(b.id==='openFormLibrary'||b.id==='closeFormLibrary'){ev.stopImmediatePropagation();formLibraryOpen=b.id==='openFormLibrary';formSelected=null;formSearch='';render();window.scrollTo(0,0)}else if(b.dataset.formimage){ev.stopImmediatePropagation();formSelected={key:b.dataset.formimage};render();window.scrollTo(0,0)}else if(b.id==='closeFormImage'){ev.stopImmediatePropagation();formSelected=null;render();window.scrollTo(0,0)}else if(b.dataset.tab){formSelected=null;formLibraryOpen=false}},true);
+app.addEventListener('click',ev=>{let b=ev.target.closest('button');if(!b)return;if(b.id==='visualFormGuide'){ev.preventDefault();ev.stopImmediatePropagation();let a=activeSet(plan());if(a){let id=plan().ex[a[0]].id;formSelected={id,key:formMatches[id]||null};render();appScrollTo(0,0)}}else if(b.id==='openFormLibrary'||b.id==='closeFormLibrary'){ev.stopImmediatePropagation();formLibraryOpen=b.id==='openFormLibrary';formSelected=null;formSearch='';render();appScrollTo(0,0)}else if(b.dataset.formimage){ev.stopImmediatePropagation();formSelected={key:b.dataset.formimage};render();appScrollTo(0,0)}else if(b.id==='closeFormImage'){ev.stopImmediatePropagation();formSelected=null;render();appScrollTo(0,0)}else if(b.dataset.tab){formSelected=null;formLibraryOpen=false}},true);
 app.addEventListener('input',ev=>{if(ev.target.id==='formSearch'){formSearch=ev.target.value;let rows=$('formRows');if(rows)rows.innerHTML=formRows()}},true);
 
 
@@ -938,7 +948,7 @@ autoAdjust=function(e,x,j){
  return e.sets.slice(j+1).some(z=>!z.done)?reason+': '+w+' → '+next+' lb.':'Exercise complete — effort saved for future sessions.'
 };
 function syncSchedule(){if(!S.profile)return;let next=lockedSchedule();for(let i=0;i<5;i++){if(JSON.stringify(S.schedule[i])!==JSON.stringify(next[i]))refresh(i)}S.schedule=next}
-function switchProgram(m){if(!modeLabels[m])return;save();if(m!==mode){mode=m;S=loadMode(m);normalizeMode();syncSchedule()}programOpen=false;shareOpen=false;editing=false;baselinePage=false;recoveryOpen=false;checkinOpen=false;formSelected=null;formLibraryOpen=false;tab='home';chart=mode==='powerlifting'?'squat':'bench';restEnd=0;pending=null;msg='';jumpToday();save();render();window.scrollTo(0,0)}
+function switchProgram(m){if(!modeLabels[m])return;save();if(m!==mode){mode=m;S=loadMode(m);normalizeMode();syncSchedule()}programOpen=false;shareOpen=false;editing=false;baselinePage=false;recoveryOpen=false;checkinOpen=false;formSelected=null;formLibraryOpen=false;tab='home';chart=mode==='powerlifting'?'squat':'bench';restEnd=0;pending=null;msg='';jumpToday();save();render();appScrollTo(0,0)}
 function programPicker(){let copy={football:['Position-based athletic training','Speed, strength, explosiveness and football recovery.'],powerlifting:['Eight-week strength cycle','Squat, bench and deadlift with phased work, deloads and accessories.'],individual:['Built around your goals','Choose strength, muscle, fitness or athletic performance, your equipment and schedule.']};return '<section class="program-picker"><div class="page-kicker">CHOOSE YOUR TRAINING</div><h1>One app. Your program.</h1><p>Switch anytime. Your profile, PRs and workout history stay separate for each program.</p>'+Object.keys(modeLabels).map((m,i)=>'<button type="button" class="program-option full '+(m===mode?'selected-program':'')+'" data-program="'+m+'"><span class="program-num">0'+(i+1)+'</span><span class="grow"><b>'+modeLabels[m]+'</b><small>'+copy[m][0]+'</small><small>'+copy[m][1]+'</small></span><span>↗</span></button>').join('')+'<button type="button" id="closePrograms" class="full">Back to '+modeLabels[mode]+'</button></section>'}
 const footballForm=form;
 form=function(){if(mode==='football')return footballForm();let p=S.profile||{weight:'',feet:'',inches:'',age:''},c=S.config;const options=(o,v)=>Object.entries(o).map(([k,n])=>'<option value="'+k+'" '+(k===v?'selected':'')+'>'+n+'</option>').join('');
@@ -960,7 +970,7 @@ const multiProgress=progress;progress=function(){let html=multiProgress();if(mod
 const shareURL='https://levidegrote.github.io/gridiron-performance/src/';
 async function shareGridiron(){const payload={title:'Gridiron Performance',text:'Football, powerlifting and individual training.',url:shareURL};try{if(navigator.share){await navigator.share(payload);return}}catch(e){if(e.name==='AbortError')return}try{if(navigator.clipboard){await navigator.clipboard.writeText(shareURL);msg='App link copied. Send it to your friends.';render();return}}catch(e){}window.prompt('Copy this public app link:',shareURL)}
 const multiRender=render;render=function(){multiRender();const header=app.querySelector('header');if(header){header.innerHTML='<div class="brandmark">G</div><div class="grow"><b>GRIDIRON<span class="accent">.</span></b><div class="eyebrow">'+modeLabels[mode].toUpperCase()+' PERFORMANCE</div></div><button type="button" class="header-program" id="openPrograms" aria-label="Switch training program">Programs ▾</button><button type="button" class="header-share" id="shareApp" aria-label="Share app">↗</button>'}if(programOpen){app.innerHTML=(header?header.outerHTML:'')+programPicker();save()}};
-app.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.program){ev.preventDefault();ev.stopImmediatePropagation();switchProgram(b.dataset.program);return}if(['openPrograms','closePrograms','shareApp'].includes(b.id)||b.dataset.programmenu||b.dataset.shareapp){ev.preventDefault();ev.stopImmediatePropagation();if(b.id==='shareApp'||b.dataset.shareapp){shareGridiron();return}programOpen=b.id==='openPrograms'||b.dataset.programmenu==='open';render();window.scrollTo(0,0)}},true);
+app.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.program){ev.preventDefault();ev.stopImmediatePropagation();switchProgram(b.dataset.program);return}if(['openPrograms','closePrograms','shareApp'].includes(b.id)||b.dataset.programmenu||b.dataset.shareapp){ev.preventDefault();ev.stopImmediatePropagation();if(b.id==='shareApp'||b.dataset.shareapp){shareGridiron();return}programOpen=b.id==='openPrograms'||b.dataset.programmenu==='open';render();appScrollTo(0,0)}},true);
 app.addEventListener('submit',ev=>{
  if(ev.target.id!=='programSetup')return;
  ev.preventDefault();ev.stopImmediatePropagation();const f=ev.target.elements,first=!S.profile;
@@ -1023,7 +1033,7 @@ const accountHome=home;home=function(){let html=accountHome();if(programOpen||!S
 app.addEventListener('click',ev=>{
  let b=ev.target.closest('button');if(!b)return;
  if(b.dataset.authscreen&&!account){ev.preventDefault();ev.stopImmediatePropagation();if(authBusy)return;authScreen=b.dataset.authscreen;authError='';render();return}
- if(b.id==='localLogout'&&account){ev.preventDefault();ev.stopImmediatePropagation();signOutAccount();window.scrollTo(0,0);return}
+ if(b.id==='localLogout'&&account){ev.preventDefault();ev.stopImmediatePropagation();signOutAccount();appScrollTo(0,0);return}
  if(b.id==='accountMenu'&&account){ev.preventDefault();ev.stopImmediatePropagation();programOpen=false;baselinePage=false;formSelected=null;formLibraryOpen=false;recoveryOpen=false;checkinOpen=false;editing=false;if(S.profile){tab='profile';render()}else{app.innerHTML='<header><div class="brandmark">G</div><b>GRIDIRON.</b></header><h1>'+esc(account.name)+'</h1><p>Local account</p><button id="closeAccountMenu" class="primary full">Continue setup</button><button id="localLogout" class="full">Sign out</button>'}return}
  if(b.id==='closeAccountMenu'&&account){ev.preventDefault();ev.stopImmediatePropagation();programOpen=true;render()}
 },true);
@@ -1048,7 +1058,7 @@ app.addEventListener('submit',async ev=>{
  if(ev.target.id!=='localAuthForm'||account)return;ev.preventDefault();ev.stopImmediatePropagation();if(authBusy)return;
  const f=ev.target.elements,name=String(f.username.value).trim();
  authBusy=true;authError='';const btn=ev.target.querySelector('button[type=submit]');if(btn){btn.disabled=true;btn.textContent='Working…'}
- try{await authenticateLocal({signup:authScreen==='signup',name,password:f.password.value,confirm:f.confirmPassword?.value,remember:!!f.remember.checked,importLegacy:!!f.importLegacy?.checked});authBusy=false;render();window.scrollTo(0,0)}
+ try{await authenticateLocal({signup:authScreen==='signup',name,password:f.password.value,confirm:f.confirmPassword?.value,remember:!!f.remember.checked,importLegacy:!!f.importLegacy?.checked});authBusy=false;render();appScrollTo(0,0)}
  catch(e){authBusy=false;authError=e?.name==='QuotaExceededError'?'Browser storage is full. Existing workouts have not been erased.':e?.name==='SecurityError'?'Browser storage is blocked. Local accounts need browser storage.':String(e.message||'Unable to sign in.');render();if($('authName'))$('authName').value=name}
 },true);
 const rememberedAccount=accountList().find(a=>a.id===getRemembered());
@@ -1238,7 +1248,7 @@ app.addEventListener('click',ev=>{
  ev.preventDefault();ev.stopImmediatePropagation();jumpToday();
  if(!canRestartToday()){msg='Finish today’s training before starting an extra session.';render();return}
  if(!confirm('Start an additional session? Your earlier sets stay saved. Extra training is optional; keep it light and skip it if tired or sore.'))return;
- try{restartToday();render();window.scrollTo(0,0)}catch(e){msg=e.message;render()}
+ try{restartToday();render();appScrollTo(0,0)}catch(e){msg=e.message;render()}
 },true);
 
 
@@ -1273,7 +1283,7 @@ app.addEventListener('click',ev=>{
  if(!skipping&&!restoring)return;
  ev.preventDefault();ev.stopImmediatePropagation();
  if((tab!=='workouts'&&!(restoring&&tab==='profile'))||current()>today()||readinessFor(current())?.sore==='pain')return;
- try{const p=plan(),e=skipping?skipExercise(p,Number(b.dataset.skipex)):restoreExercise(p,Number(b.dataset.unskipex));msg=E[e.id][0]+(skipping?' skipped. Completed sets are kept.':' restored.');if(restoring)tab='workouts';render();window.scrollTo(0,0)}
+ try{const p=plan(),e=skipping?skipExercise(p,Number(b.dataset.skipex)):restoreExercise(p,Number(b.dataset.unskipex));msg=E[e.id][0]+(skipping?' skipped. Completed sets are kept.':' restored.');if(restoring)tab='workouts';render();appScrollTo(0,0)}
  catch(e){msg=e.message;render()}
 },true);
 
@@ -1305,7 +1315,7 @@ app.addEventListener('click',ev=>{
  ev.preventDefault();ev.stopImmediatePropagation();if(!canResetFirst())return;
  const first=firstSessionToday(),n=S.history.filter(x=>x.date===today()&&x.session===first.session).length;
  if(!confirm('Reset Session 1? This removes '+n+' logged set'+(n===1?'':'s')+' from Session 1 only. Other sessions and saved preferences are kept. If another session is open, it will be saved and closed.'))return;
- try{resetFirstSession();render();window.scrollTo(0,0)}catch(e){msg=e.message;render()}
+ try{resetFirstSession();render();appScrollTo(0,0)}catch(e){msg=e.message;render()}
 },true);
 
 
@@ -1657,11 +1667,11 @@ app.addEventListener('click',ev=>{
  ev.preventDefault();ev.stopImmediatePropagation();
  try{
  if(key&&muscleMapOpen){if(!muscleOptions()[key]?.length)return;const sel=selectedMuscles();if(sel.includes(key))S.muscleSelection=sel.filter(k=>k!==key);else if(sel.length<6)S.muscleSelection=[...sel,key];else return;save()}
- else if(action==='openMuscleMap'){S.muscleDate=day<5&&muscleDates().includes(current())?current():muscleDates()[0];muscleMapOpen=true;tab='home';window.scrollTo(0,0)}
- else if(action==='closeMuscleMap'){muscleMapOpen=false;tab='home';window.scrollTo(0,0)}
+ else if(action==='openMuscleMap'){S.muscleDate=day<5&&muscleDates().includes(current())?current():muscleDates()[0];muscleMapOpen=true;tab='home';appScrollTo(0,0)}
+ else if(action==='closeMuscleMap'){muscleMapOpen=false;tab='home';appScrollTo(0,0)}
  else if(action==='clearMuscleMap')S.muscleSelection=[];
- else if(action==='startMuscleWorkout'){startMuscleWorkout(selectedMuscles(),muscleDate());window.scrollTo(0,0)}
- else if(b?.dataset.openMuscleDate){muscleMapOpen=false;openMuscleDate(b.dataset.openMuscleDate);window.scrollTo(0,0)}
+ else if(action==='startMuscleWorkout'){startMuscleWorkout(selectedMuscles(),muscleDate());appScrollTo(0,0)}
+ else if(b?.dataset.openMuscleDate){muscleMapOpen=false;openMuscleDate(b.dataset.openMuscleDate);appScrollTo(0,0)}
  save();render()
  }catch(e){msg=e.message;render()}
 },true);
@@ -1787,8 +1797,8 @@ app.addEventListener('click',ev=>{
  if(!account||!S.profile)return;
  if(!['openPlateCalc','closePlateCalc'].includes(b.id)&&b.dataset.calcBar===undefined&&b.dataset.calcStep===undefined&&!b.dataset.plateMode&&!b.dataset.platePick&&!b.dataset.plateClear)return;
  ev.preventDefault();ev.stopImmediatePropagation();
- if(b.id==='openPlateCalc'){plateCalcOpen=true;tab='calculator';window.scrollTo(0,0)}
- else if(b.id==='closePlateCalc'){plateCalcOpen=false;tab='profile';window.scrollTo(0,0)}
+ if(b.id==='openPlateCalc'){plateCalcOpen=true;tab='calculator';appScrollTo(0,0)}
+ else if(b.id==='closePlateCalc'){plateCalcOpen=false;tab='profile';appScrollTo(0,0)}
  else if(b.dataset.calcBar!==undefined&&tab==='calculator')selectCalculatorBar(Number(b.dataset.calcBar));
  else if(b.dataset.calcStep!==undefined&&tab==='calculator')stepCalculatorWeight(Number(b.dataset.calcStep));
  else if(b.dataset.plateMode){const [where,m]=b.dataset.plateMode.split(',');if(where==='calc')calcRemove=m==='remove';else workoutPlateRemove=m==='remove'}
@@ -2009,7 +2019,7 @@ function uiSampleBackdrop(){
 }
 function uiOnScroll(){
  if(uiScrollQueued)return;uiScrollQueued=true;
- requestAnimationFrame(()=>{uiScrollQueued=false;const y=Math.max(0,window.scrollY||0),dy=y-uiLastY;uiLastY=y;
+ requestAnimationFrame(()=>{uiScrollQueued=false;const y=Math.max(0,app.querySelector('.workout-scroll-viewport')?.scrollTop??window.scrollY??0),dy=y-uiLastY;uiLastY=y;
  if(uiCompact&&!uiGesture)uiSetCompact(false);
  uiSampleBackdrop();if(dy)uiLightAt(30,Math.max(0,Math.min(45,15+dy*.45)))
  })
@@ -2028,7 +2038,7 @@ function uiReleaseGesture(cancel=false,e=null){
  if(!cancel&&button?.isConnected){
   uiSetDockSelection(index,false);
   // Use the existing click route once, even if Safari sends a second compatibility click.
-  if(button.dataset.tab!==tab){button.click();window.scrollTo(0,0)}
+  if(button.dataset.tab!==tab){button.click();appScrollTo(0,0)}
   else if(tab==='workouts'&& (formSelected||checkinOpen||baselinePage)){button.click()}
  }
  uiSnapDock()
@@ -2444,7 +2454,7 @@ document.addEventListener('click',ev=>{
  if(b.dataset.workoutToday!==undefined)jumpToday();
  else if(b.dataset.workoutWeek!==undefined){offset+=Number(b.dataset.workoutWeek);day=Math.max(0,Math.min(4,day));followToday=false}
  else{day=Number(b.dataset.workoutDay);followToday=selectedWorkoutDate()===today()}
- focusChoice=null;pending=null;score=null;restEnd=0;msg='';render();window.scrollTo(0,0);
+ focusChoice=null;pending=null;score=null;restEnd=0;msg='';render();appScrollTo(0,0);
 },true);
 const workoutLandingRender=render;
 render=function(){
@@ -2632,6 +2642,36 @@ document.addEventListener('click',ev=>{
  else if(b.dataset.series4Guide){ev.preventDefault();ev.stopImmediatePropagation();series4Viewer(b.dataset.series4Guide)}
 },true);
 if(series4Published.size!==35)series4Load().then(n=>{if(n)render()}).catch(()=>{});
+
+/* Keep navigation in the app event-delegation tree, but outside the scrolling content. */
+function appScrollTo(...args){
+ const viewport=app.querySelector('.workout-scroll-viewport');
+ if(viewport){viewport.scrollTo(...args);return}
+ window.scrollTo(...args);
+}
+const workoutDockRender=render;
+render=function(){
+ const previous=app.querySelector('.workout-scroll-viewport');
+ const previousTop=previous?.scrollTop||0;
+ workoutDockRender();
+ const dock=app.querySelector('nav.ui-dock');
+ const active=tab==='workouts'&&!!dock&&dock.style.display!=='none'&&!dock.hidden;
+ document.documentElement.dataset.workoutDock=String(active);
+ if(!active)return;
+ const viewport=document.createElement('div');viewport.className='workout-scroll-viewport';
+ const footer=document.createElement('div');footer.className='workout-dock-footer';
+ const expand=app.querySelector('#uiExpand');
+ for(const node of [...app.childNodes]){
+  if(node===dock||node===expand||(node.nodeType===1&&node.matches('dialog')))continue;
+  viewport.append(node);
+ }
+ if(expand)footer.append(expand);
+ footer.append(dock);
+ app.prepend(viewport);app.append(footer);
+ viewport.scrollTop=previousTop;
+ viewport.addEventListener('scroll',uiOnScroll,{passive:true});
+ requestAnimationFrame(()=>{uiSnapDock();uiSampleBackdrop()});
+};
 
 jumpToday();applyLandingTab();
 render();setInterval(tick,500);
