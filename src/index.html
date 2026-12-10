@@ -475,6 +475,68 @@ html[data-workout-page="true"] body .reference-layout .visual-extra-details summ
 html[data-workout-page="true"] body .reference-layout .visual-extra-details .coach{font-size:12px}
 @media(max-width:360px){html[data-workout-page="true"] body .reference-layout .workout-entry-grid{grid-template-columns:1fr}html[data-workout-page="true"] body .reference-layout .four-photo-guide figcaption{font-size:10px}}
 
+
+/* Phone reference: photo frame, separate coaching cards, overlaid captions, no oversized wrapper. */
+html[data-workout-page="true"][data-ui-theme="dark"]{--ui-accent:#d33bfa;--ui-glass-accent:#d878ff;--ui-bg:#090910;--ui-surface:#14141e;--ui-line:#b089df70;--ui-glass:rgba(21,19,32,.88)}
+html[data-workout-page="true"] body main#app{width:100%;max-width:700px;padding-inline:clamp(8px,2.2vw,16px);padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+html.ios-device[data-workout-page="true"] body main#app,html.ios-standalone[data-workout-page="true"] body main#app{padding-top:max(12px,env(safe-area-inset-top,0px))}
+html[data-workout-page="true"] body header.ui-header{position:relative;top:0;min-height:48px;gap:7px;margin:0 0 8px;padding:6px 3px 8px;border:0;border-radius:0;box-shadow:0 1px 0 #bd96e770}
+html[data-workout-page="true"] body header.ui-header:before,html[data-workout-page="true"] body header.ui-header:after{display:none}
+html[data-workout-page="true"] body header.ui-header .brandmark{width:39px;height:39px;border-radius:50%;font-size:25px}
+html[data-workout-page="true"] body header.ui-header .grow b{font-size:clamp(18px,4.8vw,23px)!important;letter-spacing:0}
+html[data-workout-page="true"] body header.ui-header .eyebrow{font-size:9px;letter-spacing:.6px}
+html[data-workout-page="true"] body header.ui-header .header-share{display:none}
+html[data-workout-page="true"] body header.ui-header .header-program{border-radius:24px;min-height:40px;font-size:12px;padding:6px 10px}
+html[data-workout-page="true"] body header.ui-header .account-chip{min-width:40px;min-height:40px;border-radius:50%}
+html[data-workout-page="true"] body .reference-checkin-card{margin:0 0 8px;padding:3px!important;border-radius:24px!important;background:transparent!important}
+html[data-workout-page="true"] body .reference-checkin-card #openCheckin{margin:0;min-height:36px;border-radius:22px;color:var(--ui-ink);font-size:14px;font-weight:550;background:linear-gradient(145deg,#252333,#101019);border-color:#a88bc066}
+html[data-workout-page="true"] body #app>.row.between:has(+progress){margin:5px 2px 0!important}
+html[data-workout-page="true"] body #app>.row.between:has(+progress) h2{font-size:clamp(19px,5vw,25px);line-height:1.15;margin:2px 0 5px!important}
+html[data-workout-page="true"] body #app>.row.between:has(+progress) .tag{font-size:14px;font-weight:800}
+html[data-workout-page="true"] body progress{display:block;width:100%;height:7px;margin:2px 0 5px;border:0;overflow:hidden;background:#34313f!important}
+html[data-workout-page="true"] body progress::-webkit-progress-bar{background:#34313f;border-radius:999px}
+html[data-workout-page="true"] body progress::-webkit-progress-value{background:linear-gradient(90deg,#e25bff,#b422f1)}
+html[data-workout-page="true"] body #timer:empty{display:none}
+html[data-workout-page="true"] body .panel.focus.reference-layout{padding:0;gap:8px;border:none!important;background:transparent!important;box-shadow:none!important;margin:8px 0;min-width:0}
+html[data-workout-page="true"] body .exercise-photo-card{padding:9px;border:1px solid #c17bea9c;border-radius:21px;background:linear-gradient(145deg,#1c1529,#11111b 55%);box-shadow:0 0 17px #a936f032,inset 1px 1px 0 #e6a1ff32;min-width:0}
+html[data-workout-page="true"] body .exercise-photo-card>.eyebrow{margin:0 3px 2px;font-size:11px;letter-spacing:.09em}
+html[data-workout-page="true"] body .exercise-photo-card>h1{font-size:clamp(27px,7vw,38px);margin:0 3px 8px;line-height:1.1;text-transform:capitalize;color:#faf8ff}
+html[data-workout-page="true"] body .reference-layout .athlete-workout-guide{margin:0;gap:0}
+html[data-workout-page="true"] body .reference-layout .inline-exercise-art{margin:0}
+html[data-workout-page="true"] body .individual-photos{gap:5px}
+html[data-workout-page="true"] body .individual-photos figure{position:relative;border:1px solid #c377f0a8;border-radius:13px;background:#0e0d15;overflow:hidden;min-width:0;margin:0}
+html[data-workout-page="true"] body .individual-photos .four-photo-frame,html[data-workout-page="true"] body .reference-layout .face-pull-guide .four-photo-frame{aspect-ratio:2/1;background-repeat:no-repeat;background-color:#100f18}
+html[data-workout-page="true"] body .individual-photos.two-photo-guide .four-photo-frame{aspect-ratio:9/8}
+html[data-workout-page="true"] body .individual-photos img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;border:0}
+html[data-workout-page="true"] body .individual-photos figcaption{position:absolute;left:5px;bottom:5px;max-width:calc(100% - 10px);min-height:0;margin:0;padding:3px 5px 3px 0;display:flex;gap:4px;align-items:center;background:#101019dc;border:1px solid #d4b9e56b;border-radius:999px;color:#fff;font-size:clamp(8px,2.15vw,11px);line-height:1.15;white-space:normal;text-transform:uppercase}
+html[data-workout-page="true"] body .individual-photos figcaption b{width:20px;height:20px;flex:0 0 20px;margin:-3px 0 -3px -1px;background:linear-gradient(145deg,#e188ff,#bd21f4);color:#15051f}
+html[data-workout-page="true"] body .reference-layout .athlete-coaching.has-equipment{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);display:grid;align-items:stretch;gap:7px;margin:0}
+html[data-workout-page="true"] body .reference-layout .athlete-coaching>section{padding:8px;border-radius:16px;background:linear-gradient(145deg,#1b1828,#101019);border:1px solid #b184de8c}
+html[data-workout-page="true"] body .reference-layout .athlete-coaching h3{font-size:clamp(13px,3.5vw,17px);margin:0 0 4px}
+html[data-workout-page="true"] body .face-muscle-art{display:block;width:100%;height:auto;margin:0 auto;max-width:280px;border-radius:7px}
+html[data-workout-page="true"] body .reference-layout .coach-muscle-caption{font-size:clamp(10px,2.6vw,12px);line-height:1.3;margin:3px 0}
+html[data-workout-page="true"] body .reference-equipment{display:grid;place-items:center;overflow:hidden;padding:0!important;min-width:0}
+html[data-workout-page="true"] body .reference-equipment img{display:block;width:100%;height:100%;object-fit:cover;max-height:175px}
+html[data-workout-page="true"] body .reference-layout .workout-entry-grid{gap:7px;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+html[data-workout-page="true"] body .reference-layout .workout-entry-card{padding:7px;border-radius:16px;border-color:#a786cb80}
+html[data-workout-page="true"] body .reference-layout .workout-entry-card label{font-size:clamp(9px,2.3vw,11px);letter-spacing:.045em;line-height:1.25;margin-bottom:2px}
+html[data-workout-page="true"] body .reference-layout .entry-line+.entry-line{margin-top:4px;padding-top:4px}
+html[data-workout-page="true"] body .reference-layout .entry-line .row{grid-template-columns:35px minmax(0,1fr) 35px;gap:3px}
+html[data-workout-page="true"] body .reference-layout .entry-line .row>.step{width:35px;min-height:38px;height:38px;border-radius:13px;font-size:20px}
+html[data-workout-page="true"] body .reference-layout .entry-line input.biginput{height:38px;font-size:clamp(22px,6vw,31px)!important}
+html[data-workout-page="true"] body .reference-layout .workout-action-card .donebtn{min-height:48px;border-radius:17px;font-size:clamp(14px,3.9vw,20px);background:linear-gradient(145deg,#e06bff,#ac1ce9 70%,#be41f4)!important}
+html[data-workout-page="true"] body .reference-layout .workout-action-card .skip-exercise{min-height:39px;font-size:13px;border-radius:22px;color:#fff;background:linear-gradient(145deg,#2a2837,#12121b)}
+html[data-workout-page="true"] body .reference-layout .workout-action-card p,html[data-workout-page="true"] body .reference-layout .workout-action-card #liveSetHeading{font-size:10px;line-height:1.35}
+html[data-workout-page="true"] body .reference-layout .visual-extra-details{border:0;background:transparent;box-shadow:none;padding:2px 5px;margin:0}
+html[data-workout-page="true"] body .reference-layout .visual-extra-details summary{color:var(--ui-ink)!important;font-size:14px}
+html[data-workout-page="true"] body nav.ui-dock{width:min(calc(100% - 14px),680px);border-color:#baa7d385;bottom:max(7px,env(safe-area-inset-bottom,0px))}
+html[data-workout-page="true"] body nav.ui-dock button{min-height:55px;gap:3px}
+html[data-workout-page="true"] body nav.ui-dock button span{font-size:10px!important}
+html[data-workout-page="true"] body nav.ui-dock .ui-selection{background:radial-gradient(ellipse at 30% 10%,#e5b1ff75,transparent 80%),linear-gradient(145deg,#8a32bb88,#34165a99);border-color:#d78bffb0;box-shadow:inset 0 1px 0 #eac4ffb0,0 0 15px #c04cf146}
+@media(max-width:335px){html[data-workout-page="true"] body .reference-layout .workout-entry-grid{grid-template-columns:1fr}html[data-workout-page="true"] body .reference-layout .athlete-coaching.has-equipment{grid-template-columns:1fr}}
+html[data-ui-theme="light"][data-workout-page="true"] body .exercise-photo-card,html[data-ui-theme="light"][data-workout-page="true"] body .reference-layout .athlete-coaching>section{background:var(--ui-surface);color:var(--ui-ink)}
+html[data-ui-theme="light"][data-workout-page="true"] body .exercise-photo-card>h1{color:var(--ui-ink)}
+
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -2203,6 +2265,50 @@ render=function(){
  const check=app.querySelector('#openCheckin');if(check)check.classList.add('reference-checkin');
  const log=focus.querySelector('.donebtn');if(log)log.textContent='Log this set →';
  if(grid)grid.classList.add('reference-controls');
+};
+
+
+/* Reference layout: use one independent image asset per exercise, and per-pose files in the published build. */
+const individualPhotoLabels={
+ face:['Start position','Pull (mid)','Squeeze (top)','Return (control)'],
+ bench:['Start position','Lower (control)','Press up','Finish position'],
+ pausebench:['Start position','Pause at chest','Press up','Finish position'],
+ squat:['Setup','Lower under control'],rdl:['Stand tall','Hinge at hips'],row:['Arms extended','Pull elbows back'],split:['Setup','Lower under control'],front:['Setup','Lower under control'],
+ hip:['One side','Opposite side'],birdDog:['Hands and knees','Reach opposite limbs'],reverseLunge:['Stand tall','Step back and lower'],dbrdl:['Stand tall','Hinge at hips']
+};
+const oldIndividualPhoto=exercisePhoto;
+exercisePhoto=function(id){
+ const captions=individualPhotoLabels[id];if(!captions)return oldIndividualPhoto(id);
+ const file='./forms/athletes/'+id+'.webp';
+ return '<div class="four-photo-guide individual-photos '+(captions.length===2?'two-photo-guide':'')+(id==='face'?' face-pull-guide':'')+'">'+captions.map((label,i)=>{
+ const position=captions.length===4?(i%2*100)+'% '+(Math.floor(i/2)*100)+'%':(i*100)+'% 0';
+ return '<figure><div class="four-photo-frame" style="background-image:url('+file+');background-size:200% '+(captions.length===4?'200%':'100%')+';background-position:'+position+'"><img src="./forms/athletes/'+id+'-'+(i+1)+'.webp" alt="'+esc(E[id][0]+' — '+label)+'" decoding="async" onerror="this.style.visibility=\'hidden\'"></div><figcaption><b>'+(i+1)+'</b>'+esc(label)+'</figcaption></figure>'
+ }).join('')+'</div>';
+};
+const referencePhoneRender=render;
+render=function(){
+ referencePhoneRender();
+ if(tab!=='workouts')return;
+ const focus=app.querySelector('.panel.focus.reference-layout');if(!focus)return;
+ const a=activeSet(plan());if(!a)return;
+ const id=plan().ex[a[0]].id;
+ const check=app.querySelector('#openCheckin'),checkCard=check?.closest('.elite-settings-row');
+ if(checkCard){checkCard.classList.add('reference-checkin-card');checkCard.querySelector('.elite-title')?.remove()}
+ const art=focus.querySelector('.inline-exercise-art'),heading=focus.querySelector('h1'),eyebrow=focus.querySelector(':scope > .eyebrow'),guide=focus.querySelector('.athlete-workout-guide');
+ if(art&&heading&&eyebrow&&guide){
+  const card=document.createElement('section');card.className='exercise-photo-card';
+  focus.prepend(card);card.append(eyebrow,heading,art);
+ }
+ const coaching=focus.querySelector('.athlete-coaching');
+ if(id==='face'&&coaching){
+  const muscle=coaching.querySelector('section:first-child');
+  if(muscle){
+   muscle.innerHTML='<h3>Muscles Worked</h3><img class="face-muscle-art" src="./forms/athletes/face-muscles.webp" alt="Highlighted shoulders and upper back, front and rear"><p class="coach-muscle-caption"><b>Primary:</b> Rear deltoids</p><p class="coach-muscle-caption"><b>Secondary:</b> Traps, rhomboids</p>';
+  }
+  const equip=document.createElement('section');equip.className='reference-equipment';equip.innerHTML='<img src="./forms/athletes/face-rope.webp" alt="Rope cable attachment">';coaching.append(equip);coaching.classList.add('has-equipment');
+ }
+ const bar=coaching?.querySelector('.bar-coaching');if(bar)coaching.classList.add('has-equipment');
+ const technique=focus.querySelector('.visual-extra-details');if(technique)technique.open=!art;
 };
 
 jumpToday();applyLandingTab();
