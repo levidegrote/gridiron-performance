@@ -442,6 +442,16 @@ html[data-ui-theme="light"][data-workout-page="true"] body .panel.focus.referenc
 html[data-ui-theme="light"][data-workout-page="true"] body .reference-layout :is(.coach-muscle-caption,.workout-entry-card label,.workout-action-card p,.workout-action-card .skip-exercise,.entry-line input.biginput){color:var(--ui-ink)}
 html[data-ui-theme="light"][data-workout-page="true"] body .reference-layout :is(.coach-muscle-caption b,#liveSetHeading){color:var(--ui-accent)}
 
+
+/* Feedback uses the same athlete, never the old form thumbnails. */
+body .difficulty-hero .feedback-athlete{height:100%;overflow:hidden;pointer-events:none}
+body .difficulty-hero .feedback-athlete .athlete-credit,body .difficulty-hero .feedback-athlete figcaption,body .difficulty-hero .feedback-athlete .phone-photo-labels,body .difficulty-hero .feedback-athlete .visual-cue-row,body .difficulty-hero .feedback-athlete .phone-form-tip{display:none}
+body .difficulty-hero .feedback-athlete .four-photo-guide{grid-template-columns:1fr;display:block}
+body .difficulty-hero .feedback-athlete .four-photo-guide figure:not(:first-child){display:none}
+body .difficulty-hero .feedback-athlete .four-photo-frame{width:100%;aspect-ratio:2/1}
+body .difficulty-hero .feedback-athlete .phone-photo-frame{margin:0;border:0;border-radius:0}
+body .difficulty-hero .feedback-athlete .athlete-pair{grid-template-columns:1fr}
+body .difficulty-hero .feedback-athlete .athlete-shot:not(:first-child),body .difficulty-hero .feedback-athlete .athlete-pair:after{display:none}
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -471,7 +481,7 @@ function difficultyColor(n){return ['#19c99b','#25d2a0','#4ed49b','#84d66c','#b8
 function openRpe(i,j){
  const e=plan().ex[i],x=e.sets[j],image=formMatches[e.id];pending=[i,j];score=null;
  dlg.classList.add('difficulty-screen');
- dlg.innerHTML='<div class="difficulty-top"><button type="button" id="cancelRpe" aria-label="Return to workout" class="difficulty-back">‹</button><div class="eyebrow">GRIDIRON · SET FEEDBACK</div><span class="difficulty-counter">'+(j+1)+'/'+e.sets.length+'</span></div><div class="difficulty-progress" role="progressbar" aria-label="Exercise sets completed" aria-valuemin="0" aria-valuemax="'+e.sets.length+'" aria-valuenow="'+e.sets.filter(z=>z.done).length+'"><i style="width:'+100*e.sets.filter(z=>z.done).length/e.sets.length+'%"></i></div><div class="difficulty-hero">'+(image?'<img src="./forms/'+esc(image)+'" alt="'+esc(E[e.id][0])+' form illustration">':'')+'<div class="difficulty-hero-title"><div class="eyebrow">HOW DID THAT SET FEEL?</div><h2>'+esc(E[e.id][0])+'</h2></div></div><div class="difficulty-stats"><div><strong>'+esc(x.reps)+'</strong><small>REPS</small></div><div><strong>'+esc(x.w)+'</strong><small>POUNDS</small></div></div><section class="difficulty-rating"><div class="row between"><strong>This set felt</strong><span class="difficulty-rating-status"><i id="effortDot"></i><b id="effortLabel">Select effort</b></span></div><label class="difficulty-range-label" for="effortSlider">Difficulty <b id="effortValue">— / 10</b></label><input id="effortSlider" class="difficulty-slider" type="range" min="0" max="10" step="1" value="5" aria-label="Set difficulty from zero to ten" aria-valuetext="Not rated"><div class="difficulty-scale"><span>0 · Easy</span><span>5 · Moderate</span><span>10 · Maximal</span></div><p id="rptext">Slide or tap to rate this set.</p></section><div class="difficulty-footer"><span class="difficulty-set-pill">Set '+(j+1)+'/'+e.sets.length+'</span><button type="button" id="confirmRpe" class="primary difficulty-log" disabled>Log Set</button></div>';
+ dlg.innerHTML='<div class="difficulty-top"><button type="button" id="cancelRpe" aria-label="Return to workout" class="difficulty-back">‹</button><div class="eyebrow">GRIDIRON · SET FEEDBACK</div><span class="difficulty-counter">'+(j+1)+'/'+e.sets.length+'</span></div><div class="difficulty-progress" role="progressbar" aria-label="Exercise sets completed" aria-valuemin="0" aria-valuemax="'+e.sets.length+'" aria-valuenow="'+e.sets.filter(z=>z.done).length+'"><i style="width:'+100*e.sets.filter(z=>z.done).length/e.sets.length+'%"></i></div><div class="difficulty-hero">'+(matchingAthleteIds.has(e.id)?'<div class="feedback-athlete">'+exercisePhoto(e.id)+'</div>':'')+'<div class="difficulty-hero-title"><div class="eyebrow">HOW DID THAT SET FEEL?</div><h2>'+esc(E[e.id][0])+'</h2></div></div><div class="difficulty-stats"><div><strong>'+esc(x.reps)+'</strong><small>REPS</small></div><div><strong>'+esc(x.w)+'</strong><small>POUNDS</small></div></div><section class="difficulty-rating"><div class="row between"><strong>This set felt</strong><span class="difficulty-rating-status"><i id="effortDot"></i><b id="effortLabel">Select effort</b></span></div><label class="difficulty-range-label" for="effortSlider">Difficulty <b id="effortValue">— / 10</b></label><input id="effortSlider" class="difficulty-slider" type="range" min="0" max="10" step="1" value="5" aria-label="Set difficulty from zero to ten" aria-valuetext="Not rated"><div class="difficulty-scale"><span>0 · Easy</span><span>5 · Moderate</span><span>10 · Maximal</span></div><p id="rptext">Slide or tap to rate this set.</p></section><div class="difficulty-footer"><span class="difficulty-set-pill">Set '+(j+1)+'/'+e.sets.length+'</span><button type="button" id="confirmRpe" class="primary difficulty-log" disabled>Log Set</button></div>';
  dlg.showModal()
 }
 function selectDifficulty(n){
@@ -2117,6 +2127,34 @@ render=function(){
  if(technique)grid.after(technique);
  const form=focus.querySelector('#formDetails');if(form){notes.append(form)}
  if(notes.children.length>1)(technique||grid).after(notes);
+};
+
+
+/* One-athlete image policy: no third-party photos, older illustrated guides,
+   or substitutions from unrelated exercises anywhere in the training UI. */
+const matchingAthleteIds=new Set(['bench','pausebench','squat','rdl','row','split','front','hip','birdDog','reverseLunge','dbrdl']);
+const matchingAthletePhoto=exercisePhoto;
+exercisePhoto=function(id){
+ return matchingAthleteIds.has(id)?matchingAthletePhoto(id):'';
+};
+currentExerciseArtwork=function(id,expanded=false){
+ if(!gymAllowed(id)||!phoneFormSteps[id])return '';
+ const [muscles,...steps]=phoneFormSteps[id],name=E[id][0];
+ const photo=exercisePhoto(id);
+ return '<section class="phone-form-card athlete-workout-guide" aria-label="'+esc(name)+' technique">'+(photo?'<div class="inline-exercise-art">'+photo+'</div>':'')+'<div class="athlete-unavailable athlete-image-error" hidden>Image unavailable. Follow the coaching steps below.</div><div class="athlete-coaching"><section><h3>Muscles worked</h3><div class="athlete-muscles">'+muscles.split(' · ').map(m=>'<span class="athlete-muscle">'+esc(m)+'</span>').join('')+'</div></section></div><details class="visual-extra-details" '+(expanded||!photo?'open':'')+'><summary>Technique &amp; coaching</summary>'+(!photo?'<p class="athlete-credit">Matching athlete guide not yet available.</p>':'')+'<ol>'+steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol><p class="visual-safety-note">'+esc(E[id][4])+'</p></details></section>'
+};
+weightedSprintExample=function(){return ''};
+formFiles.splice(0,formFiles.length,...Object.keys(E).filter(id=>gymAllowed(id)&&matchingAthleteIds.has(id)));
+formRows=function(){
+ const q=formSearch.trim().toLowerCase();
+ return formFiles.filter(id=>E[id][0].toLowerCase().includes(q)).map(id=>'<button class="full form-list-row" data-formimage="'+esc(id)+'"><span>'+esc(E[id][0])+'</span><span>↗</span></button>').join('')||'<p>No matching athlete guides found.</p>';
+};
+formLibrary=function(){
+ return '<div class="row between"><div class="page-kicker">TECHNIQUE LIBRARY</div><button id="closeFormLibrary">Back</button></div><h1>Exercise form.</h1><p>'+formFiles.length+' exercise guides with the matching athlete.</p><label for="formSearch">Search exercises</label><input id="formSearch" type="search" placeholder="Search form guides" value="'+esc(formSearch)+'"><div id="formRows">'+formRows()+'</div>';
+};
+formImagePage=function(){
+ const id=formSelected?.id||(E[formSelected?.key]?formSelected.key:Object.keys(formMatches).find(k=>formMatches[k]===formSelected?.key));
+ return '<div class="row between"><div class="page-kicker">TECHNIQUE GUIDE</div><button id="closeFormImage">Back</button></div>'+(id&&gymAllowed(id)?'<h1>'+esc(E[id][0])+'</h1>'+currentExerciseArtwork(id,true)+(benchGuideByExercise[id]!==undefined?benchSetupPanel(benchGuideByExercise[id]):''):'<h1>Exercise form</h1><p>This guide is not available in the matching athlete library.</p>');
 };
 
 jumpToday();applyLandingTab();
