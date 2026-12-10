@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Reverse lunge** (`reverseLunge`).
+Next missing: **Bird dog** (`birdDog`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -44,7 +44,7 @@ Next missing: **Reverse lunge** (`reverseLunge`).
 | bwSquat | Bodyweight squat | selected |
 | pushup | Push-up / incline push-up | selected |
 | bridge | Glute bridge | selected |
-| reverseLunge | Bodyweight reverse lunge | missing |
+| reverseLunge | Bodyweight reverse lunge | selected |
 | birdDog | Bird dog | missing |
 | proneY | Prone Y raise | missing |
 | plank | Plank | missing |
@@ -119,3 +119,5 @@ Next missing: **Reverse lunge** (`reverseLunge`).
 - Series 4 selected: Push-up, generation 6401d6f9-db62-44ad-9122-9d647e9e7238; standalone four-step floor push-up guide. Incline alternative not depicted. Not yet installed.
 
 - Series 4 selected: Glute bridge, generation 109241e1-28f3-4149-9500-59333780dca6; standalone four-step guide. Not yet installed.
+
+- Series 4 selected: Reverse lunge, generation a7bb548e-116d-4ee9-bc59-59e31a8ca238; standalone four-step guide. Not yet installed.
