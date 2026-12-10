@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next correction: **90/90 hip switches** (`hip`), then **Bird dog** (`birdDog`). No missing entries remain.
+Next correction: **Bird dog** (`birdDog`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -32,7 +32,7 @@ Next correction: **90/90 hip switches** (`hip`), then **Bird dog** (`birdDog`). 
 | sprint | 10-yard acceleration | selected |
 | cod | 5-10-5 shuttle | selected |
 | med | Rotational medicine-ball throw | selected |
-| hip | 90/90 hip switches | review |
+| hip | 90/90 hip switches | selected |
 | deadbug | Dead bug | selected |
 | neck | Gentle neck isometric | selected |
 | pausebench | Paused bench press | selected |
@@ -127,3 +127,5 @@ Next correction: **90/90 hip switches** (`hip`), then **Bird dog** (`birdDog`). 
 - Series 4 selected: Prone Y raise, generation 033e9790-a8a9-4e24-9cb9-9b36cb8dbd53; standalone four-step guide. Not yet installed.
 
 - Series 4 selected: Plank, generation 5802dc59-c243-4fa2-9da2-cb2cb62e29b8; standalone four-step guide. Not yet installed.
+
+- Series 4 selected: corrected 90/90 hip switches, generation 721938f9-17ed-4a4c-a370-da7c2e7b7b6f; mirrored seated positions and centered transition. Illustrative guide, not professionally form-reviewed or installed.
