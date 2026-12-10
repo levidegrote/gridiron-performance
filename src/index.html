@@ -333,6 +333,56 @@ body nav.ui-dock button{min-height:56px;touch-action:none;-webkit-tap-highlight-
 body nav.ui-dock button svg,body nav.ui-dock button span{pointer-events:none}
 body nav.ui-dock.ui-dragging .ui-selection{will-change:transform}
 body nav.ui-dock.ui-dragging{cursor:grabbing}
+
+/* Purple workout edition: phone-sized cards, full-frame athlete images and live barbell. */
+html[data-workout-page="true"][data-ui-theme="dark"]{
+ --ui-bg:#0b0b13;--ui-surface:#171622;--ui-raised:#242333;--ui-ink:#faf8ff;--ui-muted:#c4bfd1;--ui-line:#9b84ba45;
+ --ui-accent:#c879ff;--ui-glass:rgba(24,20,37,.86);--ui-glass-ink:#faf6ff;--ui-glass-accent:#d08bff;--ui-rim:#cba6ff85;
+ --accent:#c879ff;--muted:#c4bfd1;--line:#9b84ba45;--glass-fill:#191724ce;--glass-edge:#b299d346;
+}
+html[data-workout-page="true"][data-ui-theme="dark"][data-ui-material="tinted"]{--ui-glass:rgba(47,27,68,.92)}
+html[data-workout-page="true"][data-ui-theme="dark"][data-ui-material="clear"]{--ui-glass:rgba(24,20,37,.76)}
+html[data-workout-page="true"][data-ui-theme="light"]{--ui-accent:#7434ad;--ui-glass-accent:#7434ad;--ui-line:#704ba235}
+html[data-workout-page="true"][data-ui-theme="dark"] body{background:radial-gradient(ellipse at 5% 0%,#221331 0%,#11111c 35%,#090a11 78%);background-attachment:fixed;color:var(--ui-ink)}
+html[data-workout-page="true"] body main#app{max-width:720px;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+html[data-workout-page="true"][data-ui-theme="dark"] body .panel,html[data-workout-page="true"][data-ui-theme="dark"] body .elite-settings-row,html[data-workout-page="true"][data-ui-theme="dark"] body .program-banner{background:linear-gradient(145deg,#1d1a2a,#10111b);border-color:var(--ui-line);color:var(--ui-ink)}
+html[data-workout-page="true"] body :is(.eyebrow,.accent,.page-kicker,.todaylabel,.tag,.elite-title,.restbanner,.notice,.textlink,summary){color:var(--ui-accent)!important}
+html[data-workout-page="true"] body progress{accent-color:#b765f5;background:#34313f;border-radius:999px;height:9px}
+html[data-workout-page="true"] body progress::-webkit-progress-value{background:linear-gradient(90deg,#d07aff,#9739e8);border-radius:999px}
+html[data-workout-page="true"] body progress::-moz-progress-bar{background:linear-gradient(90deg,#d07aff,#9739e8);border-radius:999px}
+html[data-workout-page="true"] body .brandmark,html[data-workout-page="true"] body button.primary,html[data-workout-page="true"] body button.active:not([data-tab]){background:linear-gradient(145deg,#d991ff,#a643ed 65%,#9138da)!important;border-color:#d59aff88!important;color:#13091e!important;box-shadow:inset 0 1px 0 #ffffff65,0 4px 18px #9b39e638}
+html[data-workout-page="true"] body .panel.focus{border-color:#a86ee78a;box-shadow:inset 0 1px 0 #d9a9ff30,0 5px 30px #6e29b51f;border-radius:24px;padding:clamp(12px,3.4vw,22px);min-width:0}
+html[data-workout-page="true"] body .panel.focus>h1{font-size:clamp(27px,7.3vw,42px);margin:7px 0 15px}
+html[data-workout-page="true"] body .panel.focus .phone-photo-frame{border-color:#b879ef99;background:#10111a;box-shadow:0 0 18px #a542eb19;border-radius:17px}
+html[data-workout-page="true"] body .panel.focus .phone-photo-frame img{object-fit:contain;max-height:none;height:auto}
+html[data-workout-page="true"] body .panel.focus .athlete-shot img{aspect-ratio:4/3;width:100%;object-fit:contain;background:#10111a}
+html[data-workout-page="true"] body .panel.focus .athlete-shot figcaption{background:#141220;color:#f8f3ff}
+html[data-workout-page="true"] body .panel.focus .athlete-shot figcaption b,html[data-workout-page="true"] body .visual-cue-row b,html[data-workout-page="true"] body .phone-form-instructions li:before{background:#c779fa;color:#1c092d}
+html[data-workout-page="true"] body .athlete-pair:after{color:#c779fa;background:#181222e0}
+html[data-workout-page="true"] body .athlete-muscle:before{background:#bd65ff;box-shadow:0 0 8px #b250ff50}
+html[data-workout-page="true"] body .athlete-coaching{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+html[data-workout-page="true"] body .athlete-coaching.has-bar{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:stretch}
+html[data-workout-page="true"] body .athlete-coaching>section{background:var(--ui-surface);border-color:var(--ui-line);border-radius:16px;min-width:0;padding:12px}
+html[data-workout-page="true"] body .athlete-coaching .bar-coaching{display:flex;flex-direction:column;justify-content:center;padding:8px;min-width:0}
+html[data-workout-page="true"] body .bar-coaching .platebox{margin:0;padding:0;background:transparent;border:0;box-shadow:none;min-width:0}
+html[data-workout-page="true"] body .bar-coaching .platebox .eyebrow{font-size:9px;letter-spacing:.05em;margin-bottom:6px!important}
+html[data-workout-page="true"] body .bar-coaching .platebox .row{gap:4px;flex-wrap:wrap}
+html[data-workout-page="true"] body .bar-coaching .platebox .row button{min-width:0;font-size:11px;min-height:40px;padding:5px 3px;white-space:normal}
+html[data-workout-page="true"] body .bar-coaching #plateLive{margin-top:6px!important}
+html[data-workout-page="true"] body .bar-coaching .plate-graphic{background:transparent;border:0;box-shadow:none;padding:0;margin:0;color:var(--ui-ink)}
+html[data-workout-page="true"] body .bar-coaching .plate-graphic svg{display:block;width:100%;height:auto;aspect-ratio:480/248;max-width:100%;margin:0}
+body .plate-graphic>.plate-tokens,body .plate-graphic>.eyebrow{display:none!important}
+html[data-workout-page="true"] body .bar-coaching .plate-graphic .plate-number{display:none}
+html[data-workout-page="true"] body .bar-coaching .platebox>small{font-size:10px;line-height:1.35;display:block;margin-top:5px;color:var(--ui-muted)}
+html[data-workout-page="true"][data-ui-theme="dark"] body .panel.focus .coach{background:#211b30;color:var(--ui-muted);border-color:#a65ef5}
+html[data-workout-page="true"] body .panel.focus .donebtn{min-height:57px;font-size:19px}
+html[data-workout-page="true"] body .panel.focus .step{min-height:48px;min-width:46px}
+html[data-workout-page="true"] body .panel.focus .biginput{font-size:clamp(27px,7vw,38px)!important}
+html[data-workout-page="true"][data-ui-theme="dark"] body nav.ui-dock.ui-bright,html[data-workout-page="true"][data-ui-theme="dark"] body header.ui-header.ui-bright{--ui-glass:rgba(29,23,43,.93);--ui-glass-ink:#faf6ff;--ui-glass-accent:#d08bff}
+html[data-workout-page="true"][data-ui-theme="dark"] body nav.ui-dock .ui-selection{background:radial-gradient(ellipse at 25% 8%,#d4adff65,transparent 80%),linear-gradient(145deg,#7b37bd4d,#25173899);border-color:#d4a3ff83;box-shadow:inset 0 1px 0 #e6c6ff85,0 0 18px #ad58f13b}
+html[data-workout-page="true"] body .visual-extra-details{margin-top:9px}
+@media(max-width:450px){html[data-workout-page="true"] body .athlete-coaching.has-bar{grid-template-columns:minmax(0,1fr)}html[data-workout-page="true"] body .bar-coaching .platebox .row button{min-height:42px;font-size:13px}html[data-workout-page="true"] body .bar-coaching .plate-graphic svg{max-height:200px}html[data-workout-page="true"] body .athlete-coaching>section{padding:12px}}
+
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -1436,7 +1486,7 @@ function barGraphic(weight,bar,stack=null){
  const scale=28,heights={45:216,25:216,10:216,5:118,2.5:118};
  const rects=shown.map((v,i)=>{
   const height=heights[v],x=50+stackWidth(shown.slice(0,i))*scale,pw=plateWidths[v]*scale-1.3,y=(248-height)/2;
-  return '<rect class="loaded-plate" x="'+x+'" y="'+y+'" width="'+pw+'" height="'+height+'" rx="'+Math.min(3,pw/4)+'" fill="url(#plateShade'+String(v).replace('.','_')+')" stroke="#101416" stroke-width="1.2"/>'+(pw>=16?'<text x="'+(x+pw/2)+'" y="129" font-size="'+Math.min(14,pw*.65)+'" font-weight="850" text-anchor="middle" fill="'+plateText[v]+'">'+v+'</text><text x="'+(x+pw/2)+'" y="'+(y+height-7)+'" font-size="'+Math.min(10,pw*.45)+'" font-weight="700" text-anchor="middle" fill="'+plateText[v]+'">LB</text>':'')
+  return '<rect class="loaded-plate" x="'+x+'" y="'+y+'" width="'+pw+'" height="'+height+'" rx="'+Math.min(3,pw/4)+'" fill="url(#plateShade'+String(v).replace('.','_')+')" stroke="#101416" stroke-width="1.2"/>'+(pw>=16?'<text x="'+(x+pw/2)+'" y="129" font-size="'+Math.min(14,pw/(String(v).length*.62+0.6))+'" font-weight="850" text-anchor="middle" fill="'+plateText[v]+'">'+v+'</text><text x="'+(x+pw/2)+'" y="'+(y+height-7)+'" font-size="'+Math.min(10,pw*.45)+'" font-weight="700" text-anchor="middle" fill="'+plateText[v]+'">LB</text>':'')
  }).join('');
  const used=stackWidth(shown),end=50+used*scale;
  const collar=shown.length?'<g class="quick-release-clamp" transform="translate('+end+' 0)" role="img" aria-label="Black quick-release barbell clamp"><title>Black quick-release clamp</title><path d="M3 92 Q0 95 0 104 V143 Q0 151 5 154 L22 154 Q27 151 27 144 V104 Q27 97 22 94 L18 94 18 90Z" fill="url(#clampBody)" stroke="#080a0b" stroke-width="1.5"/><path d="M4 100 L4 146 M8 99 L8 149 M22 102 L22 146" fill="none" stroke="#62686b" stroke-width="1.5"/><rect x="10" y="105" width="9" height="38" rx="2" fill="#111416" stroke="#3d4447"/><path d="M5 93 L5 85 Q6 80 11 80 L24 82 Q29 84 28 89 L25 97 10 97Z" fill="url(#clampLever)" stroke="#090b0c" stroke-width="1.2"/><path d="M10 85 L24 87 M10 89 L23 91" stroke="#92989b" stroke-width="1.4" stroke-linecap="round"/><circle cx="22" cy="99" r="2.8" fill="#82898d" stroke="#171b1d"/><path d="M7 151 H20" stroke="#747a7d" stroke-width="1.4" stroke-linecap="round"/></g>':'';
@@ -1914,6 +1964,27 @@ currentExerciseArtwork=function(id,expanded=false){
 const visualOnlyWorkout=workouts;
 workouts=function(){
  return visualOnlyWorkout().replace(/<button\b[^>]*\bid=["']visualFormGuide["'][^>]*>[\s\S]*?<\/button>/gi,'')
+};
+
+
+/* Reuse the actual plate calculator and input IDs; move its DOM, not a static screenshot. */
+const purpleWorkoutRender=render;
+render=function(){
+ const active=tab==='workouts';
+ document.documentElement.dataset.workoutPage=String(active);
+ purpleWorkoutRender();
+ if(!active)return;
+ const focus=app.querySelector('.panel.focus');
+ if(!focus)return;
+ const coaching=focus.querySelector('.athlete-coaching');
+ if(!coaching)return;
+ const bar=focus.querySelector('.platebox');
+ const oldTips=coaching.querySelector('section:nth-child(2)');
+ if(oldTips)oldTips.remove();
+ if(bar){
+  const slot=document.createElement('section');slot.className='bar-coaching';slot.setAttribute('aria-label','Live barbell loading diagram');
+  slot.append(bar);coaching.append(slot);coaching.classList.add('has-bar');
+ }
 };
 
 jumpToday();applyLandingTab();
