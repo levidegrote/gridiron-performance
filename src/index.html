@@ -663,7 +663,8 @@ html[data-fit-workout="true"][data-fit-stage="tight"] body .fit-coach-dialog .at
 
 /* Dock never obscures the last control; allow safe scrolling only when fitting fails. */
 html[data-fit-workout="true"] body main#app{padding-bottom:0!important}
-html[data-fit-workout="true"][data-fit-overflow="true"] body main#app{padding-bottom:calc(65px + env(safe-area-inset-bottom,0px))!important}
+html[data-fit-workout="true"][data-fit-overflow="true"] body main#app{padding-bottom:max(var(--fit-dock-clearance,92px),calc(78px + env(safe-area-inset-bottom,0px)))!important}
+html[data-fit-workout="true"]{scroll-padding-bottom:var(--fit-dock-clearance,92px)}
 html[data-fit-workout="true"][data-fit-overflow="false"] body{min-height:100dvh}
 html[data-fit-workout="true"] body .fit-coach-dialog:not([open]){display:none!important}
 html[data-fit-workout="true"][data-fit-stage="minimal"] body .reference-layout .four-photo-guide:not(.two-photo-guide){grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -687,7 +688,11 @@ html[data-fit-workout="true"] body .reference-layout>.main-bar-card .plate-graph
 html body .series4-guide-image{display:block;width:100%;padding:0;border:0;background:transparent;box-shadow:none;border-radius:12px;min-width:0;overflow:hidden}
 html body .series4-guide-image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:none;border:0;border-radius:10px;background:#090810}
 html[data-fit-workout="true"] body .series4-guide-image img{max-height:min(26dvh,230px)}
-html[data-fit-workout="true"][data-fit-stage="tight"] body .series4-guide-image img,html[data-fit-workout="true"][data-fit-stage="minimal"] body .series4-guide-image img{max-height:min(22dvh,190px)}
+html[data-fit-workout="true"][data-fit-stage="tight"] body .series4-guide-image img,html[data-fit-workout="true"][data-fit-stage="minimal"] body .series4-guide-image img{max-height:min(22dvh,190px,var(--fit-guide-height,190px))}
+html[data-fit-workout="true"] body .reference-layout>.main-bar-card .platebox>.row{margin:0;gap:5px}
+html[data-fit-workout="true"] body .reference-layout>.main-bar-card #plateLive{margin-top:3px!important}
+html[data-fit-workout="true"] body .reference-layout>.main-bar-card .platebox>small{margin-top:3px;font-size:9px;line-height:1.2}
+html[data-fit-workout="true"] body .reference-layout>.main-bar-card .full-bar-load{margin-top:0}
 html body .series4-equipment-only{grid-template-columns:minmax(0,1fr)!important}
 html[data-fit-workout="true"] body .series4-equipment-only img{max-height:70px}
 html body .series4-viewer{width:min(97vw,1000px);max-width:97vw;max-height:88dvh;overflow:auto;padding:12px;background:var(--ui-surface,#151321);color:var(--ui-ink,#fff);border:1px solid var(--ui-line,#b77be0);border-radius:18px}
@@ -1798,8 +1803,9 @@ function barGraphic(weight,bar,stack=null){
  const ps=stack===null?plateStack(weight,bar):stack,valid=ps!==null&&stackWidth(ps)<=sleeveForBar(bar),shown=valid?[...ps].sort((a,b)=>b-a):[];
  const plateShades={2.5:['#42474b','#292e32','#101315'],5:['#42474b','#292e32','#101315'],10:['#58ca83','#28a967','#126039'],25:['#ffe68a','#f4cd35','#b08a13'],45:['#ff777b','#e43b42','#a71d2a']};
  const gradientDefs='<defs>'+plateValues.map(v=>'<linearGradient id="plateShade'+String(v).replace(".","_")+'" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="'+plateShades[v][0]+'"/><stop offset="45%" stop-color="'+plateShades[v][1]+'"/><stop offset="100%" stop-color="'+plateShades[v][2]+'"/></linearGradient>').join('')+'<linearGradient id="steelShade" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#cbd3d7"/><stop offset="45%" stop-color="#7c888e"/><stop offset="60%" stop-color="#aab4b9"/><stop offset="100%" stop-color="#465158"/></linearGradient><linearGradient id="clampBody" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#51575a"/><stop offset="28%" stop-color="#22272a"/><stop offset="65%" stop-color="#101214"/><stop offset="100%" stop-color="#303638"/></linearGradient><linearGradient id="clampLever" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#676d70"/><stop offset="35%" stop-color="#34393c"/><stop offset="100%" stop-color="#101214"/></linearGradient></defs>';
- const scale=28,heights={45:216,25:216,10:216,5:118,2.5:118};
- const shaftHalf=Number(bar)===15?175:245,offset=shaftHalf-50;
+ const scale=20,heights={45:232,25:232,10:232,5:126,2.5:126};
+ // Approximate straight-bar proportions; actual bar geometry varies by model.
+ const shaftHalf=Number(bar)===15?370:520,offset=shaftHalf-50;
  const halfWidth=shaftHalf+totalSleeveForBar(bar)*scale+16,viewWidth=halfWidth*2;
  const plateShapes=shown.map((v,i)=>{
   const height=heights[v],x=50+stackWidth(shown.slice(0,i))*scale,pw=plateWidths[v]*scale-1.3,y=(248-height)/2;
@@ -1810,9 +1816,9 @@ function barGraphic(weight,bar,stack=null){
   return [-x,x].map(cx=>'<text x="'+cx+'" y="129" font-size="'+Math.min(22,pw/(String(v).length*.58+.35))+'" font-weight="850" text-anchor="middle" fill="'+plateText[v]+'">'+v+'</text>').join('')
  }).join('');
  const used=stackWidth(shown),end=50+used*scale;
- const collar=shown.length?'<g class="quick-release-clamp" transform="translate('+end+' 0)" role="img" aria-label="Black quick-release barbell clamp"><title>Black quick-release clamp</title><path d="M3 92 Q0 95 0 104 V143 Q0 151 5 154 L22 154 Q27 151 27 144 V104 Q27 97 22 94 L18 94 18 90Z" fill="url(#clampBody)" stroke="#080a0b" stroke-width="1.5"/><path d="M4 100 L4 146 M8 99 L8 149 M22 102 L22 146" fill="none" stroke="#62686b" stroke-width="1.5"/><rect x="10" y="105" width="9" height="38" rx="2" fill="#111416" stroke="#3d4447"/><path d="M5 93 L5 85 Q6 80 11 80 L24 82 Q29 84 28 89 L25 97 10 97Z" fill="url(#clampLever)" stroke="#090b0c" stroke-width="1.2"/><path d="M10 85 L24 87 M10 89 L23 91" stroke="#92989b" stroke-width="1.4" stroke-linecap="round"/><circle cx="22" cy="99" r="2.8" fill="#82898d" stroke="#171b1d"/><path d="M7 151 H20" stroke="#747a7d" stroke-width="1.4" stroke-linecap="round"/></g>':'';
+ const collar=shown.length?'<g class="quick-release-clamp" transform="translate('+end+' 0) scale('+(scale/28)+' 1)" role="img" aria-label="Black quick-release barbell clamp"><title>Black quick-release clamp</title><path d="M3 92 Q0 95 0 104 V143 Q0 151 5 154 L22 154 Q27 151 27 144 V104 Q27 97 22 94 L18 94 18 90Z" fill="url(#clampBody)" stroke="#080a0b" stroke-width="1.5"/><path d="M4 100 L4 146 M8 99 L8 149 M22 102 L22 146" fill="none" stroke="#62686b" stroke-width="1.5"/><rect x="10" y="105" width="9" height="38" rx="2" fill="#111416" stroke="#3d4447"/><path d="M5 93 L5 85 Q6 80 11 80 L24 82 Q29 84 28 89 L25 97 10 97Z" fill="url(#clampLever)" stroke="#090b0c" stroke-width="1.2"/><path d="M10 85 L24 87 M10 89 L23 91" stroke="#92989b" stroke-width="1.4" stroke-linecap="round"/><circle cx="22" cy="99" r="2.8" fill="#82898d" stroke="#171b1d"/><path d="M7 151 H20" stroke="#747a7d" stroke-width="1.4" stroke-linecap="round"/></g>':'';
  const sleeve='<rect x="50" y="109" width="'+(totalSleeveForBar(bar)*scale)+'" height="30" rx="4" fill="url(#steelShade)" stroke="#606b70"/><rect x="27" y="94" width="23" height="60" rx="3" fill="#788388" stroke="#424b4e"/>'+plateShapes+collar;
- const fullBar='<rect x="'+(-shaftHalf)+'" y="115" width="'+(shaftHalf*2)+'" height="18" rx="3" fill="url(#steelShade)"/><g opacity=".5" stroke="#515b60" stroke-width="2">'+[-1,1].map(side=>Array.from({length:28},(_,i)=>{const x=side*(65+i*5);return '<path d="M'+x+' 116 l'+(side*5)+' 16"/>'}).join('')).join('')+'</g><g transform="translate('+offset+' 0)">'+sleeve+'</g><g transform="translate('+(-offset)+' 0) scale(-1 1)">'+sleeve+'</g>'+plateLabels;
+ const fullBar='<rect x="'+(-shaftHalf)+'" y="115" width="'+(shaftHalf*2)+'" height="18" rx="3" fill="url(#steelShade)"/><g opacity=".5" stroke="#515b60" stroke-width="2">'+[-1,1].map(side=>Array.from({length:28},(_,i)=>{const x=side*(Math.round(shaftHalf*.28)+i*Math.round(shaftHalf*.018));return '<path d="M'+x+' 116 l'+(side*5)+' 16"/>'}).join('')).join('')+'</g><g transform="translate('+offset+' 0)">'+sleeve+'</g><g transform="translate('+(-offset)+' 0) scale(-1 1)">'+sleeve+'</g>'+plateLabels;
  return '<div class="plate-graphic"><svg class="full-bar-preview" viewBox="'+(-halfWidth)+' 0 '+viewWidth+' 248" role="img" aria-label="Full '+weight+' pound barbell, '+(valid?(weight-bar)/2+' pounds of plates on each side':'exact load unavailable')+'">'+gradientDefs+fullBar+'</svg>'+(valid?'<div class="full-bar-load">'+(shown.length?shown.join(' + ')+' lb per side · '+bar+' lb bar':'Empty '+bar+' lb bar')+'</div>':'')+'<div class="plate-number">'+Number(weight).toLocaleString()+' <span style="font-size:15px;color:var(--muted)">lb</span></div>'+(valid?'':'<div class="plate-description">Weight cannot fit in the '+sleeveForBar(bar)+' inches of available plate space</div>')+'<div class="eyebrow" style="text-align:center">PLATES PER SIDE</div><div class="plate-tokens">'+(valid?(shown.map(v=>'<span class="plate-token" style="background:'+plateColors[v]+';color:'+plateText[v]+'">'+v+'</span>').join('')||'<small>Empty bar</small>'):'<small>Adjust the weight or bar selection</small>')+'</div>'+(valid?'':'<small style="display:block;text-align:center">Adjust the load to fit the sleeve</small>')+'</div>'
 }
 platesMarkup=function(weight,bar,stack=null){return barGraphic(weight,bar,stack)};
@@ -2583,7 +2589,10 @@ function fitMeasure(){
   const guide=focus.querySelector('.athlete-workout-guide');if(guide)guide.prepend(dialog.querySelector('.athlete-coaching'))
  }
  root.dataset.fitStage='normal';
- const limit=dock.getBoundingClientRect().top+window.scrollY-5;
+ root.style.removeProperty('--fit-guide-height');
+ const dockTop=dock.getBoundingClientRect().top;
+ root.style.setProperty('--fit-dock-clearance',Math.ceil(Math.max(0,window.innerHeight-dockTop)+12)+'px');
+ const limit=dockTop-5;
  const grid=focus.querySelector('.four-photo-guide'),rows=grid?Math.ceil(grid.querySelectorAll('figure').length/2):0;
  const width=grid?.getBoundingClientRect().width||0;
  let pose=Math.round(Math.min(100,Math.max(58,width*.25)));
@@ -2602,6 +2611,12 @@ function fitMeasure(){
  // On very short displays use a single row of photos, leaving logging controls intact.
  if(focus.getBoundingClientRect().bottom+window.scrollY>limit+1&&rows>1){
   root.dataset.fitStage='minimal';root.style.setProperty('--fit-pose-height','58px');
+ }
+ const poster=focus.querySelector('.series4-guide-image img');
+ const over=focus.getBoundingClientRect().bottom+window.scrollY-limit;
+ if(poster&&over>1){
+  root.dataset.fitStage='tight';
+  root.style.setProperty('--fit-guide-height',Math.max(120,Math.floor(poster.getBoundingClientRect().height-over-2))+'px');
  }
  root.dataset.fitOverflow=String(focus.getBoundingClientRect().bottom+window.scrollY>limit+1);
 }
