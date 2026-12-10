@@ -9,11 +9,11 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Back squat** (`squat`).
+Next missing: **Bench press** (`bench`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
-| squat | Back squat | missing |
+| squat | Back squat | selected |
 | bench | Bench press | missing |
 | rdl | Romanian deadlift | missing |
 | row | Chest-supported row | missing |
@@ -57,3 +57,5 @@ Next missing: **Back squat** (`squat`).
 - Native 2560×1440 resolution and app integration are tracked separately.
 
 
+
+- Series 4 selected: Back squat, generation 5ca2c427-121f-4b6d-bd72-7c338f943429; standalone four-step guide. Not yet installed.
