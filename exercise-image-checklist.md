@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Push-up** (`pushup`).
+Next missing: **Glute bridge** (`bridge`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -42,7 +42,7 @@ Next missing: **Push-up** (`pushup`).
 | dbrdl | Dumbbell Romanian deadlift | selected |
 | triceps | Cable triceps pushdown | selected |
 | bwSquat | Bodyweight squat | selected |
-| pushup | Push-up / incline push-up | missing |
+| pushup | Push-up / incline push-up | selected |
 | bridge | Glute bridge | missing |
 | reverseLunge | Bodyweight reverse lunge | missing |
 | birdDog | Bird dog | missing |
@@ -115,3 +115,5 @@ Next missing: **Push-up** (`pushup`).
 - Series 4 selected: Cable triceps pushdown, generation e5f93c27-5e8c-463f-b1e8-09b09dfbbc81; standalone four-step guide. Not yet installed.
 
 - Series 4 selected: Bodyweight squat, generation b9561365-2b8b-4e94-9bf6-245d996ea086; standalone four-step guide. Not yet installed.
+
+- Series 4 selected: Push-up, generation 6401d6f9-db62-44ad-9122-9d647e9e7238; standalone four-step floor push-up guide. Incline alternative not depicted. Not yet installed.
