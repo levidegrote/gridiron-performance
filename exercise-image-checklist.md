@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Pallof press** (`pallof`).
+Next missing: **Box jump** (`jump`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -26,7 +26,7 @@ Next missing: **Pallof press** (`pallof`).
 | shrug | Dumbbell shrug | selected |
 | curl | Dumbbell curl | selected |
 | calf | Single-leg calf raise | selected |
-| pallof | Pallof press | missing |
+| pallof | Pallof press | selected |
 | jump | Box jump | missing |
 | broad | Broad jump | missing |
 | sprint | 10-yard acceleration | missing |
@@ -83,3 +83,5 @@ Next missing: **Pallof press** (`pallof`).
 - Series 4 selected: Dumbbell curl, generation eae75b88-1165-4295-bd6b-db00ae31181f; standalone four-step guide. Not yet installed.
 
 - Series 4 selected: Single-leg calf raise, generation b1b25f96-d261-40aa-83b1-8f65bd24ff74; standalone four-step guide. Not yet installed.
+
+- Series 4 selected: Pallof press, generation 799ff06f-ace2-49ef-b58b-b8a5a5bb0c81; standalone four-step guide. Not yet installed.
