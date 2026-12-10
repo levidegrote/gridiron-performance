@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Dumbbell row** (`dbrow`).
+Next missing: **Goblet squat** (`goblet`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -37,7 +37,7 @@ Next missing: **Dumbbell row** (`dbrow`).
 | neck | Gentle neck isometric | selected |
 | pausebench | Paused bench press | selected |
 | ohp | Dumbbell overhead press | selected |
-| dbrow | Dumbbell row | missing |
+| dbrow | Dumbbell row | selected |
 | goblet | Goblet squat | missing |
 | dbrdl | Dumbbell Romanian deadlift | missing |
 | triceps | Cable triceps pushdown | missing |
@@ -105,3 +105,5 @@ Next missing: **Dumbbell row** (`dbrow`).
 - Series 4 selected: Paused bench press, generation 1ba627d4-51af-4815-bcf1-dad6e5333982; standalone four-step guide. Not yet installed.
 
 - Series 4 selected: Dumbbell overhead press, generation c07956f4-5201-4033-8e67-90dd6473ea6d; standalone four-step guide. Not yet installed.
+
+- Series 4 selected: Dumbbell row, generation 6cdab859-0a48-422b-8136-3436d253854d; standalone four-step guide. Not yet installed.
