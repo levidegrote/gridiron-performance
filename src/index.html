@@ -326,6 +326,13 @@ body .visual-extra-details summary{color:var(--ui-muted);font-size:13px;font-wei
 body .visual-extra-details ol{font-size:13px;line-height:1.5;margin:8px 0 0;padding-left:22px}
 body .visual-extra-details li+li{margin-top:5px}
 
+
+/* Stable touch targets and a responsive Liquid Glass slider. */
+body nav.ui-dock{transition:none;touch-action:none;overscroll-behavior:contain}
+body nav.ui-dock button{min-height:56px;touch-action:none;-webkit-tap-highlight-color:transparent}
+body nav.ui-dock button svg,body nav.ui-dock button span{pointer-events:none}
+body nav.ui-dock.ui-dragging .ui-selection{will-change:transform}
+body nav.ui-dock.ui-dragging{cursor:grabbing}
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -1709,52 +1716,75 @@ function uiSampleBackdrop(){
 function uiOnScroll(){
  if(uiScrollQueued)return;uiScrollQueued=true;
  requestAnimationFrame(()=>{uiScrollQueued=false;const y=Math.max(0,window.scrollY||0),dy=y-uiLastY;uiLastY=y;
- if(!uiGesture&&!dlg.open){if(y<45){uiScroll=0;if(uiCompact)uiSetCompact(false)}
- else if(Math.abs(dy)>1){uiScroll=Math.max(-60,Math.min(60,(Math.sign(dy)===Math.sign(uiScroll)?uiScroll:0)+dy));if(uiScroll>35&&!uiCompact)uiSetCompact(true);if(uiScroll< -22&&uiCompact)uiSetCompact(false)}}
+ if(uiCompact&&!uiGesture)uiSetCompact(false);
  uiSampleBackdrop();if(dy)uiLightAt(30,Math.max(0,Math.min(45,15+dy*.45)))
  })
 }
+/* A single pointer lifecycle handles taps and slides, including iOS implicit capture. */
 function uiReleaseGesture(cancel=false,e=null){
  const g=uiGesture;if(!g)return;uiGesture=null;clearTimeout(g.timer);
- if(g.dragging){
-  uiSuppressUntil=Date.now()+650;
-  if(e?.cancelable)e.preventDefault();
-  try{if(g.dock.hasPointerCapture(g.id))g.dock.releasePointerCapture(g.id)}catch{}
-  g.dock.classList.remove('ui-dragging');
-  if(!cancel&&e&&Number.isFinite(e.clientX))g.index=uiNearestSlot(g.centers,e.clientX);
-  if(!cancel){const button=g.buttons[g.index];if(button?.isConnected){button.click();uiSetCompact(false)}}
+ if(e&&Number.isFinite(e.clientX)&&Math.abs(e.clientX-g.startX)>=6)g.dragging=true;
+ if(!cancel&&e&&Number.isFinite(e.clientY)&&Math.abs(e.clientY-g.startY)>85)cancel=true;
+ const index=g.dragging&&e&&Number.isFinite(e.clientX)?uiNearestSlot(g.centers,e.clientX):g.index;
+ const button=g.buttons[index];
+ uiSuppressUntil=Date.now()+500;
+ if(e?.cancelable)e.preventDefault();
+ try{if(g.dock.hasPointerCapture(g.id))g.dock.releasePointerCapture(g.id)}catch{}
+ g.dock.classList.remove('ui-dragging');
+ if(!cancel&&button?.isConnected){
+  uiSetDockSelection(index,false);
+  // Use the existing click route once, even if Safari sends a second compatibility click.
+  if(button.dataset.tab!==tab){button.click();window.scrollTo(0,0)}
+  else if(tab==='workouts'&& (formSelected||checkinOpen||baselinePage)){button.click()}
  }
  uiSnapDock()
 }
 function uiActivateGesture(g){
  if(uiGesture!==g||g.dragging)return;
  g.dragging=true;g.index=uiNearestSlot(g.centers,g.x);
- try{g.dock.setPointerCapture(g.id)}catch{}
  uiSetDockSelection(g.index,true,g.x)
 }
+function uiMoveGesture(e){
+ const g=uiGesture;if(!g||g.id!==e.pointerId)return;
+ g.x=e.clientX;
+ if(Math.abs(e.clientY-g.startY)>85){uiReleaseGesture(true,e);return}
+ if(!g.dragging&&Math.abs(e.clientX-g.startX)>=6)uiActivateGesture(g);
+ if(g.dragging){
+  if(e.cancelable)e.preventDefault();
+  g.index=uiNearestSlot(g.centers,g.x);
+  uiSetDockSelection(g.index,true,g.x)
+ }
+}
 function uiBindDock(dock){
+ if(dock.dataset.gestureBound==='yes')return;
+ dock.dataset.gestureBound='yes';
  dock.classList.add('ui-dock','ui-island');dock.setAttribute('aria-label','Main navigation');
  const pill=document.createElement('i');pill.className='ui-selection';pill.setAttribute('aria-hidden','true');dock.prepend(pill);
  for(const b of uiDockButtons(dock)){b.type='button';if(b.dataset.tab===tab)b.setAttribute('aria-current','page')}
  dock.addEventListener('pointerdown',e=>{
-  const button=e.target.closest('button[data-tab]');
-  if(!button||e.button!==0||e.isPrimary===false||uiGesture)return;
-  uiSuppressUntil=0; // A fresh intentional tap must not be swallowed after a slide.
-  const buttons=uiDockButtons(dock),centers=buttons.map(b=>{const r=b.getBoundingClientRect();return r.left+r.width/2});
-  const g={dock,buttons,centers,id:e.pointerId,x:e.clientX,startX:e.clientX,startY:e.clientY,index:buttons.indexOf(button),dragging:false,timer:null};
-  uiGesture=g;g.timer=setTimeout(()=>uiActivateGesture(g),160)
- });
- dock.addEventListener('pointermove',e=>{
-  const g=uiGesture;if(!g||g.id!==e.pointerId)return;
-  g.x=e.clientX;
-  if(!g.dragging&&Math.abs(e.clientX-g.startX)>9)uiActivateGesture(g);
-  if(g.dragging){if(e.cancelable)e.preventDefault();g.index=uiNearestSlot(g.centers,g.x);uiSetDockSelection(g.index,true,g.x);uiLightAt(100*(g.index+.5)/g.buttons.length,0)}
+  if(e.button!==0||e.isPrimary===false||uiGesture)return;
+  const buttons=uiDockButtons(dock);
+  if(!buttons.length)return;
+  const centers=buttons.map(b=>{const r=b.getBoundingClientRect();return r.left+r.width/2});
+  const button=e.target.closest?.('button[data-tab]');
+  const index=button?buttons.indexOf(button):uiNearestSlot(centers,e.clientX);
+  if(index<0)return;
+  uiSuppressUntil=0;
+  const g={dock,buttons,centers,id:e.pointerId,x:e.clientX,startX:e.clientX,startY:e.clientY,index,dragging:false,timer:null};
+  uiGesture=g;
+  // Capture immediately on the dock, rather than transferring capture midway through a swipe.
+  try{dock.setPointerCapture(e.pointerId)}catch{}
+  g.timer=setTimeout(()=>uiActivateGesture(g),120);
+  if(e.cancelable)e.preventDefault()
  },{passive:false});
- dock.addEventListener('pointerup',e=>{if(uiGesture?.id===e.pointerId)uiReleaseGesture(false,e)});
- dock.addEventListener('pointercancel',e=>{if(uiGesture?.id===e.pointerId)uiReleaseGesture(true,e)});
- dock.addEventListener('lostpointercapture',e=>{if(uiGesture?.id===e.pointerId)uiReleaseGesture(true,e)});
+ dock.addEventListener('lostpointercapture',e=>{
+  if(e.target===dock&&uiGesture?.id===e.pointerId&&!dock.hasPointerCapture(e.pointerId))uiReleaseGesture(true,e)
+ });
  dock.addEventListener('contextmenu',e=>e.preventDefault());
 }
+window.addEventListener('pointermove',uiMoveGesture,{capture:true,passive:false});
+window.addEventListener('pointerup',e=>{if(uiGesture?.id===e.pointerId)uiReleaseGesture(false,e)},{capture:true,passive:false});
+window.addEventListener('pointercancel',e=>{if(uiGesture?.id===e.pointerId)uiReleaseGesture(true,e)},true);
 const uiRender=render;
 render=function(){
  if(uiGesture){clearTimeout(uiGesture.timer);uiGesture=null}
@@ -1762,7 +1792,7 @@ render=function(){
  const header=app.querySelector('header');if(header)header.classList.add('ui-island','ui-header');
  uiDock=app.querySelector('nav');if(uiDock&&uiDock.style.display!=='none'){
   uiBindDock(uiDock);
-  requestAnimationFrame(()=>{uiSnapDock();uiSampleBackdrop()});
+  uiSnapDock();requestAnimationFrame(()=>{uiSnapDock();uiSampleBackdrop()});
  }
  let expand=$('uiExpand');
  if(!expand&&uiDock){expand=document.createElement('button');expand.id='uiExpand';expand.type='button';expand.className='ui-island';expand.setAttribute('aria-label','Expand navigation');expand.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>';app.append(expand)}
@@ -1772,7 +1802,7 @@ render=function(){
 document.addEventListener('click',ev=>{
  const b=ev.target.closest?.('button');
  if(!b)return;
- if(b.closest('nav.ui-dock')&&ev.isTrusted&&Date.now()<uiSuppressUntil){ev.preventDefault();ev.stopImmediatePropagation();return}
+ if(b.closest('nav.ui-dock')&&ev.isTrusted&&ev.detail!==0&&Date.now()<uiSuppressUntil){ev.preventDefault();ev.stopImmediatePropagation();return}
  if(b.id==='uiExpand'){ev.preventDefault();ev.stopImmediatePropagation();uiSetCompact(false);return}
  if(b.id==='uiMotion'){ev.preventDefault();ev.stopImmediatePropagation();uiPrefs.motion=!uiPrefs.motion;uiApply();render();return}
  if(b.id==='uiTilt'){
@@ -1788,7 +1818,7 @@ document.addEventListener('change',ev=>{
 },true);
 window.addEventListener('scroll',uiOnScroll,{passive:true});
 window.addEventListener('resize',()=>{if(uiGesture)uiReleaseGesture(true);uiSnapDock();uiSampleBackdrop()},{passive:true});
-window.addEventListener('pointerup',e=>{if(uiGesture?.id===e.pointerId)uiReleaseGesture(true,e)});
+
 window.addEventListener('pointermove',e=>{if(uiLightQueued||uiGesture||e.pointerType==='touch')return;uiLightQueued=true;requestAnimationFrame(()=>{uiLightQueued=false;uiLightAt(100*e.clientX/Math.max(1,window.innerWidth),100*e.clientY/Math.max(1,window.innerHeight))})},{passive:true});
 window.addEventListener('deviceorientation',e=>{if(uiPrefs.tilt&&!uiGesture&&!uiLightQueued&&Number.isFinite(e.gamma)&&Number.isFinite(e.beta)){uiLightQueued=true;requestAnimationFrame(()=>{uiLightQueued=false;uiLightAt(50+e.gamma*.75,25+e.beta*.35)})}},{passive:true});
 uiLight?.addEventListener?.('change',uiApply);uiReduced?.addEventListener?.('change',uiApply);
