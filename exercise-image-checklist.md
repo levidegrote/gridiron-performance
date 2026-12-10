@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **5-10-5 shuttle** (`cod`).
+Next missing: **Rotational medicine-ball throw** (`med`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -30,7 +30,7 @@ Next missing: **5-10-5 shuttle** (`cod`).
 | jump | Box jump | selected |
 | broad | Broad jump | selected |
 | sprint | 10-yard acceleration | selected |
-| cod | 5-10-5 shuttle | missing |
+| cod | 5-10-5 shuttle | selected |
 | med | Rotational medicine-ball throw | missing |
 | hip | 90/90 hip switches | missing |
 | deadbug | Dead bug | missing |
@@ -91,3 +91,5 @@ Next missing: **5-10-5 shuttle** (`cod`).
 - Series 4 selected: Broad jump, generation c2f73d30-9ac6-470c-974e-be816dad55ef; standalone four-step guide. Not yet installed.
 
 - Series 4 selected: 10-yard acceleration, generation 428883d1-cc61-456a-bc3d-e5c899ecaa70; standalone four-step guide, run through the line then slow safely. Not yet installed.
+
+- Series 4 selected: 5-10-5 shuttle, generation 44f3a173-4806-4e8c-822d-170c2efdead0; standalone four-step guide. Not yet installed.
