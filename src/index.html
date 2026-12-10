@@ -600,8 +600,8 @@ html body .scroll-coach-dialog .coach-muscle-figures svg{max-height:150px;width:
 html body .scroll-coach-dialog .face-muscle-art{max-height:180px;width:auto;max-width:100%}
 html body .scroll-coach-dialog .reference-equipment img{max-width:100%;height:auto}
 
-/* Photo-textured full barbell preview. */
-html body .plate-graphic svg.real-bar-preview,html[data-workout-page="true"] body .reference-layout .bar-coaching .plate-graphic svg.real-bar-preview{aspect-ratio:auto;width:94%;max-width:460px;height:auto;display:block;margin:0 auto;overflow:visible}
+/* Flat 2D full barbell preview. */
+html body .plate-graphic svg.flat-bar-preview,html[data-workout-page="true"] body .reference-layout .bar-coaching .plate-graphic svg.flat-bar-preview{aspect-ratio:auto;width:94%;max-width:460px;height:auto;display:block;margin:0 auto;overflow:hidden}
 html body .full-bar-load{font-size:12px;line-height:1.3;text-align:center;color:var(--ui-ink);font-weight:700;margin:3px 0 0}
 /* Live barbell card stays visible in every responsive workout fit stage. */
 html[data-workout-page="true"] body .reference-layout>.main-bar-card{display:block;min-width:0;padding:8px;border:1px solid var(--ui-line);border-radius:16px;background:var(--ui-surface)}
@@ -630,19 +630,6 @@ html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button{min-
 html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button svg{width:22px;height:22px}
 html[data-workout-dock="true"] body .workout-dock-footer #uiExpand{position:relative;inset:auto;justify-self:end}
 html[data-workout-dock="true"] body .workout-scroll-viewport .reference-layout .series4-guide-image img{width:100%;height:auto;max-height:none;object-fit:contain}
-/* Compact two-day, horizontally scrollable workout calendar. */
-html body .two-day-selector{margin:5px 0 10px;padding:0;display:grid;gap:4px}
-html body .two-day-selector .workout-day-heading{margin:0;gap:6px;min-width:0}
-html body .two-day-selector .compact-date-label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-html body .two-day-selector .compact-date-label .eyebrow{font-size:10px;letter-spacing:.05em}
-html body .two-day-selector .compact-week-range{font-size:11px;color:var(--ui-muted)}
-html body .two-day-selector .workout-day-heading button{min-height:32px;padding:4px 9px;font-size:11px;border-radius:10px}
-html body .two-day-selector .workout-week-heading{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:6px;align-items:center;margin:0}
-html body .two-day-selector .workout-week-heading>button{width:36px;min-width:36px;min-height:40px;height:40px;padding:0;font-size:21px}
-html body .two-day-selector .workout-week-days{display:flex;width:100%;max-width:244px;justify-self:center;min-width:0;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;padding:1px 0}
-html body .two-day-selector .workout-week-days::-webkit-scrollbar{display:none}
-html body .two-day-selector .workout-week-days>button{flex:0 0 calc((100% - 6px)/2);width:calc((100% - 6px)/2);height:40px;min-height:40px;min-width:0;flex-direction:row;gap:6px;font-size:12px;padding:4px 8px;scroll-snap-align:start;border-radius:11px}
-html body .two-day-selector .date-swipe-hint{font-size:9px;line-height:1.2;text-align:center;color:var(--ui-muted)}
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script src="./forms/athletes/index.js"></script><script src="./forms/series4/index.js"></script><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -1737,29 +1724,23 @@ function actualWorkoutStack(z,b){
  return plateStack(z.w,b)
 }
 function plateTotal(bar,ps){return Number(bar)+2*ps.reduce((s,v)=>s+v,0)}
-/* Photo-derived chrome and rubber textures, composited with the actual selected load. */
-const barPhotoTextures={chrome:"data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAgCdASowABAAAUAiJaQAUZup/jGYegCt43Mj6K5YAAD+5695eZJ//nweVlBwZF5/7LOD4QynRPg454tstyQSAhMmz+ZeXSm/BDiPSFxfpSRLkY/1xn6IYtdUHLeMsAAAAA==",knurl:"data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAABwBgCdASpAABIAPmEmj0UkIiEYBABABgS0gAOC4MxhXueVTJdTpU5lxUwCgfJGqdXcocuLPsfEaOfkQwQA/vARLf9cU/C60Xe/OgaVOo4NnoqXdw6QxYE+sNzfxMXgSCNEV8xPNxd5L9dh/07kQo/ULgznhpJzccRLh4C6BIDVZ2bLBxmRfA9ULA/Ov+lC7oQiJGTL4AjnVpQLYBjtBzMleX2AfWbOUPpvSuGXYtVh3bGJ/yXcYMh2M0DxL4AAAAA=",smooth:"data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQAwCdASogABIAPmEokEUkIqGYBABABgS0gAXoADx+4yDVhZKAAP3jp58v+/+2brKLH84Sa/4/2ldXcX+s14Sd+kjmtK1RYxRmj+gt0qnG9Jwef/7W4R9zVmKeweiQQqxkvywIAAA=",rubber:"data:image/webp;base64,UklGRlIFAABXRUJQVlA4WAoAAAAQAAAAFwAAbwAAQUxQSCcDAAABCTVtGzBq3vKnvBhE9H8CbLKjYAgEkvY3nyAiUp+iSJKauSN54Y0BEIMFLGABrfF3GiImYALo3LZ1bHtHtM71+LU/2za6L06ZkY5dSpepWKlLl3x1bNu2bfvh6/e+r128uE5ETAABqCfxZMyXTWBiQfV0gxdY6KunlmMLOFexwLj67LtsoQ8TNm8xZSdOxAJAPVn1BVjc0HnYPDTq8AwEO04O+FDAbqwelIFHZRA2DW3AMJXXJBDZS8BYP0hYmlgDGOsqMQF2IQJbiSzdGELAAKnGpmK0yJ4kqBZADGEJQSObCbGyjZAA5R6gUMExziM9sgdj47AsRQxjdIdI+iwwh+dWxBqUZGxAbHSADAh4lhGZg7GxFFnuMliGbVgSREERb7n5DqyksBJLslgepX+5AxCJAdcKyEMME/Gt4F3FzEOM0FPxAGOwywd6y5hHiZkc1xKdGZQkyCkb6Qa9rKnJknKjygyp4o+rAl0UkyJvv2izfYQk8cf2/OpLUBLMHi98/F/AsT5zy8smJRmV35+NCMe1Ww70yeQw/vS9dYTj7w9/lYMc8otOL+Lae/2955rJYS4fPCLSjcGqCuYA67tsRvIogGqWJn7ssH+X0mByOssjnr3KPvjXZSC0fh53mft3dGPFhb/C3ugSmljNQUw8OtUdHIyVrUqtl6osaVVfOHwlk6RrjNJaJmOKseFiMcPWQtrw8Yj4kXRFyJnM0iyIOlNzKGV+c55rpD3tk5FFnw6G7zTeBualSeQxzcQ/OBq/Ef9DHv/jbWA+s9BAHoJvSJfFcZh0wBo/gXmQZfCfSwjwPcEhz2GG9Mh300ZwgDqBX8aD0opAY4pk8QFG1kYpUMcKs1+nGW0EcyQHvkTGFygF5sD4j1TZ/z8Qxc9YCtNtEN/GkPRLbor8WLeY8kUsgE38gZYGnwIK8WsWFNi8wC8IjE81K2QAAoWpd4kgXrOXXvpgwgaGB2og8f3vAJG3/x376Z1f6B8ZXLFy0HI+UFGg4uRty997/s/mQKUytoHfS9yKAHK74eR9D+UyQqnfXp279A3yeWL8hnaGifk3n1x++zmbBmoAVlA4IAQCAADQCgCdASoYAHAAPs1UokwnpKMiMBktsPAZiWkACxI3APqrXTRxjJZJ3SzN+EgG+k6VplET1IZk89PZHJWkcBeXX3qK3oE7d6MQHiFEJdnLmFmXMPCt22ocTU/mRheUAAD+Wx0RAtysoE8KaVgkcsNv2h1lX3Czue1cdQXHS8u/9Qj9H+4nAe0WjHARWU7jU70UrIumQGnhD59Iu72Y7hcqgauqM26GKvFIvR6kRuCNK0HIxp3cVbfip5BRNiuqZPupoaHw7aTLMQR3o4DFj8H9L4QdjzG4fODrsJfui7EGSAJrkYhYdJGB1YE9MK/dxMZ1Yq+98fnOP7AP62Zya71ecdn1N9S6IjpVqdjBgEH5EV8yPSmuvMei7wDHtDxS/YPQTtnL3Pt+uGbHfa/UqUNhXBOSDDkXZmsajLqiijP4bgErxaRmgo24AsVcr8oCP4o3Mdzx89rnu9rYXsMstSMkHEhBo8CGjspZOSy2OLVYEXOnYwIoxz877POLSXC+AHHE2d72zbdvEo+FfuP3EqvWwmubiNmfWUWd0pOMM2Asajft4dfonnpDeI+Luj9l9Hx+O2RiCCwSAOX6RWUnyzz+XoVf/GXwWZZBf5ji2mpwrI+9StaYbLOKVHBzIQqEFrF5AV/GCbqHOQ3+2zjDjmI53yUVtgJIv05OsVF/ZZtoNyAAAAA="};
-let barPhotoSerial=0;
+/* Flat, balanced 2D barbell: keep the loading calculation independent of illustration. */
 function barGraphic(weight,bar,stack=null){
  const ps=stack===null?plateStack(weight,bar):stack,valid=ps!==null&&stackWidth(ps)<=sleeveForBar(bar),shown=valid?[...ps].sort((a,b)=>b-a):[];
- const key='photoBar'+(++barPhotoSerial),scale=14,shaftHalf=Number(bar)===15?225:285,sleeveLen=totalSleeveForBar(bar)*scale,hub=10,half=shaftHalf+hub+sleeveLen+12;
- const colors={45:[1.18,.34,.32],25:[1.25,1.02,.19],10:[.24,1.05,.46],5:[.46,.48,.50],2.5:[.42,.44,.46]};
- const heights={45:216,25:216,10:216,5:130,2.5:106};
- const pic=(asset,x,y,w,h,extra='')=>'<image href="'+barPhotoTextures[asset]+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="none" '+extra+'/>';
- const url=n=>'url(#'+key+n+')';
- const defs='<defs><linearGradient id="'+key+'steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0e7ed"/><stop offset=".18" stop-color="#fafafa"/><stop offset=".33" stop-color="#838b90"/><stop offset=".56" stop-color="#23272a"/><stop offset=".75" stop-color="#606b70"/><stop offset="1" stop-color="#a4abb0"/></linearGradient><linearGradient id="'+key+'clamp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#62676b"/><stop offset=".4" stop-color="#202326"/><stop offset=".8" stop-color="#090a0b"/><stop offset="1" stop-color="#45494c"/></linearGradient><pattern id="'+key+'knurl" patternUnits="userSpaceOnUse" width="57" height="20" y="114">'+pic('knurl',0,0,57,20)+'</pattern>'+plateValues.map(v=>{const c=colors[v];return '<filter id="'+key+'rubber'+String(v).replace('.','_')+'" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="'+c[0]+'"/><feFuncG type="linear" slope="'+c[1]+'"/><feFuncB type="linear" slope="'+c[2]+'"/></feComponentTransfer></filter>'}).join('')+'</defs>';
- const shaft='<rect x="'+(-shaftHalf)+'" y="113" width="'+(2*shaftHalf)+'" height="22" rx="4" fill="'+url('steel')+'"/>'+pic('smooth',-shaftHalf,114,2*shaftHalf,20)+'<rect x="'+(-shaftHalf+20)+'" y="114" width="'+(shaftHalf-55)+'" height="20" rx="1" fill="'+url('knurl')+'"/><rect x="35" y="114" width="'+(shaftHalf-55)+'" height="20" rx="1" fill="'+url('knurl')+'"/>';
- const sleeveStart=shaftHalf+hub,outer=sleeveStart+sleeveLen;
- const sleeve='<rect x="'+shaftHalf+'" y="108" width="'+(hub+sleeveLen)+'" height="32" rx="5" fill="'+url('steel')+'"/>'+pic('chrome',sleeveStart,109,sleeveLen-5,30)+'<rect x="'+(outer-7)+'" y="111" width="7" height="26" rx="2" fill="'+url('steel')+'" stroke="#687178" stroke-width="1"/><rect x="'+(shaftHalf-6)+'" y="98" width="'+(hub+6)+'" height="52" rx="4" fill="'+url('steel')+'" stroke="#747a7f" stroke-width="1"/>';
- const loaded=shown.map((v,i)=>{const x=sleeveStart+stackWidth(shown.slice(0,i))*scale,w=plateWidths[v]*scale,h=heights[v];return {v,x,w,h}}); 
- // The photo-derived plate is mirrored with the sleeve; printed weight labels are not mirrored.
- const shapes=loaded.map(({v,x,w,h})=>pic('rubber',x-2,124-h/2,w+5,h,'filter="'+url('rubber'+String(v).replace('.','_'))+'"')).join('');
+ const scale=16,shaftHalf=Number(bar)===15?235:280,hub=12,sleeveStart=shaftHalf+hub,sleeveLen=totalSleeveForBar(bar)*scale,outer=sleeveStart+sleeveLen,half=outer+15;
+ const heights={45:206,25:206,10:206,5:118,2.5:94};
+ const outlines={45:'#f78387',25:'#ffe58a',10:'#62cb8b',5:'#747c84',2.5:'#747c84'};
+ const rect=(x,y,w,h,rx,fill,stroke='none',sw=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+ const shaft=rect(-shaftHalf,112,shaftHalf*2,24,6,'#9da7b0','#c5cdd3',1);
+ const sleeve=rect(shaftHalf,107,hub+sleeveLen,34,5,'#bac3ca','#d3dce2',1)+rect(outer-6,111,6,26,2,'#8d979f')+rect(shaftHalf-5,100,hub+5,48,4,'#7c8791','#aeb7bf',1);
+ const loaded=shown.map((v,i)=>({v,x:sleeveStart+stackWidth(shown.slice(0,i))*scale,w:plateWidths[v]*scale,h:heights[v]}));
+ const shapes=loaded.map(({v,x,w,h})=>rect(x,124-h/2,w-1,h,Math.min(3,w/5),plateColors[v],outlines[v],1.5)).join('');
  const end=sleeveStart+stackWidth(shown)*scale;
- const clamp=shown.length?'<g transform="translate('+end+' 0)"><rect x="0" y="99" width="14" height="50" rx="3" fill="'+url('clamp')+'" stroke="#696f72" stroke-width="1"/><rect x="3" y="85" width="9" height="23" rx="3" fill="'+url('clamp')+'" stroke="#74787a" stroke-width=".8"/><path d="M5 90h5m-5 4h5m-5 4h5" stroke="#777" stroke-width=".8"/><circle cx="8" cy="125" r="3" fill="#3d4143" stroke="#7d8285" stroke-width=".8"/></g>':'';
+ const clamp=shown.length?rect(end,96,15,56,4,'#363d45','#89929a',1.5):'';
  const side=sleeve+shapes+clamp;
- const labels=loaded.map(({v,x,w})=>[-1,1].map(sign=>'<text x="'+(sign*(x+w/2))+'" y="128" font-size="'+Math.min(16,w/(String(v).length*.56+.25))+'" font-weight="800" text-anchor="middle" fill="'+plateText[v]+'" stroke="#000" stroke-width=".35" paint-order="stroke">'+v+'</text>').join('')).join('');
- const full=defs+shaft+side+'<g transform="scale(-1 1)">'+side+'</g>'+labels;
- return '<div class="plate-graphic"><svg class="real-bar-preview" viewBox="'+(-half)+' 0 '+(half*2)+' 248" role="img" aria-label="Full barbell, '+weight+' lb total; '+(valid?(weight-bar)/2+' lb of plates per side':'exact load unavailable')+'">'+full+'</svg>'+(valid?'<div class="full-bar-load">'+(shown.length?shown.join(' + ')+' lb per side · '+bar+' lb bar':'Empty '+bar+' lb bar')+'</div>':'')+'<div class="plate-number">'+Number(weight).toLocaleString()+' <span style="font-size:15px;color:var(--muted)">lb</span></div>'+(valid?'':'<div class="plate-description">Weight cannot fit in the '+sleeveForBar(bar)+' inches of available plate space</div>')+'<div class="eyebrow" style="text-align:center">PLATES PER SIDE</div><div class="plate-tokens">'+(valid?(shown.map(v=>'<span class="plate-token" style="background:'+plateColors[v]+';color:'+plateText[v]+'">'+v+'</span>').join('')||'<small>Empty bar</small>'):'<small>Adjust the weight or bar selection</small>')+'</div>'+(valid?'':'<small style="display:block;text-align:center">Adjust the load to fit the sleeve</small>')+'</div>'
+ const labels=loaded.map(({v,x,w})=>[-1,1].map(sign=>'<text x="'+(sign*(x+(w-1)/2))+'" y="129" font-size="'+Math.min(18,(w-2)/(String(v).length*.61))+'" font-family="system-ui,sans-serif" font-weight="750" text-anchor="middle" fill="'+plateText[v]+'">'+v+'</text>').join('')).join('');
+ const full=shaft+side+'<g transform="scale(-1 1)">'+side+'</g>'+labels;
+ return '<div class="plate-graphic"><svg class="flat-bar-preview" viewBox="'+(-half)+' 0 '+(half*2)+' 248" role="img" aria-label="Full barbell, '+weight+' lb total; '+(valid?(weight-bar)/2+' lb of plates per side':'exact load unavailable')+'">'+full+'</svg>'+(valid?'<div class="full-bar-load">'+(shown.length?shown.join(' + ')+' lb per side · '+bar+' lb bar':'Empty '+bar+' lb bar')+'</div>':'')+'<div class="plate-number">'+Number(weight).toLocaleString()+' <span style="font-size:15px;color:var(--muted)">lb</span></div>'+(valid?'':'<div class="plate-description">Weight cannot fit in the '+sleeveForBar(bar)+' inches of available plate space</div>')+'<div class="eyebrow" style="text-align:center">PLATES PER SIDE</div><div class="plate-tokens">'+(valid?(shown.map(v=>'<span class="plate-token" style="background:'+plateColors[v]+';color:'+plateText[v]+'">'+v+'</span>').join('')||'<small>Empty bar</small>'):'<small>Adjust the weight or bar selection</small>')+'</div>'+(valid?'':'<small style="display:block;text-align:center">Adjust the load to fit the sleeve</small>')+'</div>'
 }
 platesMarkup=function(weight,bar,stack=null){return barGraphic(weight,bar,stack)};
 function plateButtons(where){
@@ -2459,8 +2440,8 @@ function selectedWorkoutDate(){
  const d=parse(dates()[0]);d.setDate(d.getDate()+Math.max(0,Math.min(6,day)));return dateStr(d)
 }
 function topWorkoutDays(){
- const ds=dates(),selected=selectedWorkoutDate(),dateLabel=parse(today()).toLocaleDateString('en-US',{month:'short',day:'numeric'}),shortWeek=ds[0].slice(5).replace('-','/')+' – '+ds[4].slice(5).replace('-','/');
- return '<section class="workout-day-selector two-day-selector" aria-label="Choose workout day"><div class="row between workout-day-heading"><div class="compact-date-label"><span class="eyebrow">'+(selected===today()?'TODAY':'WORKOUT DATE')+'</span><span class="compact-week-range">'+esc(shortWeek)+'</span></div><button type="button" data-workout-today="1" aria-label="Return to today">Today · '+esc(dateLabel)+'</button></div><div class="workout-week-heading"><button type="button" data-workout-week="-1" aria-label="Previous week">‹</button><div class="workout-week-days" data-week-start="'+esc(ds[0])+'" aria-label="Swipe horizontally to see the other workout days" tabindex="0">'+ds.map((d,i)=>'<button type="button" data-workout-day="'+i+'" class="'+(i===day?'active':'')+'" aria-pressed="'+(i===day)+'" aria-label="'+esc(weekdays[i]+' '+d)+'"><span>'+weekdays[i].slice(0,3)+'</span><strong>'+d.slice(8)+'</strong></button>').join('')+'</div><button type="button" data-workout-week="1" aria-label="Next week">›</button></div><small class="date-swipe-hint">Swipe for more days</small></section>';
+ const ds=dates(),selected=selectedWorkoutDate(),dayLabel=parse(selected).toLocaleDateString('en-US',{weekday:'long'}),dateLabel=parse(today()).toLocaleDateString('en-US',{month:'short',day:'numeric'}),shortWeek=ds[0].slice(5).replace('-','/')+' – '+ds[4].slice(5).replace('-','/');
+ return '<section class="workout-day-selector" aria-label="Choose workout day"><div class="row between workout-day-heading"><div><div class="eyebrow">'+(selected===today()?'TODAY':'WORKOUT DATE')+'</div><h1>'+esc(dayLabel)+'</h1></div><button type="button" data-workout-today="1" aria-label="Return to today">'+esc(dateLabel)+'</button></div><div class="row between workout-week-heading"><button type="button" data-workout-week="-1" aria-label="Previous week">‹</button><small aria-label="'+esc(ds[0]+' through '+ds[4])+'" title="'+esc(ds[0]+' — '+ds[4])+'">'+esc(shortWeek)+'</small><button type="button" data-workout-week="1" aria-label="Next week">›</button></div><div class="workout-week-days">'+ds.map((d,i)=>'<button type="button" data-workout-day="'+i+'" class="'+(i===day?'active':'')+'" aria-pressed="'+(i===day)+'" aria-label="'+esc(weekdays[i]+' '+d)+'"><span>'+weekdays[i].slice(0,3)+'</span><strong>'+d.slice(8)+'</strong></button>').join('')+'</div></section>';
 }
 
 document.addEventListener('click',ev=>{
@@ -2669,8 +2650,6 @@ const workoutDockRender=render;
 render=function(){
  const previous=app.querySelector('.workout-scroll-viewport');
  const previousTop=previous?.scrollTop||0;
- const oldDays=app.querySelector('.two-day-selector .workout-week-days');
- const oldWeek=oldDays?.dataset.weekStart,oldSelected=oldDays?.querySelector('.active')?.dataset.workoutDay,oldLeft=oldDays?.scrollLeft||0;
  workoutDockRender();
  const dock=app.querySelector('nav.ui-dock');
  const active=tab==='workouts'&&!!dock&&dock.style.display!=='none'&&!dock.hidden;
@@ -2687,12 +2666,6 @@ render=function(){
  footer.append(dock);
  app.prepend(viewport);app.append(footer);
  viewport.scrollTop=previousTop;
- const days=viewport.querySelector('.two-day-selector .workout-week-days');
- if(days){
-  const selected=days.querySelector('.active');
-  if(oldWeek===days.dataset.weekStart&&oldSelected===selected?.dataset.workoutDay)days.scrollLeft=oldLeft;
-  else if(selected){const first=days.querySelector('button');days.scrollLeft=selected.offsetLeft-first.offsetLeft}
- }
  viewport.addEventListener('scroll',uiOnScroll,{passive:true});
  requestAnimationFrame(()=>{uiSnapDock();uiSampleBackdrop()});
 };
