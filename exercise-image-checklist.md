@@ -3,6 +3,7 @@
 Updated 2026-12-10. Series 3: full restart using the user's latest Bench Press image as the exact visual template. 35 enabled exercises. Selected means a standalone matching guide was generated and visually checked in this series; not uploaded to the app or professionally form-reviewed.
 
 ## Workflow
+- Exactly one exercise generation per user turn. Stop after the result, record the status, say done if successful, and wait for the user to say OK before the next exercise. Follow the table order exactly.
 1. Read this list before each generation. Select the first `missing` ID; specify that single exercise and its equipment.
 2. Generate one landscape guide with four numbered steps, same athlete, black gym, purple borders, useful camera angle, muscle diagram and brief cues. No overhead shots or multi-exercise images.
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
@@ -17,9 +18,11 @@ Next missing: **Bench press** (`bench`).
 | rdl | Romanian deadlift | missing |
 | row | Chest-supported row | missing |
 | split | Bulgarian split squat | missing |
+| face | Face pull | missing |
+| deadlift | Conventional deadlift | missing |
+| dbbench | Dumbbell bench press | missing |
 | front | Front squat | missing |
 | incline | Incline dumbbell press | missing |
-| face | Face pull | missing |
 | shrug | Dumbbell shrug | missing |
 | curl | Dumbbell curl | missing |
 | calf | Single-leg calf raise | missing |
@@ -32,11 +35,9 @@ Next missing: **Bench press** (`bench`).
 | hip | 90/90 hip switches | missing |
 | deadbug | Dead bug | missing |
 | neck | Gentle neck isometric | missing |
-| deadlift | Conventional deadlift | missing |
 | pausebench | Paused bench press | missing |
 | ohp | Dumbbell overhead press | missing |
 | dbrow | Dumbbell row | missing |
-| dbbench | Dumbbell bench press | missing |
 | goblet | Goblet squat | missing |
 | dbrdl | Dumbbell Romanian deadlift | missing |
 | triceps | Cable triceps pushdown | missing |
