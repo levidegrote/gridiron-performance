@@ -674,6 +674,11 @@ html[data-fit-workout="true"] body .fit-coach-dialog .athlete-coaching .coach-mu
 html[data-fit-workout="true"] body .fit-coach-dialog .face-muscle-art{max-height:180px;width:auto;max-width:100%}
 html[data-fit-workout="true"] body .fit-coach-dialog .reference-equipment img{max-width:100%;height:auto}
 
+/* Live barbell card stays visible in every responsive workout fit stage. */
+html[data-workout-page="true"] body .reference-layout>.main-bar-card{display:block;min-width:0;padding:8px;border:1px solid var(--ui-line);border-radius:16px;background:var(--ui-surface)}
+html[data-workout-page="true"] body .reference-layout>.main-bar-card .platebox>.eyebrow{display:block;margin:0 0 4px!important}
+html[data-fit-workout="true"] body .reference-layout>.main-bar-card{padding:6px;border-radius:12px}
+html[data-fit-workout="true"] body .reference-layout>.main-bar-card .plate-graphic svg{max-height:84px}
 /* Use the complete one-exercise poster without cropping it on the workout page. */
 html body .series4-guide-image{display:block;width:100%;padding:0;border:0;background:transparent;box-shadow:none;border-radius:12px;min-width:0;overflow:hidden}
 html body .series4-guide-image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:none;border:0;border-radius:10px;background:#090810}
@@ -2468,6 +2473,14 @@ render=function(){
   if(!coaching.children.length)coaching.remove();
   else{coaching.classList.remove('has-equipment','has-bar');coaching.classList.add('series4-equipment-only')}
  }
+ // Keep the live barbell loading card on the main screen, outside collapsible coaching.
+ if(bar&&bar.isConnected){
+  const controls=focus.querySelector('.workout-entry-grid');
+  bar.classList.add('main-bar-card');
+  if(controls)controls.before(bar);else focus.append(bar);
+  coaching.classList.remove('has-equipment','has-bar','series4-equipment-only');
+  if(!coaching.children.length)coaching.remove();
+ }
  const technique=focus.querySelector('.visual-extra-details');if(technique)technique.open=!art;
 };
 
@@ -2570,7 +2583,7 @@ function fitMeasure(){
   root.dataset.fitStage='tight';
   const card=focus.querySelector('.athlete-coaching');
   if(card)dialog.insertBefore(card,dialog.querySelector('.visual-extra-details')||null);
-  button.textContent='Muscles worked · Equipment · Technique →';
+  button.textContent=focus.querySelector('.main-bar-card')?'Technique & coaching →':'Muscles worked · Equipment · Technique →';
   if(rows){pose=Math.max(50,Math.min(84,Math.floor(pose+(limit-focus.getBoundingClientRect().bottom-window.scrollY)/rows)));root.style.setProperty('--fit-pose-height',pose+'px')}
  }else button.textContent='Technique & coaching →';
  // Keep the bottom reachable even for large accessibility fonts / very short screens.
