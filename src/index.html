@@ -2694,6 +2694,7 @@ profile=function(){
  const html=series4Profile();
  if(!account||!S.profile||editing||programOpen||baselinePage||formSelected||formLibraryOpen||recoveryOpen||checkinOpen)return html;
  const n=series4Ids.filter(id=>!!series4Source(id)).length;
+ if(series4Published.size===35)return html;
  return html+'<section class="elite-settings-row series4-install"><h3>Exercise images</h3><p>'+n+' / 35 new guides available'+(series4Published.size===35?' · published library':'')+'.</p><button type="button" class="full" id="series4Import" '+(series4Busy?'disabled':'')+'>Install exercise image pack</button><input type="file" id="series4File" accept=".json,application/json" hidden><p id="series4Status" role="status">'+esc(series4Status||'Choose exercise-guides.json once. This does not change your workout history or settings.')+'</p></section>';
 };
 document.addEventListener('change',ev=>{

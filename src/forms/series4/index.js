@@ -1,1 +1,1 @@
-window.GRIDIRON_SERIES4=[];
+window.GRIDIRON_SERIES4=["squat","bench","rdl","row","split","face","deadlift","dbbench","front","incline","shrug","curl","calf","pallof","jump","broad","sprint","cod","med","hip","deadbug","neck","pausebench","ohp","dbrow","goblet","dbrdl","triceps","bwSquat","pushup","bridge","reverseLunge","birdDog","proneY","plank"];
