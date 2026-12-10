@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Dumbbell Romanian deadlift** (`dbrdl`).
+Next missing: **Cable triceps pushdown** (`triceps`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -39,7 +39,7 @@ Next missing: **Dumbbell Romanian deadlift** (`dbrdl`).
 | ohp | Dumbbell overhead press | selected |
 | dbrow | Dumbbell row | selected |
 | goblet | Goblet squat | selected |
-| dbrdl | Dumbbell Romanian deadlift | missing |
+| dbrdl | Dumbbell Romanian deadlift | selected |
 | triceps | Cable triceps pushdown | missing |
 | bwSquat | Bodyweight squat | missing |
 | pushup | Push-up / incline push-up | missing |
@@ -109,3 +109,5 @@ Next missing: **Dumbbell Romanian deadlift** (`dbrdl`).
 - Series 4 selected: Dumbbell row, generation 6cdab859-0a48-422b-8136-3436d253854d; standalone four-step guide. Not yet installed.
 
 - Series 4 selected: Goblet squat, generation dc88c671-b099-40a1-979e-14d918281b73; standalone four-step guide. Not yet installed.
+
+- Series 4 selected: Dumbbell Romanian deadlift, generation 78fc2e83-7b4c-43e7-a53c-1d8d53e13197; standalone four-step guide. Not yet installed.
