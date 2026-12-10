@@ -9,12 +9,12 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Bench press** (`bench`).
+Next missing: **Romanian deadlift** (`rdl`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
 | squat | Back squat | selected |
-| bench | Bench press | missing |
+| bench | Bench press | selected |
 | rdl | Romanian deadlift | missing |
 | row | Chest-supported row | missing |
 | split | Bulgarian split squat | missing |
@@ -59,3 +59,5 @@ Next missing: **Bench press** (`bench`).
 
 
 - Series 4 selected: Back squat, generation 5ca2c427-121f-4b6d-bd72-7c338f943429; standalone four-step guide. Not yet installed.
+
+- Series 4 selected: Bench press, generation 80b5c125-012f-4ca5-968d-45fd069718e5; standalone four-step guide. Not yet installed.
