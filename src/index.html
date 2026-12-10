@@ -687,8 +687,22 @@ html[data-fit-workout="true"] body .reference-layout>.main-bar-card .plate-graph
 /* Use the complete one-exercise poster without cropping it on the workout page. */
 html body .series4-guide-image{display:block;width:100%;padding:0;border:0;background:transparent;box-shadow:none;border-radius:12px;min-width:0;overflow:hidden}
 html body .series4-guide-image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:none;border:0;border-radius:10px;background:#090810}
-html[data-fit-workout="true"] body .series4-guide-image img{max-height:min(26dvh,230px)}
-html[data-fit-workout="true"][data-fit-stage="tight"] body .series4-guide-image img,html[data-fit-workout="true"][data-fit-stage="minimal"] body .series4-guide-image img{max-height:min(22dvh,190px,var(--fit-guide-height,190px))}
+/* Never letterbox or shrink the exercise poster just to fit the dock. */
+html[data-fit-workout="true"] body .reference-layout .series4-guide-image img{width:100%;height:auto;aspect-ratio:16/9;max-height:none;object-fit:contain}
+html[data-fit-workout="true"] body .workout-day-selector{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:4px}
+html[data-fit-workout="true"] body .workout-day-heading{gap:4px;min-width:0}
+html[data-fit-workout="true"] body .workout-day-heading .eyebrow{font-size:8px}
+html[data-fit-workout="true"] body .workout-day-heading h1{font-size:17px;line-height:1.1;margin:1px 0}
+html[data-fit-workout="true"] body .workout-day-heading button{padding:3px 6px;min-width:0;white-space:nowrap}
+html[data-fit-workout="true"] body .workout-week-heading{min-width:0;gap:3px}
+html[data-fit-workout="true"] body .workout-week-heading button{width:28px;min-width:28px;min-height:34px;height:34px}
+html[data-fit-workout="true"] body .workout-week-heading small{font-size:9px;line-height:1.2;overflow-wrap:normal}
+html[data-fit-workout="true"] body .workout-week-days{grid-column:1/-1}
+html[data-fit-workout="true"] body .reference-layout>.main-bar-card .platebox:has(> .row){display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:3px 6px}
+html[data-fit-workout="true"] body .reference-layout>.main-bar-card .platebox:has(> .row)>.eyebrow{line-height:1.15;margin:0!important;font-size:9px}
+html[data-fit-workout="true"] body .reference-layout>.main-bar-card .platebox:has(> .row)>:is(#plateLive,small){grid-column:1/-1}
+html[data-fit-workout="true"] body .reference-layout>.main-bar-card .platebox>.row>button{min-height:36px;flex:1;font-size:11px}
+@media(max-width:350px){html[data-fit-workout="true"] body .workout-day-selector{grid-template-columns:1fr}html[data-fit-workout="true"] body .workout-week-heading small{font-size:10px}}
 html[data-fit-workout="true"] body .reference-layout>.main-bar-card .platebox>.row{margin:0;gap:5px}
 html[data-fit-workout="true"] body .reference-layout>.main-bar-card #plateLive{margin-top:3px!important}
 html[data-fit-workout="true"] body .reference-layout>.main-bar-card .platebox>small{margin-top:3px;font-size:9px;line-height:1.2}
@@ -2519,8 +2533,8 @@ function selectedWorkoutDate(){
  const d=parse(dates()[0]);d.setDate(d.getDate()+Math.max(0,Math.min(6,day)));return dateStr(d)
 }
 function topWorkoutDays(){
- const ds=dates(),selected=selectedWorkoutDate(),dayLabel=parse(selected).toLocaleDateString('en-US',{weekday:'long'}),dateLabel=parse(today()).toLocaleDateString('en-US',{month:'short',day:'numeric'});
- return '<section class="workout-day-selector" aria-label="Choose workout day"><div class="row between workout-day-heading"><div><div class="eyebrow">'+(selected===today()?'TODAY':'WORKOUT DATE')+'</div><h1>'+esc(dayLabel)+'</h1></div><button type="button" data-workout-today="1" aria-label="Return to today">'+esc(dateLabel)+'</button></div><div class="row between workout-week-heading"><button type="button" data-workout-week="-1" aria-label="Previous week">‹</button><small>'+esc(ds[0])+' — '+esc(ds[4])+'</small><button type="button" data-workout-week="1" aria-label="Next week">›</button></div><div class="workout-week-days">'+ds.map((d,i)=>'<button type="button" data-workout-day="'+i+'" class="'+(i===day?'active':'')+'" aria-pressed="'+(i===day)+'" aria-label="'+esc(weekdays[i]+' '+d)+'"><span>'+weekdays[i].slice(0,3)+'</span><strong>'+d.slice(8)+'</strong></button>').join('')+'</div></section>';
+ const ds=dates(),selected=selectedWorkoutDate(),dayLabel=parse(selected).toLocaleDateString('en-US',{weekday:'long'}),dateLabel=parse(today()).toLocaleDateString('en-US',{month:'short',day:'numeric'}),shortWeek=ds[0].slice(5).replace('-','/')+' – '+ds[4].slice(5).replace('-','/');
+ return '<section class="workout-day-selector" aria-label="Choose workout day"><div class="row between workout-day-heading"><div><div class="eyebrow">'+(selected===today()?'TODAY':'WORKOUT DATE')+'</div><h1>'+esc(dayLabel)+'</h1></div><button type="button" data-workout-today="1" aria-label="Return to today">'+esc(dateLabel)+'</button></div><div class="row between workout-week-heading"><button type="button" data-workout-week="-1" aria-label="Previous week">‹</button><small aria-label="'+esc(ds[0]+' through '+ds[4])+'" title="'+esc(ds[0]+' — '+ds[4])+'">'+esc(shortWeek)+'</small><button type="button" data-workout-week="1" aria-label="Next week">›</button></div><div class="workout-week-days">'+ds.map((d,i)=>'<button type="button" data-workout-day="'+i+'" class="'+(i===day?'active':'')+'" aria-pressed="'+(i===day)+'" aria-label="'+esc(weekdays[i]+' '+d)+'"><span>'+weekdays[i].slice(0,3)+'</span><strong>'+d.slice(8)+'</strong></button>').join('')+'</div></section>';
 }
 document.addEventListener('click',ev=>{
  const b=ev.target.closest?.('button[data-workout-day],button[data-workout-week],button[data-workout-today]');
@@ -2589,7 +2603,6 @@ function fitMeasure(){
   const guide=focus.querySelector('.athlete-workout-guide');if(guide)guide.prepend(dialog.querySelector('.athlete-coaching'))
  }
  root.dataset.fitStage='normal';
- root.style.removeProperty('--fit-guide-height');
  const dockTop=dock.getBoundingClientRect().top;
  root.style.setProperty('--fit-dock-clearance',Math.ceil(Math.max(0,window.innerHeight-dockTop)+12)+'px');
  const limit=dockTop-5;
@@ -2612,12 +2625,7 @@ function fitMeasure(){
  if(focus.getBoundingClientRect().bottom+window.scrollY>limit+1&&rows>1){
   root.dataset.fitStage='minimal';root.style.setProperty('--fit-pose-height','58px');
  }
- const poster=focus.querySelector('.series4-guide-image img');
- const over=focus.getBoundingClientRect().bottom+window.scrollY-limit;
- if(poster&&over>1){
-  root.dataset.fitStage='tight';
-  root.style.setProperty('--fit-guide-height',Math.max(120,Math.floor(poster.getBoundingClientRect().height-over-2))+'px');
- }
+ // Preserve the full-width poster; allow safe scrolling if the screen is too short.
  root.dataset.fitOverflow=String(focus.getBoundingClientRect().bottom+window.scrollY>limit+1);
 }
 function fitSchedule(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitMeasure)}
