@@ -582,7 +582,10 @@ html body .workout-week-days strong{font-weight:750}
 html[data-ui-theme="dark"] body .workout-day-selector button:not(.active){background:linear-gradient(145deg,#292535,#1a1724);color:#e7ddf3;border-color:#aa8fc347}
 html[data-ui-theme="dark"] body .workout-week-days .active{box-shadow:inset 0 1px 0 #fff6,0 2px 11px #b72de24a}
 
-</style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
+
+html body .standalone-pose-guide .four-photo-frame{aspect-ratio:16/9;background-image:none}
+html body .standalone-pose-guide img{width:100%;height:100%;object-fit:contain}
+</style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script src="./forms/athletes/index.js"></script><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -2399,6 +2402,33 @@ render=function(){
   if(week?.querySelector('[data-week]')&&days?.classList.contains('days')){head.remove();week.remove();days.remove()}
  }
  app.querySelector('header')?.insertAdjacentHTML('afterend',topWorkoutDays());
+};
+
+
+/* Published image library: each pose is an independent asset. Full-resolution
+   files can replace the older illustrations without modifying the workout code. */
+const publishedAthleteAssets=window.GRIDIRON_ATHLETE_ASSETS||{};
+const independentPhotoCaptions={
+ trap:['Set up inside bar','Drive through floor','Stand tall','Lower under control'],
+ curl:['Arms down','Curl upward','Squeeze','Lower slowly'],
+ shrug:['Shoulders relaxed','Lift shoulders','Hold briefly','Lower slowly'],
+ goblet:['Stand tall','Lower into squat','Controlled depth','Stand tall'],
+ ohp:['Shoulder height','Press upward','Overhead position','Lower slowly']
+};
+for(const [id,poses] of Object.entries(publishedAthleteAssets)){
+ if(gymAllowed(id)&&Array.isArray(poses)&&poses.length>=2){
+  matchingAthleteIds.add(id);if(!formFiles.includes(id))formFiles.push(id)
+ }
+}
+const publishedPhotoFallback=exercisePhoto;
+exercisePhoto=function(id){
+ const poses=publishedAthleteAssets[id];
+ if(!Array.isArray(poses)||poses.length<2||!gymAllowed(id))return publishedPhotoFallback(id);
+ const labels=independentPhotoCaptions[id]||individualPhotoLabels[id]||[];
+ return '<div class="four-photo-guide individual-photos standalone-pose-guide '+(poses.length===2?'two-photo-guide':'')+'">'+poses.map((p,i)=>{
+  const label=labels[i]||'Movement position '+(i+1);
+  return '<figure><div class="four-photo-frame"><img src="./forms/athletes/'+esc(p.file)+'" alt="'+esc(E[id][0]+' — '+label)+'" decoding="async" width="'+Number(p.width)+'" height="'+Number(p.height)+'"></div><figcaption><b>'+(i+1)+'</b>'+esc(label)+'</figcaption></figure>'
+ }).join('')+'</div>'
 };
 
 jumpToday();applyLandingTab();
