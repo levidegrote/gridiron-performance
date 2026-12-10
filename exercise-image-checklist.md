@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Gentle neck isometric** (`neck`).
+Next missing: **Paused bench press** (`pausebench`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -34,7 +34,7 @@ Next missing: **Gentle neck isometric** (`neck`).
 | med | Rotational medicine-ball throw | selected |
 | hip | 90/90 hip switches | review |
 | deadbug | Dead bug | selected |
-| neck | Gentle neck isometric | missing |
+| neck | Gentle neck isometric | selected |
 | pausebench | Paused bench press | missing |
 | ohp | Dumbbell overhead press | missing |
 | dbrow | Dumbbell row | missing |
@@ -99,3 +99,5 @@ Next missing: **Gentle neck isometric** (`neck`).
 - Series 4 review: 90/90 hip switches, generation bd9951d3-242e-467a-98b7-a8dffbb36410; standalone four-step guide, but setup and opposite-side poses do not clearly demonstrate mirrored 90/90 positions. Needs correction before installation. Not yet installed.
 
 - Series 4 selected: Dead bug, generation 78c1f513-cd30-4c0d-affc-637f3f641307; standalone four-step guide. Not yet installed.
+
+- Series 4 selected: Gentle neck isometric, generation 22dbcc84-f3d2-44aa-8192-c8363396512f; standalone four-direction guide with light pressure and stop-if-symptoms warning. Not yet installed.
