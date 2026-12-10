@@ -1,0 +1,1 @@
+window.GRIDIRON_SERIES4=[];

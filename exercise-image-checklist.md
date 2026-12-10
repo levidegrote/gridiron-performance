@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-All 35 exercise guides selected. Next phase: asset integration and form review.
+All 35 exercise guides selected and matched to a validated image pack. App integration code supports a one-file device import or automatic publishing when `src/exercise-guides.json` is committed. Binary pack not yet committed.
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -131,3 +131,9 @@ All 35 exercise guides selected. Next phase: asset integration and form review.
 - Series 4 selected: corrected 90/90 hip switches, generation 721938f9-17ed-4a4c-a370-da7c2e7b7b6f; mirrored seated positions and centered transition. Illustrative guide, not professionally form-reviewed or installed.
 
 - Series 4 selected: corrected Bird dog, generation 539a8e65-50a3-48bd-985c-19f90c136a9e; four-step guide with one supporting hand and knee in extension panels. The two sides are not clearly distinguishable in the photos; written cues specify opposite arm and leg and switching sides. Not professionally form-reviewed or installed.
+
+## Integration status
+- All 35 selected images mapped to exercise IDs; WebP pack contains 2560 × 1440 upscaled exports of approximately 1672 × 941 source images.
+- Complete poster is displayed inline, with tap-to-enlarge and step views. Existing artwork is retained as a fallback until pack installation.
+- To publish for everyone, add `exercise-guides.json` to `src/` on `main`. The Pages workflow validates and expands it into 35 independent files. For device-only installation, choose the same JSON pack in Settings → Exercise images.
+- This commit contains integration code, not the image bytes. No phone viewport or live deployment verification yet. Guides are illustrative and not professionally form-reviewed.

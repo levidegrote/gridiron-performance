@@ -673,7 +673,25 @@ html[data-fit-workout="true"][data-fit-stage="minimal"] body .fit-coach-dialog .
 html[data-fit-workout="true"] body .fit-coach-dialog .athlete-coaching .coach-muscle-figures svg{max-height:150px;width:100%;height:auto}
 html[data-fit-workout="true"] body .fit-coach-dialog .face-muscle-art{max-height:180px;width:auto;max-width:100%}
 html[data-fit-workout="true"] body .fit-coach-dialog .reference-equipment img{max-width:100%;height:auto}
-</style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script src="./forms/athletes/index.js"></script><script>
+
+/* Use the complete one-exercise poster without cropping it on the workout page. */
+html body .series4-guide-image{display:block;width:100%;padding:0;border:0;background:transparent;box-shadow:none;border-radius:12px;min-width:0;overflow:hidden}
+html body .series4-guide-image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:none;border:0;border-radius:10px;background:#090810}
+html[data-fit-workout="true"] body .series4-guide-image img{max-height:min(26dvh,230px)}
+html[data-fit-workout="true"][data-fit-stage="tight"] body .series4-guide-image img,html[data-fit-workout="true"][data-fit-stage="minimal"] body .series4-guide-image img{max-height:min(22dvh,190px)}
+html body .series4-equipment-only{grid-template-columns:minmax(0,1fr)!important}
+html[data-fit-workout="true"] body .series4-equipment-only img{max-height:70px}
+html body .series4-viewer{width:min(97vw,1000px);max-width:97vw;max-height:88dvh;overflow:auto;padding:12px;background:var(--ui-surface,#151321);color:var(--ui-ink,#fff);border:1px solid var(--ui-line,#b77be0);border-radius:18px}
+html body .series4-viewer::backdrop{background:#080610dd;backdrop-filter:blur(5px)}
+html body .series4-viewer h2{font-size:clamp(17px,4.5vw,24px);margin:0}
+html body .series4-viewer .series4-viewer-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0}
+html body .series4-viewer button{min-height:44px}
+html body .series4-viewer button[aria-pressed="true"]{background:linear-gradient(145deg,#d987ff,#a521dd);color:#16091e}
+html body .series4-viewer img,html body .series4-viewer canvas{width:100%;height:auto;display:block;border-radius:8px}
+html body .series4-viewer [hidden],html body #series4File[hidden]{display:none!important}
+html body .series4-viewer-note{font-size:12px;margin:8px 0 0}
+
+</style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script src="./forms/athletes/index.js"></script><script src="./forms/series4/index.js"></script><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
 if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -2444,6 +2462,12 @@ render=function(){
   const equip=document.createElement('section');equip.className='reference-equipment';equip.innerHTML='<img src="./forms/athletes/face-rope.webp" alt="Rope cable attachment">';coaching.append(equip);coaching.classList.add('has-equipment');
  }
  const bar=coaching?.querySelector('.bar-coaching');if(bar)coaching.classList.add('has-equipment');
+ if(series4Source(id)&&coaching){
+  // Anatomy is already included in the new guide; keep the live loading diagram.
+  coaching.querySelector('section:first-child')?.remove();
+  if(!coaching.children.length)coaching.remove();
+  else{coaching.classList.remove('has-equipment','has-bar');coaching.classList.add('series4-equipment-only')}
+ }
  const technique=focus.querySelector('.visual-extra-details');if(technique)technique.open=!art;
 };
 
@@ -2577,11 +2601,136 @@ render=function(){
  dialog.querySelector('.fit-close').addEventListener('click',ev=>{ev.stopPropagation();fitCoachOpen=false;dialog.close();fitSchedule()});
  dialog.addEventListener('cancel',()=>{fitCoachOpen=false;fitSchedule()});
  dialog.addEventListener('close',()=>{if(dialog.isConnected){fitCoachOpen=false;fitSchedule()}});
- fitMeasure();if(fitCoachOpen&&!dlg.open){dialog.showModal()}fitSchedule();
+ fitMeasure();if(fitCoachOpen&&!dialog.open){dialog.showModal()}fitSchedule();
 };
 window.addEventListener('resize',fitSchedule,{passive:true});
 window.visualViewport?.addEventListener('resize',fitSchedule,{passive:true});
 document.fonts?.ready.then(fitSchedule);
+
+
+/* Series 4: complete exercise-specific guide posters. Local pack imports are
+   independent of workout/account data; the published manifest takes precedence. */
+const series4Ids=["squat","bench","rdl","row","split","face","deadlift","dbbench","front","incline","shrug","curl","calf","pallof","jump","broad","sprint","cod","med","hip","deadbug","neck","pausebench","ohp","dbrow","goblet","dbrdl","triceps","bwSquat","pushup","bridge","reverseLunge","birdDog","proneY","plank"];
+const series4Published=new Set((Array.isArray(window.GRIDIRON_SERIES4)?window.GRIDIRON_SERIES4:[]).filter(id=>series4Ids.includes(id)));
+const series4Local=new Map();
+let series4Status='',series4Busy=false;
+function series4Source(id){
+ if(!series4Ids.includes(id))return '';
+ return series4Published.has(id)?'./forms/series4/'+id+'.webp':series4Local.get(id)||'';
+}
+function series4Register(){
+ for(const id of series4Ids)if(series4Source(id)&&gymAllowed(id)){matchingAthleteIds.add(id);if(!formFiles.includes(id))formFiles.push(id)}
+ if(series4Ids.every(id=>!!series4Source(id)))formFiles.splice(0,formFiles.length,...series4Ids.filter(gymAllowed));
+}
+series4Register();
+const series4PreviousPhoto=exercisePhoto;
+exercisePhoto=function(id){
+ const src=series4Source(id);
+ if(!src||!gymAllowed(id))return series4PreviousPhoto(id);
+ return '<button type="button" class="series4-guide-image" data-series4-guide="'+esc(id)+'" aria-label="Enlarge '+esc(E[id][0])+' four-step exercise guide"><img src="'+esc(src)+'" width="2560" height="1440" alt="'+esc(E[id][0])+' — four numbered movement steps and muscles worked" decoding="async"></button>';
+};
+function series4OpenDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('gridiron-series4-guide-library',1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('images'))req.result.createObjectStore('images')};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function series4Load(){
+ const db=await series4OpenDB();
+ try{
+  const records=await new Promise((resolve,reject)=>{
+   const tx=db.transaction('images','readonly'),store=tx.objectStore('images'),values=[];
+   for(const id of series4Ids){const q=store.get(id);q.onsuccess=()=>{if(q.result instanceof Blob)values.push([id,q.result])}}
+   tx.oncomplete=()=>resolve(values);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+  });
+  for(const src of series4Local.values())URL.revokeObjectURL(src);
+  series4Local.clear();for(const [id,blob] of records)series4Local.set(id,URL.createObjectURL(blob));
+  series4Register();return records.length;
+ }finally{db.close()}
+}
+async function series4Import(file){
+ if(!file||series4Busy)return;
+ series4Busy=true;series4Status='Checking 35 images…';
+ const note=document.getElementById('series4Status');if(note)note.textContent=series4Status;
+ try{
+  if(file.size>25_000_000)throw Error('Pack exceeds 25 MB.');
+  const pack=JSON.parse(await file.text());
+  if(pack.format!=='gridiron-exercise-guides'||pack.version!==4||!pack.images||Object.keys(pack.images).length!==series4Ids.length)throw Error('Select the Gridiron exercise-guides.json pack.');
+  const records=[];
+  for(const id of series4Ids){
+   const item=pack.images[id];
+   if(!item||item.width!==2560||item.height!==1440||typeof item.webp!=='string'||item.webp.length>2_500_000||!/^[A-Za-z0-9+/]+={0,2}$/.test(item.webp))throw Error('Missing or invalid guide: '+id);
+   const raw=atob(item.webp);
+   if(raw.slice(0,4)!=='RIFF'||raw.slice(8,12)!=='WEBP')throw Error('Invalid WebP: '+id);
+   const bytes=Uint8Array.from(raw,ch=>ch.charCodeAt(0));
+   if(typeof item.sha256!=='string'||!/^[a-f0-9]{64}$/.test(item.sha256))throw Error('Missing checksum: '+id);
+   if(window.crypto?.subtle){
+    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    if(Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')!==item.sha256)throw Error('Checksum mismatch: '+id);
+   }
+   const blob=new Blob([bytes],{type:'image/webp'});
+   const url=URL.createObjectURL(blob);
+   try{
+    const test=new Image();test.src=url;await test.decode();
+    if(test.naturalWidth!==2560||test.naturalHeight!==1440)throw Error('Incorrect dimensions: '+id);
+   }finally{URL.revokeObjectURL(url)}
+   records.push([id,blob]);
+  }
+  const db=await series4OpenDB();
+  try{await new Promise((resolve,reject)=>{
+   const tx=db.transaction('images','readwrite'),store=tx.objectStore('images');
+   store.clear();for(const [id,blob] of records)store.put(blob,id);
+   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+  })}finally{db.close()}
+  const count=await series4Load();
+  if(count!==35)throw Error('Not all guides were saved.');
+  series4Status='All 35 new guides installed on this device.';
+ }catch(e){series4Status='Could not install: '+(e.message||'Please choose the pack again.')}
+ finally{series4Busy=false;render()}
+}
+const series4Profile=profile;
+profile=function(){
+ const html=series4Profile();
+ if(!account||!S.profile||editing||programOpen||baselinePage||formSelected||formLibraryOpen||recoveryOpen||checkinOpen)return html;
+ const n=series4Ids.filter(id=>!!series4Source(id)).length;
+ return html+'<section class="elite-settings-row series4-install"><h3>Exercise images</h3><p>'+n+' / 35 new guides available'+(series4Published.size===35?' · published library':'')+'.</p><button type="button" class="full" id="series4Import" '+(series4Busy?'disabled':'')+'>Install exercise image pack</button><input type="file" id="series4File" accept=".json,application/json" hidden><p id="series4Status" role="status">'+esc(series4Status||'Choose exercise-guides.json once. This does not change your workout history or settings.')+'</p></section>';
+};
+document.addEventListener('change',ev=>{
+ if(ev.target.id!=='series4File')return;
+ ev.stopImmediatePropagation();const f=ev.target.files?.[0];if(f)series4Import(f);
+},true);
+function series4Viewer(id){
+ const src=series4Source(id);if(!src)return;
+ const viewer=document.createElement('dialog');viewer.className='series4-viewer';
+ viewer.setAttribute('aria-label',E[id][0]+' exercise guide');
+ viewer.innerHTML='<div class="row between"><h2>'+esc(E[id][0])+'</h2><button type="button" data-series4-close>Done</button></div><div class="series4-viewer-tabs" role="group" aria-label="Guide step">'+['All','1','2','3','4'].map((n,i)=>'<button type="button" data-series4-step="'+i+'" aria-pressed="'+(i===0)+'">'+n+'</button>').join('')+'</div><img class="series4-full" alt="'+esc(E[id][0])+' full guide"><canvas class="series4-crop" hidden aria-label="Selected exercise step"></canvas><p class="series4-viewer-note">AI-generated technique illustration. Use a qualified coach to verify form.</p>';
+ document.body.append(viewer);
+ const im=viewer.querySelector('img'),canvas=viewer.querySelector('canvas');
+ let selected=0;
+ function draw(){
+  if(!selected||!im.naturalWidth){im.hidden=false;canvas.hidden=true;return}
+  const w=im.naturalWidth,h=im.naturalHeight,col=(selected-1)%2,row=Math.floor((selected-1)/2),x=Math.round(w*(col*.5)),y=Math.round(h*(.18+row*.41));
+  const cw=Math.min(w-x,Math.round(w*.5)),ch=Math.min(h-y,Math.round(h*.41));
+  canvas.width=cw;canvas.height=ch;canvas.getContext('2d').drawImage(im,x,y,cw,ch,0,0,cw,ch);
+  im.hidden=true;canvas.hidden=false;
+ }
+ im.onload=draw;im.src=src;
+ viewer.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-series4-close'))viewer.close();
+  else if(b.hasAttribute('data-series4-step')){
+   selected=Number(b.dataset.series4Step);for(const q of viewer.querySelectorAll('[data-series4-step]'))q.setAttribute('aria-pressed',String(q===b));draw();
+  }
+ });
+ viewer.addEventListener('close',()=>viewer.remove(),{once:true});viewer.showModal();
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('button');if(!b)return;
+ if(b.id==='series4Import'){ev.preventDefault();ev.stopImmediatePropagation();document.getElementById('series4File')?.click()}
+ else if(b.dataset.series4Guide){ev.preventDefault();ev.stopImmediatePropagation();series4Viewer(b.dataset.series4Guide)}
+},true);
+if(series4Published.size!==35)series4Load().then(n=>{if(n)render()}).catch(()=>{});
 
 jumpToday();applyLandingTab();
 render();setInterval(tick,500);

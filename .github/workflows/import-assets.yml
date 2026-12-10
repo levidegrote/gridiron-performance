@@ -61,6 +61,8 @@ jobs:
         run: |
           python3 -c 'import PIL' || python3 -m pip install --quiet Pillow==11.3.0
           python3 src/build-athlete-assets.py
+      - name: Validate and publish Series 4 guide pack
+        run: python3 src/build-series4-assets.py
       - name: Prepare stable public website paths
         run: |
           mkdir -p _site/src
