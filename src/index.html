@@ -586,129 +586,30 @@ html[data-ui-theme="dark"] body .workout-week-days .active{box-shadow:inset 0 1p
 html body .standalone-pose-guide .four-photo-frame{aspect-ratio:16/9;background-image:none}
 html body .standalone-pose-guide img{width:100%;height:100%;object-fit:contain}
 
-/* One-screen workout: compact only on phone-sized portrait displays. */
-html[data-fit-workout="true"] body main#app{padding-top:max(6px,env(safe-area-inset-top,0px));padding-bottom:0;min-height:0;width:100%;max-width:700px}
-html[data-fit-workout="true"] body header.ui-header{min-height:38px;height:auto;top:0!important;margin:0 0 3px;padding:3px 2px 5px;gap:5px}
-html[data-fit-workout="true"] body header.ui-header .brandmark{width:31px;height:31px;font-size:21px;flex:0 0 31px}
-html[data-fit-workout="true"] body header.ui-header .grow b{font-size:17px!important}
-html[data-fit-workout="true"] body header.ui-header .eyebrow{font-size:8px;line-height:1.15;letter-spacing:.4px}
-html[data-fit-workout="true"] body header.ui-header :is(.header-program,.account-chip){min-height:36px;height:36px;font-size:11px;padding:4px 7px}
-html[data-fit-workout="true"] body .workout-day-selector{margin:3px 0 5px;padding:0;display:grid;gap:3px}
-html[data-fit-workout="true"] body .workout-day-heading{margin:0}
-html[data-fit-workout="true"] body .workout-day-heading .eyebrow{font-size:9px;line-height:1}
-html[data-fit-workout="true"] body .workout-day-heading h1{font-size:21px;line-height:1.05;margin:2px 0}
-html[data-fit-workout="true"] body .workout-day-heading button{min-height:32px;height:32px;padding:4px 9px;font-size:11px}
-html[data-fit-workout="true"] body .workout-week-heading{margin:0;gap:5px}
-html[data-fit-workout="true"] body .workout-week-heading button{width:34px;min-width:34px;height:29px;min-height:29px;border-radius:9px;font-size:18px}
-html[data-fit-workout="true"] body .workout-week-heading small{font-size:10px;line-height:1.1}
-html[data-fit-workout="true"] body .workout-week-days{gap:4px}
-html[data-fit-workout="true"] body .workout-week-days button{min-height:34px;height:34px;padding:2px;line-height:1.1;font-size:10px;border-radius:9px}
-html[data-fit-workout="true"] body .reference-checkin-card{margin:0 0 4px;padding:2px!important}
-html[data-fit-workout="true"] body .reference-checkin-card #openCheckin{min-height:30px;height:30px;padding:3px 7px;font-size:12px}
-html[data-fit-workout="true"] body #app>.row.between:has(+progress){margin:3px 0 0!important}
-html[data-fit-workout="true"] body #app>.row.between:has(+progress) .page-kicker{font-size:9px;line-height:1}
-html[data-fit-workout="true"] body #app>.row.between:has(+progress) h2{font-size:17px;line-height:1.1;margin:2px 0!important}
-html[data-fit-workout="true"] body #app>progress{height:5px;margin:2px 0 3px}
-html[data-fit-workout="true"] body .panel.focus.reference-layout{margin:4px 0 0;gap:5px;display:grid;min-width:0}
-html[data-fit-workout="true"] body .exercise-photo-card{padding:6px;border-radius:13px}
-html[data-fit-workout="true"] body .exercise-photo-card>.eyebrow,html[data-fit-workout="true"] body .reference-layout>.eyebrow{font-size:9px;line-height:1.1;margin:0 0 2px}
-html[data-fit-workout="true"] body .exercise-photo-card>h1,html[data-fit-workout="true"] body .panel.focus.reference-layout>h1{font-size:clamp(20px,5.5vw,27px);line-height:1.08;margin:0 0 4px;letter-spacing:-.6px}
-html[data-fit-workout="true"] body .reference-layout .four-photo-guide{gap:4px}
-html[data-fit-workout="true"] body .reference-layout .four-photo-frame{aspect-ratio:auto!important;height:var(--fit-pose-height,76px);min-height:0}
-html[data-fit-workout="true"] body .reference-layout .individual-photos img{object-fit:contain}
-html[data-fit-workout="true"] body .reference-layout .individual-photos figure{border-radius:9px}
-html[data-fit-workout="true"] body .reference-layout .individual-photos figcaption{bottom:3px;left:3px;font-size:9px;line-height:1;padding:2px 4px 2px 0;gap:3px}
-html[data-fit-workout="true"] body .reference-layout .individual-photos figcaption b{width:15px;height:15px;flex:0 0 15px;font-size:9px;margin:-2px 0 -2px -1px}
-html[data-fit-workout="true"] body .reference-layout .athlete-coaching{gap:5px;margin:0;grid-template-columns:minmax(0,1fr)}
-html[data-fit-workout="true"] body .reference-layout .athlete-coaching.has-equipment{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
-html[data-fit-workout="true"] body .reference-layout .athlete-coaching>section{padding:5px;border-radius:11px;min-height:0}
-html[data-fit-workout="true"] body .reference-layout .athlete-coaching h3{font-size:12px;line-height:1.1;margin:0 0 3px}
-html[data-fit-workout="true"] body .reference-layout .coach-muscle-figures{display:flex;justify-content:center;gap:4px;margin:0 auto 2px}
-html[data-fit-workout="true"] body .reference-layout .coach-muscle-figures .muscle-figure{flex:0 1 55px}
-html[data-fit-workout="true"] body .reference-layout .coach-muscle-figures .muscle-figure svg{max-height:48px;width:auto;max-width:100%}
-html[data-fit-workout="true"] body .reference-layout .face-muscle-art{height:48px;width:auto;max-width:100%;object-fit:contain}
-html[data-fit-workout="true"] body .reference-layout .coach-muscle-caption{font-size:10px;line-height:1.15;margin:2px 0}
-html[data-fit-workout="true"] body .reference-layout .reference-equipment img{max-height:100px;object-fit:contain}
-html[data-fit-workout="true"] body .reference-layout .bar-coaching .plate-graphic svg{max-height:50px}
-html[data-fit-workout="true"] body .reference-layout .bar-coaching .platebox>.row button{min-height:28px;font-size:10px}
-html[data-fit-workout="true"] body .reference-layout .workout-entry-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
-html[data-fit-workout="true"] body .reference-layout .workout-entry-card{padding:5px;border-radius:11px}
-html[data-fit-workout="true"] body .reference-layout .workout-entry-card label{font-size:9px;line-height:1.15;margin:0 0 1px}
-html[data-fit-workout="true"] body .reference-layout .entry-line+.entry-line{padding-top:2px;margin-top:2px}
-html[data-fit-workout="true"] body .reference-layout .entry-line .row{grid-template-columns:36px minmax(0,1fr) 36px;gap:2px}
-html[data-fit-workout="true"] body .reference-layout .entry-line .row>.step{width:36px;height:36px;min-height:36px;font-size:20px;border-radius:10px}
-html[data-fit-workout="true"] body .reference-layout .entry-line input.biginput{height:36px;min-height:36px;font-size:23px!important;padding:0}
-html[data-fit-workout="true"] body .reference-layout .workout-action-card{gap:5px}
-html[data-fit-workout="true"] body .reference-layout .workout-action-card .donebtn{min-height:44px;font-size:15px;padding:5px}
-html[data-fit-workout="true"] body .reference-layout .workout-action-card .skip-exercise{min-height:38px;font-size:12px}
-html[data-fit-workout="true"] body .reference-layout .workout-action-card #liveSetHeading{font-size:10px;line-height:1.2}
-html[data-fit-workout="true"] body .reference-layout .workout-action-card p{font-size:10px;line-height:1.2}
-html[data-fit-workout="true"] body .fit-coaching-button{min-height:30px;margin:0;padding:4px 8px;font-size:12px;text-align:left;border-radius:10px;width:100%}
-html[data-fit-workout="true"] body nav.ui-dock{bottom:max(4px,env(safe-area-inset-bottom,0px));padding:3px}
-html[data-fit-workout="true"] body nav.ui-dock button{min-height:46px;gap:2px;padding:3px 0}
-html[data-fit-workout="true"] body nav.ui-dock button svg{width:21px;height:21px}
-html[data-fit-workout="true"] body nav.ui-dock button span{font-size:10px!important;line-height:12px}
-html[data-fit-workout="true"] body .fit-coach-dialog{width:min(94vw,540px);max-height:82dvh;padding:12px;overflow:auto;color:var(--ui-ink);background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:20px}
-html body .fit-coach-dialog::backdrop{background:#090711bb;backdrop-filter:blur(5px)}
-html body .fit-coach-dialog .fit-close{min-height:44px;padding:6px 12px}
-html body .fit-coach-dialog .visual-extra-details{display:block}
-html[data-fit-workout="true"][data-fit-stage="tight"] body .reference-layout .workout-action-card p{display:none}
-html[data-fit-workout="true"][data-fit-stage="tight"] body .reference-layout .athlete-coaching{display:none}
-html[data-fit-workout="true"][data-fit-stage="tight"] body .reference-layout .four-photo-frame{height:var(--fit-pose-height,58px)}
-html[data-fit-workout="true"][data-fit-stage="tight"] body .workout-day-heading h1{font-size:19px}
-html[data-fit-workout="true"][data-fit-stage="tight"] body .workout-week-heading button{height:26px;min-height:26px}
-html[data-fit-workout="true"] body #app{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
-html[data-fit-workout="true"][data-fit-stage="tight"] body .fit-coach-dialog .athlete-coaching{display:grid}
-
-
-/* Dock never obscures the last control; allow safe scrolling only when fitting fails. */
-html[data-fit-workout="true"] body main#app{padding-bottom:0!important}
-html[data-fit-workout="true"][data-fit-overflow="true"] body main#app{padding-bottom:max(var(--fit-dock-clearance,92px),calc(78px + env(safe-area-inset-bottom,0px)))!important}
-html[data-fit-workout="true"]{scroll-padding-bottom:var(--fit-dock-clearance,92px)}
-html[data-fit-workout="true"][data-fit-overflow="false"] body{min-height:100dvh}
-html[data-fit-workout="true"] body .fit-coach-dialog:not([open]){display:none!important}
-html[data-fit-workout="true"][data-fit-stage="minimal"] body .reference-layout .four-photo-guide:not(.two-photo-guide){grid-template-columns:repeat(4,minmax(0,1fr))}
-html[data-fit-workout="true"][data-fit-stage="minimal"] body .reference-layout .individual-photos figcaption{font-size:8px;border:0;background:#101019dc;left:2px;bottom:2px;max-width:calc(100% - 4px);border-radius:5px}
-html[data-fit-workout="true"][data-fit-stage="minimal"] body .reference-layout .workout-action-card p{display:none}
-html[data-fit-workout="true"][data-fit-stage="minimal"] body .fit-coach-dialog .athlete-coaching{display:grid}
-html[data-fit-workout="true"] body .fit-coach-dialog .athlete-coaching .coach-muscle-figures svg{max-height:150px;width:100%;height:auto}
-html[data-fit-workout="true"] body .fit-coach-dialog .face-muscle-art{max-height:180px;width:auto;max-width:100%}
-html[data-fit-workout="true"] body .fit-coach-dialog .reference-equipment img{max-width:100%;height:auto}
+/* Natural scrolling workout: keep every card at its intrinsic height. */
+html[data-workout-page="true"]{scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+html[data-workout-page="true"] body main#app{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
+html[data-workout-page="true"] body .reference-layout .series4-guide-image img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:16/9;object-fit:contain}
+html[data-workout-page="true"] body .scroll-coaching-button{min-height:44px;margin:0;padding:8px 12px;font-size:14px;text-align:left;border-radius:14px;width:100%}
+html body .scroll-coach-dialog{width:min(94vw,540px);max-height:82dvh;padding:14px;overflow:auto;color:var(--ui-ink);background:var(--ui-surface);border:1px solid var(--ui-line);border-radius:20px}
+html body .scroll-coach-dialog::backdrop{background:#090711bb;backdrop-filter:blur(5px)}
+html body .scroll-coach-dialog .scroll-coach-close{min-height:44px;padding:6px 12px}
+html body .scroll-coach-dialog:not([open]){display:none!important}
+html body .scroll-coach-dialog .visual-extra-details{display:block}
+html body .scroll-coach-dialog .coach-muscle-figures svg{max-height:150px;width:100%;height:auto}
+html body .scroll-coach-dialog .face-muscle-art{max-height:180px;width:auto;max-width:100%}
+html body .scroll-coach-dialog .reference-equipment img{max-width:100%;height:auto}
 
 /* Full barbell preview: use the SVG's wide intrinsic ratio rather than the old sleeve crop. */
 html body .plate-graphic svg.full-bar-preview,html[data-workout-page="true"] body .reference-layout .bar-coaching .plate-graphic svg.full-bar-preview{aspect-ratio:auto;max-width:100%;width:100%;height:auto;display:block;margin:0 auto}
 html body .full-bar-load{font-size:12px;line-height:1.3;text-align:center;color:var(--ui-ink);font-weight:700;margin:3px 0 0}
-html[data-fit-workout="true"] body .reference-layout>.main-bar-card .full-bar-load{font-size:11px}
 /* Live barbell card stays visible in every responsive workout fit stage. */
 html[data-workout-page="true"] body .reference-layout>.main-bar-card{display:block;min-width:0;padding:8px;border:1px solid var(--ui-line);border-radius:16px;background:var(--ui-surface)}
 html[data-workout-page="true"] body .reference-layout>.main-bar-card .platebox>.eyebrow{display:block;margin:0 0 4px!important}
-html[data-fit-workout="true"] body .reference-layout>.main-bar-card{padding:6px;border-radius:12px}
-html[data-fit-workout="true"] body .reference-layout>.main-bar-card .plate-graphic svg{max-height:84px}
 /* Use the complete one-exercise poster without cropping it on the workout page. */
 html body .series4-guide-image{display:block;width:100%;padding:0;border:0;background:transparent;box-shadow:none;border-radius:12px;min-width:0;overflow:hidden}
 html body .series4-guide-image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;max-height:none;border:0;border-radius:10px;background:#090810}
-/* Never letterbox or shrink the exercise poster just to fit the dock. */
-html[data-fit-workout="true"] body .reference-layout .series4-guide-image img{width:100%;height:auto;aspect-ratio:16/9;max-height:none;object-fit:contain}
-html[data-fit-workout="true"] body .workout-day-selector{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:4px}
-html[data-fit-workout="true"] body .workout-day-heading{gap:4px;min-width:0}
-html[data-fit-workout="true"] body .workout-day-heading .eyebrow{font-size:8px}
-html[data-fit-workout="true"] body .workout-day-heading h1{font-size:17px;line-height:1.1;margin:1px 0}
-html[data-fit-workout="true"] body .workout-day-heading button{padding:3px 6px;min-width:0;white-space:nowrap}
-html[data-fit-workout="true"] body .workout-week-heading{min-width:0;gap:3px}
-html[data-fit-workout="true"] body .workout-week-heading button{width:28px;min-width:28px;min-height:34px;height:34px}
-html[data-fit-workout="true"] body .workout-week-heading small{font-size:9px;line-height:1.2;overflow-wrap:normal}
-html[data-fit-workout="true"] body .workout-week-days{grid-column:1/-1}
-html[data-fit-workout="true"] body .reference-layout>.main-bar-card .platebox:has(> .row){display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:3px 6px}
-html[data-fit-workout="true"] body .reference-layout>.main-bar-card .platebox:has(> .row)>.eyebrow{line-height:1.15;margin:0!important;font-size:9px}
-html[data-fit-workout="true"] body .reference-layout>.main-bar-card .platebox:has(> .row)>:is(#plateLive,small){grid-column:1/-1}
-html[data-fit-workout="true"] body .reference-layout>.main-bar-card .platebox>.row>button{min-height:36px;flex:1;font-size:11px}
-@media(max-width:350px){html[data-fit-workout="true"] body .workout-day-selector{grid-template-columns:1fr}html[data-fit-workout="true"] body .workout-week-heading small{font-size:10px}}
-html[data-fit-workout="true"] body .reference-layout>.main-bar-card .platebox>.row{margin:0;gap:5px}
-html[data-fit-workout="true"] body .reference-layout>.main-bar-card #plateLive{margin-top:3px!important}
-html[data-fit-workout="true"] body .reference-layout>.main-bar-card .platebox>small{margin-top:3px;font-size:9px;line-height:1.2}
-html[data-fit-workout="true"] body .reference-layout>.main-bar-card .full-bar-load{margin-top:0}
 html body .series4-equipment-only{grid-template-columns:minmax(0,1fr)!important}
-html[data-fit-workout="true"] body .series4-equipment-only img{max-height:70px}
 html body .series4-viewer{width:min(97vw,1000px);max-width:97vw;max-height:88dvh;overflow:auto;padding:12px;background:var(--ui-surface,#151321);color:var(--ui-ink,#fff);border:1px solid var(--ui-line,#b77be0);border-radius:18px}
 html body .series4-viewer::backdrop{background:#080610dd;backdrop-filter:blur(5px)}
 html body .series4-viewer h2{font-size:clamp(17px,4.5vw,24px);margin:0}
@@ -2589,72 +2490,23 @@ exercisePhoto=function(id){
 };
 
 
-/* Fit the current exercise against the actual dock position, not a fixed phone model.
-   Never disable scrolling if essential controls still cannot fit. */
-let fitCoachOpen=false,fitFrame=0;
-function fitMeasure(){
- const root=document.documentElement,focus=app.querySelector('.panel.focus.reference-layout'),dock=app.querySelector('nav.ui-dock');
- if(root.dataset.fitWorkout!=='true'||!focus||!dock)return;
- const coaching=focus.querySelector('.athlete-coaching'),dialog=app.querySelector('.fit-coach-dialog'),button=focus.querySelector('.fit-coaching-button');
- if(!dialog||!button)return;
- // Restore coaching before measuring, unless the dialog is actively open.
- if(fitCoachOpen&&dialog.open)return;
- if(coaching===null&&dialog.querySelector('.athlete-coaching')){
-  const guide=focus.querySelector('.athlete-workout-guide');if(guide)guide.prepend(dialog.querySelector('.athlete-coaching'))
- }
- root.dataset.fitStage='normal';
- const dockTop=dock.getBoundingClientRect().top;
- root.style.setProperty('--fit-dock-clearance',Math.ceil(Math.max(0,window.innerHeight-dockTop)+12)+'px');
- const limit=dockTop-5;
- const grid=focus.querySelector('.four-photo-guide'),rows=grid?Math.ceil(grid.querySelectorAll('figure').length/2):0;
- const width=grid?.getBoundingClientRect().width||0;
- let pose=Math.round(Math.min(100,Math.max(58,width*.25)));
- root.style.setProperty('--fit-pose-height',pose+'px');
- let excess=focus.getBoundingClientRect().bottom+window.scrollY-limit;
- if(excess>0&&rows){pose=Math.max(52,Math.floor(pose-excess/rows));root.style.setProperty('--fit-pose-height',pose+'px')}
- excess=focus.getBoundingClientRect().bottom+window.scrollY-limit;
- if(excess>0){
-  root.dataset.fitStage='tight';
-  const card=focus.querySelector('.athlete-coaching');
-  if(card)dialog.insertBefore(card,dialog.querySelector('.visual-extra-details')||null);
-  button.textContent=focus.querySelector('.main-bar-card')?'Technique & coaching →':'Muscles worked · Equipment · Technique →';
-  if(rows){pose=Math.max(50,Math.min(84,Math.floor(pose+(limit-focus.getBoundingClientRect().bottom-window.scrollY)/rows)));root.style.setProperty('--fit-pose-height',pose+'px')}
- }else button.textContent='Technique & coaching →';
- // Keep the bottom reachable even for large accessibility fonts / very short screens.
- // On very short displays use a single row of photos, leaving logging controls intact.
- if(focus.getBoundingClientRect().bottom+window.scrollY>limit+1&&rows>1){
-  root.dataset.fitStage='minimal';root.style.setProperty('--fit-pose-height','58px');
- }
- // Preserve the full-width poster; allow safe scrolling if the screen is too short.
- root.dataset.fitOverflow=String(focus.getBoundingClientRect().bottom+window.scrollY>limit+1);
-}
-function fitSchedule(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitMeasure)}
-const fitPreviousRender=render;
+/* Keep the existing mobile coaching menu without shrinking the workout page. */
+const scrollWorkoutRender=render;
 render=function(){
- const root=document.documentElement;root.dataset.fitWorkout='false';root.dataset.fitStage='normal';root.dataset.fitOverflow='true';
- fitPreviousRender();
+ scrollWorkoutRender();
  const focus=app.querySelector('.panel.focus.reference-layout');
- const compact=tab==='workouts'&&!!focus&&window.innerWidth<=600&&window.innerHeight>window.innerWidth&&!baselinePage&&!formSelected&&!checkinOpen&&!programOpen;
- root.dataset.fitWorkout=String(compact);
- if(!compact){fitCoachOpen=false;return}
- const dialog=document.createElement('dialog');dialog.className='fit-coach-dialog';dialog.setAttribute('aria-label','Workout technique and equipment');
- dialog.innerHTML='<div class="row between"><h2 style="margin:0">Exercise guide</h2><button type="button" class="fit-close">Done</button></div>';
+ if(tab!=='workouts'||!focus||window.innerWidth>600||baselinePage||formSelected||checkinOpen||programOpen)return;
+ const dialog=document.createElement('dialog');dialog.className='scroll-coach-dialog';dialog.setAttribute('aria-label','Workout technique and coaching');
+ dialog.innerHTML='<div class="row between"><h2 style="margin:0">Exercise guide</h2><button type="button" class="scroll-coach-close">Done</button></div>';
  const details=focus.querySelector('.visual-extra-details');if(details){details.open=true;dialog.append(details)}
  const remaining=focus.querySelector('.entry-details');if(remaining){remaining.open=true;dialog.append(remaining)}
- // Move any leftover helper paragraphs into the guide rather than losing instructions.
- for(const n of [...focus.children])if(n.matches('p,small,details')&&!n.classList.contains('fit-coaching-button'))dialog.append(n);
- const button=document.createElement('button');button.type='button';button.className='fit-coaching-button';button.textContent='Technique & coaching →';focus.append(button);
+ for(const n of [...focus.children])if(n.matches('p,small,details'))dialog.append(n);
+ const coaching=focus.querySelector('.athlete-coaching');if(coaching)dialog.append(coaching);
+ const button=document.createElement('button');button.type='button';button.className='scroll-coaching-button';button.textContent='Technique & coaching →';focus.append(button);
  app.append(dialog);
- button.addEventListener('click',ev=>{ev.stopPropagation();fitCoachOpen=true;dialog.showModal()});
- dialog.querySelector('.fit-close').addEventListener('click',ev=>{ev.stopPropagation();fitCoachOpen=false;dialog.close();fitSchedule()});
- dialog.addEventListener('cancel',()=>{fitCoachOpen=false;fitSchedule()});
- dialog.addEventListener('close',()=>{if(dialog.isConnected){fitCoachOpen=false;fitSchedule()}});
- fitMeasure();if(fitCoachOpen&&!dialog.open){dialog.showModal()}fitSchedule();
+ button.addEventListener('click',ev=>{ev.stopPropagation();dialog.showModal()});
+ dialog.querySelector('.scroll-coach-close').addEventListener('click',ev=>{ev.stopPropagation();dialog.close()});
 };
-window.addEventListener('resize',fitSchedule,{passive:true});
-window.visualViewport?.addEventListener('resize',fitSchedule,{passive:true});
-document.fonts?.ready.then(fitSchedule);
-
 
 /* Series 4: complete exercise-specific guide posters. Local pack imports are
    independent of workout/account data; the published manifest takes precedence. */
