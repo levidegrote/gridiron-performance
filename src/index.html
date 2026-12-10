@@ -272,6 +272,43 @@ body .phone-form-instructions li:before{content:counter(formstep);display:grid;p
 body .phone-form-tip{font-size:12px;color:var(--ui-muted);border-top:1px solid var(--ui-line);margin:12px 0 0;padding-top:10px}
 body .inline-weighted-example img{border:1px solid #b4d95055;max-height:none}
 @media(max-width:400px){body .phone-form-instructions{padding:9px 10px}body .phone-form-instructions li{font-size:13px}body .phone-photo-frame{border-radius:13px}}
+
+/* Mobile athlete-first workout screen */
+body .panel.focus{min-width:0;overflow:visible;border-radius:26px;padding:clamp(14px,3.9vw,24px);border:1px solid var(--ui-line);box-shadow:inset 0 1px 0 #ffffff12,0 12px 38px #0002}
+body .panel.focus>h1{font-size:clamp(28px,7.5vw,44px);line-height:1.07;letter-spacing:-.045em;margin:10px 0 16px;overflow-wrap:anywhere}
+body .panel.focus .phone-form-card{margin:0 0 18px}
+body .phone-photo-frame{border:1px solid #c9fc4e9c;border-radius:20px;box-shadow:0 0 20px #b8fa2512;overflow:hidden}
+body .athlete-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;background:#101713;position:relative}
+body .athlete-shot{min-width:0;position:relative;display:flex;flex-direction:column;justify-content:flex-end;margin:0;background:linear-gradient(145deg,#26342b,#0d1510);overflow:hidden}
+body .athlete-shot img{width:100%;aspect-ratio:4/3;height:auto;max-height:none;object-fit:contain;border:0;border-radius:0;background:#141e17}
+body .athlete-shot figcaption{padding:9px 6px;margin:0;background:#121c15;color:#f6fbf3;font-size:10px;font-weight:800;letter-spacing:.025em;text-align:center;text-transform:uppercase;line-height:1.3}
+body .athlete-shot figcaption b{display:inline-grid;place-items:center;border-radius:50%;width:19px;height:19px;margin-right:4px;background:#d4ff43;color:#132000}
+body .athlete-shot.mirror img{transform:scaleX(-1)}
+body .athlete-pair:after{content:'›';position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);color:#d4ff43;background:#142016dc;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:29px;font-weight:900;line-height:1;pointer-events:none}
+body .athlete-coaching{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:9px;margin:12px 0}
+body .athlete-coaching>section{min-width:0;border:1px solid var(--ui-line);border-radius:17px;padding:12px;background:var(--ui-surface);box-shadow:inset 0 1px 0 #ffffff0b}
+body .athlete-coaching h3{font-size:clamp(13px,3.6vw,17px);line-height:1.15;margin:0 0 10px}
+body .athlete-muscles{display:grid;gap:7px}
+body .athlete-muscle{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.35;color:var(--ui-ink);overflow-wrap:anywhere}
+body .athlete-muscle:before{content:'';flex:0 0 9px;width:9px;height:9px;margin-top:3px;border-radius:3px;background:#c8fa58;box-shadow:0 0 7px #b8fa2544}
+body .athlete-tips{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+body .athlete-tips li{font-size:12px;line-height:1.4;display:grid;grid-template-columns:13px minmax(0,1fr);gap:5px;color:var(--ui-ink)}
+body .athlete-tips li:before{content:'✓';color:#b6dd38;font-weight:900}
+body .athlete-credit{font-size:10px;line-height:1.4;color:var(--ui-muted);margin:5px 0 0}
+body .athlete-credit a{color:inherit}
+body .athlete-unavailable{padding:12px;border:1px solid var(--ui-line);border-radius:15px;color:var(--ui-muted);font-size:12px}
+body .panel.focus .row:has(#liveSetHeading){gap:10px;align-items:center;flex-wrap:wrap}
+body .panel.focus #liveSetHeading{font-size:clamp(15px,4vw,19px)}
+body .panel.focus #visualFormGuide{min-height:44px;padding:10px 14px;white-space:nowrap}
+body .panel.focus .row:has(>.biginput){gap:10px;min-width:0}
+body .panel.focus .biginput{min-width:0;text-align:center;font-size:clamp(28px,8vw,40px);font-weight:850}
+body .panel.focus .step{min-width:48px;min-height:48px;border-radius:15px;font-size:24px}
+body .panel.focus .donebtn{min-height:58px;border-radius:20px;font-size:19px;font-weight:850;background:linear-gradient(125deg,#e3ff72,#c1f82b);color:#142000;box-shadow:0 6px 22px #a9ee202b;margin-top:18px}
+body .panel.focus .phone-form-instructions{border-radius:17px;padding:12px}
+body .panel.focus .phone-form-instructions summary{min-height:36px;font-size:16px}
+@media(max-width:600px){body #app:has(.panel.focus){padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}body .panel.focus{margin-top:14px}body .athlete-coaching>section{padding:10px}body .panel.focus .step{flex:0 0 48px}body .panel.focus .phone-photo-cell{aspect-ratio:9/4}}
+@media(max-width:340px){body .athlete-coaching{grid-template-columns:1fr}body .athlete-shot figcaption{font-size:9px}}
+
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -1778,6 +1815,34 @@ formImagePage=function(){
  const art=currentExerciseArtwork(id,true);
  const original=html.match(/<a href="\.\/forms\/[^"]+" target="_blank" rel="noopener"><img class="form-illustration"[\s\S]*?<\/a><p class="section-note">[\s\S]*?<\/p>/);
  return original?html.replace(original[0],art+(photoLiftCells[id]?'<details class="phone-original-form"><summary>Original technique diagram</summary>'+original[0]+'</details>':'')):html.replace('</h1>','</h1>'+art)
+};
+
+
+/* Athlete-first phone workout. Exercise photos are matched by movement,
+   not substituted with visually similar but different drills. */
+const athletePhotoSource="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
+const athletePhotoIds={"incline":"Incline_Dumbbell_Press","face":"Face_Pull","shrug":"Dumbbell_Shrug","curl":"Dumbbell_Bicep_Curl","pallof":"Pallof_Press","jump":"Front_Box_Jump","broad":"Standing_Long_Jump","deadbug":"Dead_Bug","neck":"Isometric_Neck_Exercise_-_Front_And_Back","deadlift":"Barbell_Deadlift","pausebench":"Bench_Press_-_Powerlifting","ohp":"Dumbbell_Shoulder_Press","dbrow":"One-Arm_Dumbbell_Row","dbbench":"Dumbbell_Bench_Press","goblet":"Goblet_Squat","triceps":"Triceps_Pushdown","bwSquat":"Bodyweight_Squat","pushup":"Pushups","bridge":"Butt_Lift_Bridge","plank":"Plank"};
+const athleteHipIllustration="data:image/webp;base64,UklGRrwIAABXRUJQVlA4ILAIAABwRgCdASoiAcwAPxGGu1asKTOpI1Pa2nAiCWduMULJrijjYxy8pDLMhDgSgHTjnKCcK/OF+zhu4+MJCqjuYn7e5To7w2CxanyUp8o/Qnsl4p1Dw6m2FD3HdoSYGjCEOYVrcBwAOtuEETOa5aWpzikDM5eZxy1VuNf/hQsoWIoAaXdtMDrPtWqdaew1u8dRp863u4btbSTKYko55N4SH3RBAN/9HJRdLkixhW2M1VBsTSovxfiypU5RHwm1cLlVr+hH4XWWAE0yvMBCFlCJJ9NZCIKS00oCXjgF96Fbl4l5xKIk59+QlpjhuOnYlFdpn8MtE1LaMpmn787vopLW+ZM2ijgvpD2N7rqw3yYea22g+gbU2ZnaaslxjXjkN4b5keD3lYRJizCPwmYroqiv0FDJud891j+cC+PllOU/WlLQSrUu7jr1qBGRR1MtdpAmj18T8P61CUjzLYZUDpp8LBGwcHVIVmKX+qYc/81STSOfNWx/iSMZEEGAsiK8UrpGNd4D5artUGxYrNJexEVJ3LYjG0HEVcBY5HtPUSXGtWtTEqv8jmukRziqSv4ikZqxlGVjyWc/0MwDQhjU0cO2sq5FX1jYej2qxxf97qy+Uv3ICtIk1Dew7oIO/psbdAGq+K1wgY2MBJxsRIeDw7UVjXP+9zHOInZabDLvdzOe3H+hPdMvOStjoPreCPll6lHmZDP686yPZN2dtHxl0DXleMXH36v7YqKP0IqRjjlkuHmBJj1joKW909dvl4zQ8AD+8Afb4u1IKiRXwoMINHXUEAQdsC2BH+nvNsDNDEbWwZvh0v6n3z/Sm5qkeGA6byTWpKah8noPODbzizXTk4/ceEWJ78GJELlBh7kmyMP+Og0xR05u32ofUgRZpqItnJn9Ttfi+r8t1eDfDz0/be1cBYS2y7xKn9LH4FdczX5JDp88Bmdy8915m0Haw/V27nhnF9j3ydfvCc90qe91ZifuV/uzUyVmm9UGQL2oMDZyH+fgN/dJOaQNMUt466mjh6MymBI7UEfoVZqmby/MpWBQr7EFp+KkaBDd0nmJu4qrRHILetsiZlxRMVPkSGhDA/y3GjsSegAuSOjLdxt3SNqpGXj+kDjJrddFUW7e30zVJAJIzykdm0vtlMB8r3JeGeItudBh6lom/gFXfd+kYwtn1nsD6VJvhnOjn8mUXecOzMfcQqyomRhwTEYg2Et+CqWWS45eVUn4GUaaVAd+yogqy4VZB+0JU9/HP9lgZCSc94HZa3PSJw1mddpThlMKs4jW0YhV3LBvEeSfJlhLP3sVC1TnDiL3kzuOwC0YUjKnKQhJthbDABDDSolAIvQX/EkRAFSRnEdqkbjSuLPeO0CQaethQhfIndiuUoiu/0T6H2Qy6B5Lf12Zzox94xHxs9RclnYgTKNavCKHGRWdaqUx0ncvqKDMu/olRbEKePu1rpL0AvoPNqUNQKb2cclk7fuDubMR97OTom/BvCg58joT8vzLDcLi3IHWWaFLhjbf/fz5Pgv13W9T9yMMDbRkJPzbTa5u5zW+2vQ93jRboZwk8/uI74Oj95mJCbwZl8YoL8ykwkH/FBoyvJV5No1y3XDkNnxMvGB49ql2NMvOEUzWXxL5NxA9N/m8f8Tyc6UO3nyWM8PJP3x7fmGvdboCYtIQjmAmQpG216lSPsEt1TFQOUINllaUu4tH9A8Cl0oNj62wCufTX2Z8L6L67nLrJIpkRY/xtpU2rrB0QYpjwmHLH79N4oHxSOyvBfxW8S2AlUpUHtVEC0E5nC19NYpjAoOibpGXK1vzzgGX6rynvbIqe+CITjVAThYfqlXJuAWqz5+ezvEwhid7jzyCmsDoyaqBd8iPB/FOuSgfy4lWoAit4ipiPXbTCyEmXwQqUtkkKXf5NVqGJsWoApvjJ3uNMmCCKerbpd3/y9UvbCsJcSqzS8BmcLNpv28ORnrvwA7Awc1+tpOK2qYzHVW3k7N7pfch2PyBuZNoIiC9dqXrjkucyj1CHKS+Ji+NRQRr28R34F3H212U70gT2v3eh6+vmf1dJX0mJ5P+z/rSGVyJlkWyETQwTJAwj/dDNj/UbLu1SoHmoT3gfA+GS6UCg6cbHvdaDBJGN4WPQAfcUtJs//nSbvrqWac6RFrFAMqoTeEi0/9oajMtmardQ84hpHB+5hDCFDwDjc8p2GZIhILekbcuZNB82bgXrgGSdIvRk2PyPgldB/u1YAvtJmS0DpFlEIUlGIKOf9FhcJ7ZHRWvxviVdEJovDKJ8xRWPeZBfytfQofgUsaiAUxrBK3Sr1s5Cp6iZfmCdGYnZvQNuGiNyJmhhbf725HT9OOfyPHXfL/+jbOyGWMA+NoIoZnb7hbC8M7UYmhu1ymShPmGcveGA8zMFrfHON+M0Aq/HIEmql+Eow9F/s2NeYiZwWB/6Jx5BGI1Ung775aKqQnpqZek5gc2Mq5CyVUzErMOIpBHoQy1KQ/R65x7XEWdzbhljUiOxsLdjPzdK9NG/PRSCbV3FeJJFhZzleqWbi0jEmClusc5KpQAMexG41F5DeX+sE0blwp8f6TzkM6gSTiw2HzF4+nTraMlnO0lIB0E0mUWmdCvVOZcDVHwklZBhYJ37dqR8sPfoPzh/m1y3Unt8eWN+F/p3lGuAf5Se+QOmtBOZe7I5PxAy5TkPaP0woS9A5XrGxKXrYRN0l2CEgMV8xgh665CXmfybmRYXX/4C/py7hYpcBrCdfZIukbu4Ife0rVj8V9UQpqYCU6ib4U/GkccorsFr734nTWn6LQwcS3q3wpTTByDwrKNZifdpxFlA1bZ/wf5XaHwIEpKHZoY1DuC94oI+TNKmmSvJuFvf0lLlvHbrgDKcDTQ38D6xpgsk1LaKG1zdpDiPDd3Ew2OX37EDKweuhnC2Mpgx53lOACd/mZXqpd1F9oBanS+G4zeCFD37FtFF7aB5CetYuVjv66sdHGzgAAA";
+function athletePair(id,urls,labels,mirror=false){
+ return '<div class="phone-photo-frame athlete-pair" aria-label="'+esc(E[id][0])+' positions">'+urls.map((url,i)=>'<figure class="athlete-shot '+(mirror&&i===1?'mirror':'')+'"><img src="'+esc(url)+'" alt="'+esc(E[id][0]+' — '+labels[i])+'" decoding="async" onerror="this.closest(\'.athlete-pair\').hidden=true;this.closest(\'.phone-form-card\').querySelector(\'.athlete-image-error\').hidden=false"><figcaption><b>'+(i+1)+'</b>'+esc(labels[i])+'</figcaption></figure>').join('')+'</div>'
+}
+const legacyExercisePhoto=exercisePhoto;
+exercisePhoto=function(id){
+ if(id==='hip')return athletePair(id,[athleteHipIllustration,athleteHipIllustration],['One side','Opposite side'],true)+'<p class="athlete-credit">AI athlete illustration; opposite position mirrored. Follow the coaching steps, not the image alone.</p>';
+ if(photoLiftCells[id]||id==='sprint')return legacyExercisePhoto(id);
+ const photo=athletePhotoIds[id];
+ if(photo)return athletePair(id,[athletePhotoSource+photo+'/0.jpg',athletePhotoSource+photo+'/1.jpg'],['Position 1','Position 2'])+'<p class="athlete-credit">Exercise photography: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener noreferrer">Free Exercise DB</a>'+(id==='pausebench'?' · Bench position reference; pause gently at the chest.':'')+'</p>';
+ return '<div class="athlete-unavailable">Photo guide not yet available. Follow the exercise-specific coaching below.</div>'
+};
+currentExerciseArtwork=function(id,expanded=false){
+ if(!gymAllowed(id)||!phoneFormSteps[id])return '';
+ const [muscles,...steps]=phoneFormSteps[id];
+ const name=E[id][0],key=formMatches[id];
+ return '<section class="phone-form-card athlete-workout-guide" aria-label="'+esc(name)+' technique"><div class="inline-exercise-art">'+exercisePhoto(id)+'</div><div class="athlete-unavailable athlete-image-error" hidden>Photo could not load. Use the coaching steps below.</div><div class="athlete-coaching"><section><h3>Muscles worked</h3><div class="athlete-muscles">'+muscles.split(' · ').map(m=>'<span class="athlete-muscle">'+esc(m)+'</span>').join('')+'</div></section><section><h3>Key tips</h3><ul class="athlete-tips"><li>'+esc(E[id][4])+'</li><li>'+esc(steps[2]||'Move with control.')+'</li></ul></section></div><details class="phone-form-instructions" '+(expanded?'open':'')+'><summary><span>How to perform</span><span class="phone-step-count">'+steps.length+' steps</span></summary><ol>'+steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></details>'+(key?'<details class="phone-original-form"><summary>Original form diagram</summary><img class="form-illustration" src="./forms/'+esc(key)+'" alt="'+esc(name)+' reference diagram" loading="lazy" decoding="async"></details>':'')+'</section>'
+};
+const athleteWorkoutScreen=workouts;
+workouts=function(){
+ return athleteWorkoutScreen().replace('>Set done →</button>','>Log this set →</button>')
 };
 
 jumpToday();applyLandingTab();
