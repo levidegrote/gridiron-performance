@@ -756,7 +756,7 @@ app.addEventListener('click',ev=>{let b=ev.target.closest('button');if(b&&(b.dat
 
 
 home=function(){if(!S.profile||editing)return form();let ds=dates(0),idx=(new Date().getDay()+6)%7,info=idx<5?S.schedule[idx]:{name:'Weekend recovery',ex:[]},wr=S.history.filter(x=>ds.includes(x.date)),td=S.history.filter(x=>x.date===today()),done=!!S.plans[today()]?.finished,rest=!info.ex.length,allDates=new Set(S.history.map(x=>x.date)),vol=wr.reduce((n,x)=>n+x.w*x.reps,0);let week=[...ds];for(let i=1;i<=2;i++){let d=parse(ds[4]);d.setDate(d.getDate()+i);week.push(dateStr(d))}return '<div class="page-kicker">'+parse(today()).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})+'</div><h1>Own the day.</h1><div class="elite-hero"><div class="eyebrow">'+(done?'TRAINING COMPLETE':rest?'RECOVERY':'TODAY / TRAINING')+'</div><h2>'+esc(info.name)+'</h2><p>'+(rest?'Recover. Reset. Come back ready.':info.ex.length+' exercises · '+td.length+' sets logged')+'</p><button data-tab="workouts" class="full"><span>'+(done?'Review session':rest?'View recovery day':'Start training')+'</span><span>↗</span></button></div><div class="elite-section"><h2>This week</h2><button class="textlink" data-tab="schedule">SCHEDULE ↗</button></div><div class="elite-week">'+week.map((d,i)=>'<div class="elite-day '+(d===today()?'today ':'')+(allDates.has(d)?'logged ':'')+(calendarTraining(d)?'train':'')+'"><small>'+['M','T','W','T','F','S','S'][i]+'</small><b>'+parse(d).getDate()+'</b><i></i><small class="week-day-type">'+(calendarTraining(d)?'Workout':'Rest')+'</small></div>').join('')+'</div><div class="elite-section"><h2>Training output</h2><button data-tab="progress" class="textlink">HISTORY ↗</button></div><div class="elite-metrics"><div><div class="stat">'+wr.length+'</div><div class="statlabel">SETS</div></div><div><div class="stat">'+new Set(wr.map(x=>x.date)).size+'</div><div class="statlabel">DAYS</div></div><div><div class="stat">'+(vol>=1000?(vol/1000).toFixed(1)+'k':Math.round(vol))+'</div><div class="statlabel">LB VOLUME</div></div></div><div class="elite-profile"><div><div class="elite-title">ATHLETE / '+S.profile.positions.join(' · ')+'</div><p>'+S.profile.weight+' lb · '+S.profile.feet+'′'+S.profile.inches+'″ · Age '+S.profile.age+'</p></div><button class="textlink" data-tab="profile">SETTINGS ↗</button></div>'};
-schedule=function(){let base=defaults();return '<div class="page-kicker">WEEKLY PROGRAM</div><h1>Schedule.</h1><p>Training is programmed for your positions. Change rest days only.</p><div class="elite-schedule">'+base.map((v,i)=>{let rest=S.restDays.includes(i);return '<div class="elite-schedule-row '+(rest?'rest':'')+'"><div class="datebox">'+weekdays[i].slice(0,3).toUpperCase()+'</div><div class="grow"><h3>'+(rest?'Rest day':esc(v.name))+'</h3><p>'+(rest?'Recovery':v.ex.length+' exercises')+'</p></div><button data-breakday="'+i+'" class="'+(rest?'primary':'')+'">'+(rest?'Restore':'Rest')+'</button></div>'}).join('')+'<div class="elite-schedule-row rest"><div class="datebox">SAT</div><div class="grow"><h3>Recovery</h3><p>Fixed rest day</p></div></div><div class="elite-schedule-row rest"><div class="datebox">SUN</div><div class="grow"><h3>Recovery</h3><p>Fixed rest day</p></div></div></div>'};
+schedule=function(){let base=defaults();return '<div class="page-kicker">WEEKLY PROGRAM</div><h1>Schedule.</h1><p>Training is programmed for your positions. Change rest days here or turn speed &amp; agility drills on or off in Settings.</p><div class="elite-schedule">'+base.map((v,i)=>{let rest=S.restDays.includes(i);return '<div class="elite-schedule-row '+(rest?'rest':'')+'"><div class="datebox">'+weekdays[i].slice(0,3).toUpperCase()+'</div><div class="grow"><h3>'+(rest?'Rest day':esc(v.name))+'</h3><p>'+(rest?'Recovery':v.ex.length+' exercises')+'</p></div><button data-breakday="'+i+'" class="'+(rest?'primary':'')+'">'+(rest?'Restore':'Rest')+'</button></div>'}).join('')+'<div class="elite-schedule-row rest"><div class="datebox">SAT</div><div class="grow"><h3>Recovery</h3><p>Fixed rest day</p></div></div><div class="elite-schedule-row rest"><div class="datebox">SUN</div><div class="grow"><h3>Recovery</h3><p>Fixed rest day</p></div></div></div>'};
 const eliteWorkout=workouts;
 workouts=function(){let html=eliteWorkout();if(baselinePage||day>4)return html;let p=plan(),a=activeSet(p);if(!a)return html;let at=html.indexOf('<div class="panel focus">');if(at<0)return html;let top='<div id="timer" class="restbanner"></div>';return top+html.slice(at).replace('<label>Target reps (editable)</label>','<label>Target reps</label>')};
 profile=function(){if(baselinePage)return baselineScreen();return '<div class="page-kicker">ATHLETE CONTROL</div><h1>Settings.</h1><div class="elite-settings-row"><div class="elite-title">ATHLETE</div><h2>'+S.profile.positions.join(' / ')+'</h2><p>'+S.profile.weight+' lb · '+S.profile.feet+'′'+S.profile.inches+'″ · '+S.profile.age+' years</p><button id="edit" class="full">Edit profile</button></div><div class="elite-settings-row"><h3>Personal records</h3><p>Known one-rep maxes. Used when no previous lifting history is available.</p><button id="openBaselines" class="primary full">Enter or edit PRs →</button></div><details class="elite-settings-row"><summary>Previous lifts</summary><div class="panel"><form id="old"><label>Exercise</label><select id="oldex">'+opts()+'</select><label>Date</label><input type="date" id="olddate" value="'+today()+'" max="'+today()+'" required><div class="row"><div class="grow"><label>Set number</label><input id="oldset" type="number" min="1" max="100" value="1" required></div><div class="grow"><label>Weight (lb)</label><input id="oldweight" type="number" min="0" step=".5" required></div></div><div class="row"><div class="grow"><label>Target reps</label><input id="oldtarget" type="number" min="1" max="100" value="5" required></div><div class="grow"><label>Actual reps</label><input id="oldreps" type="number" min="0" max="100" value="5" required></div></div><label>RPE</label><select id="oldrpe"><option value="">Unknown</option>'+Array.from({length:10},(_,i)=>'<option>'+(i+1)+'</option>').join('')+'</select><button class="primary full" type="submit">Save previous set</button></form></div></details><details class="elite-settings-row"><summary>Backup & restore</summary><div class="panel"><button id="export" class="full">Export data (JSON)</button><label>Restore backup</label><input id="import" type="file" accept=".json,application/json"><p>Data is stored on this device. Back it up before clearing browser data.</p></div></details>'};
@@ -859,7 +859,7 @@ const originalStarter=starter;starter=id=>{
  if(extensionExercises[id])return Math.min(S.profile.age<18?2.5:5,roundDown(S.profile.weight*.025,id));
  return originalStarter(id)
 };
-function freshProgram(){return {profile:null,schedule:[],history:[],plans:{},restDays:[],prs:{},linkModes:{},autoProgress:{},recovery:{wake:'06:30',training:'16:00',showSleep:true,showFood:true},readiness:{},preferences:{checkin:true},config:{goal:'strength',experience:'beginner',equipment:'gym',days:3,start:today()}}}
+function freshProgram(){return {profile:null,schedule:[],history:[],plans:{},restDays:[],prs:{},linkModes:{},autoProgress:{},recovery:{wake:'06:30',training:'16:00',showSleep:true,showFood:true},readiness:{},preferences:{checkin:true,agility:true},config:{goal:'strength',experience:'beginner',equipment:'gym',days:3,start:today()}}}
 function keyFor(m){return m==='football'?legacyKey:'gridiron-'+m+'-v2'}
 function loadMode(m){try{const v=JSON.parse(localStorage.getItem(keyFor(m)));if(v&&typeof v==='object'&&Array.isArray(v.history)&&v.plans)return v}catch(e){storage=false}return freshProgram()}
 function normalizeMode(){const d=freshProgram();for(const k of Object.keys(d))if(S[k]==null)S[k]=d[k];S.config={...d.config,...S.config};if(!goalLabels[S.config.goal])S.config.goal='strength';if(!experienceLabels[S.config.experience])S.config.experience='beginner';if(!equipmentLabels[S.config.equipment])S.config.equipment='gym';S.config.days=[2,3,4,5].includes(+S.config.days)?+S.config.days:3;if(!/^\d{4}-\d{2}-\d{2}$/.test(S.config.start||''))S.config.start=today();if(S.profile&&!Array.isArray(S.profile.positions))S.profile.positions=[]}
@@ -1264,6 +1264,7 @@ function skipExercise(p,i){
 }
 function restoreExercise(p,i){
  const e=p.ex[i];if(!e?.skipped)throw Error('This exercise is not skipped.');
+ if(!agilityEnabled()&&isAgilityDrill(e.id))throw Error('Enable Speed & agility in Settings first.');
  if(p.finished&&p.ex.some(v=>v.sets.some(z=>z.done)))throw Error('This session has already been saved.');
  p.finished=false;delete e.skipped;delete e.skippedAt;focusChoice=[i,e.sets.findIndex(z=>!z.done)];restEnd=0;save();return e
 }
@@ -1271,7 +1272,7 @@ function skippedSettingsPanel(){
  if(!account||!S.profile||baselinePage||checkinOpen||formSelected||formLibraryOpen||day>4)return '';
  const p=plan(),count=skippedCount(p);if(!count||readinessFor(current())?.sore==='pain')return '';
  const canUndo=!p.finished||!p.ex.some(e=>e.sets.some(z=>z.done));
- return '<div class="program-banner"><div class="eyebrow">SKIPPED · '+count+' UNLOGGED SET'+(count===1?'':'S')+'</div>'+p.ex.map((e,i)=>e.skipped?'<div class="row between" style="padding:8px 0"><span>'+esc(E[e.id][0])+'<small style="display:block">'+e.sets.filter(z=>!z.done).length+' skipped</small></span>'+(canUndo?'<button type="button" data-unskipex="'+i+'">Resume</button>':'')+'</div>':'').join('')+'<small>Only completed sets count toward your training history.</small></div>'
+ return '<div class="program-banner"><div class="eyebrow">SKIPPED · '+count+' UNLOGGED SET'+(count===1?'':'S')+'</div>'+p.ex.map((e,i)=>e.skipped?'<div class="row between" style="padding:8px 0"><span>'+esc(E[e.id][0])+'<small style="display:block">'+e.sets.filter(z=>!z.done).length+' skipped</small></span>'+(e.agilityDisabled?'<small>Disabled in Settings</small>':canUndo&&(agilityEnabled()||!isAgilityDrill(e.id))?'<button type="button" data-unskipex="'+i+'">Resume</button>':'')+'</div>':'').join('')+'<small>Only completed sets count toward your training history.</small></div>'
 };
 const skipProgressView=progress;
 progress=function(){
@@ -1872,10 +1873,39 @@ function expandFootballWeek(base){
   return {...d,ex:[...power,...other]};
  });
 }
+function agilityEnabled(){return mode!=='football'||S.preferences?.agility!==false}
+function isAgilityDrill(id){return E[id]?.[6]==='speed'}
+function withoutAgility(base){
+ return base.map((d,i)=>{
+  if(!d.ex.some(isAgilityDrill))return d;
+  const ex=d.ex.filter(id=>!isAgilityDrill(id));
+  if(i===2){
+   for(const id of ['sidePlank','birdDog','ankleMobility'])if(ex.length<6&&!ex.includes(id))ex.push(id);
+   return {...d,name:ex.some(id=>E[id][6]==='power')?'Power & core':'Core & mobility',ex};
+  }
+  return {...d,ex};
+ });
+}
 defaults=function(){
  const base=preGymDefaults().map(d=>({...d,ex:gymExerciseIds(d.ex)}));
- return mode==='football'?expandFootballWeek(base):base;
+ if(mode!=='football')return base;
+ const expanded=expandFootballWeek(base);
+ return agilityEnabled()?expanded:withoutAgility(expanded);
 };
+/* Preserve all logged sets and manual skips when changing an active session. */
+function applyAgilityPreference(p,enabled){
+ if(!p||p.finished)return false;
+ let changed=false;
+ for(const e of p.ex){
+  if(!isAgilityDrill(e.id))continue;
+  if(!enabled&&!e.skipped&&e.sets.some(z=>!z.done)){
+   e.skipped=true;e.agilityDisabled=true;e.skippedAt=Date.now();changed=true;
+  }else if(enabled&&e.agilityDisabled){
+   delete e.agilityDisabled;delete e.skipped;delete e.skippedAt;changed=true;
+  }
+ }
+ return changed;
+}
 for(const config of Object.values(muscleExercises))for(const k of Object.keys(config))config[k]=gymExerciseIds(config[k]);
 const preGymPlan=plan;
 plan=function(){
@@ -1894,6 +1924,12 @@ plan=function(){
  }
  if(changed){p.ex=next;focusChoice=null;save()}
  p.gymInventoryVersion=1;return p
+};
+const agilityPlan=plan;
+plan=function(){
+ const p=agilityPlan();
+ if(mode==='football'&&applyAgilityPreference(p,agilityEnabled())){focusChoice=null;save()}
+ return p;
 };
 opts=function(selected){
  return Object.keys(E).filter(gymAllowed).map(id=>'<option value="'+id+'" '+(id===selected?'selected':'')+'>'+esc(E[id][0])+'</option>').join('')
@@ -2720,6 +2756,29 @@ for(const [group,ids] of Object.entries({shoulders:['lateralRaise'],biceps:['ham
 for(const [group,ids] of Object.entries({core:['sidePlank'],quads:['lateralLunge'],glutes:['singleLegBridge'],calves:['ankleMobility']})){
  for(const id of ids)if(!muscleExercises.bodyweight[group].includes(id))muscleExercises.bodyweight[group].push(id);
 }
+/* Football-only training preference, stored with the local account's program. */
+const agilitySettingsProfile=profile;
+profile=function(){
+ const html=agilitySettingsProfile();
+ if(mode!=='football'||!account||!S.profile||editing||programOpen||baselinePage||formSelected||formLibraryOpen||recoveryOpen||checkinOpen)return html;
+ const on=agilityEnabled();
+ const panel='<div class="elite-settings-row"><div class="row between"><div class="grow"><div class="eyebrow">TRAINING PREFERENCES</div><h3>Speed &amp; agility</h3><p>Include sprints, shuttles and lateral footwork.</p></div><button type="button" id="toggleAgility" role="switch" aria-label="Speed and agility drills" aria-checked="'+on+'" class="'+(on?'primary':'')+'">'+(on?'ON':'OFF')+'</button></div><small>'+(on?'Speed drills are included in your football schedule.':'Speed drills are disabled. Strength, jumps, medicine-ball power and mobility remain.')+' Changes apply to upcoming sessions and unlogged speed drills; saved sets are kept.</small></div>';
+ const heading='<h1>Settings.</h1>';
+ return html.includes(heading)?html.replace(heading,heading+panel):panel+html;
+};
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('#toggleAgility');
+ if(!b||!account||!S.profile||mode!=='football')return;
+ ev.preventDefault();ev.stopImmediatePropagation();
+ const enabled=!agilityEnabled();
+ S.preferences=S.preferences||{};S.preferences.agility=enabled;
+ syncSchedule();
+ for(const [date,p] of Object.entries(S.plans||{})){
+  if(date>=today()||(day<5&&date===current()))applyAgilityPreference(p,enabled);
+ }
+ focusChoice=null;pending=null;score=null;restEnd=0;
+ save();render();
+},true);
 jumpToday();applyLandingTab();
 render();setInterval(tick,500);
 </script></body></html>
