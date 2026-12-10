@@ -1,6 +1,6 @@
 # Gridiron exercise image production checklist
 
-Updated 2026-12-10. Series 3: full restart using the user's latest Bench Press image as the exact visual template. 35 enabled exercises. Selected means a standalone matching guide was generated and visually checked in this series; not uploaded to the app or professionally form-reviewed.
+Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved black/purple Bench Press template. 35 exercises, in the user's specified order. Selected means a matching standalone guide generated and visually checked in this series, not yet installed or professionally reviewed.
 
 ## Workflow
 - Exactly one exercise generation per user turn. Stop after the result, record the status, say done if successful, and wait for the user to say OK before the next exercise. Follow the table order exactly.
@@ -9,12 +9,12 @@ Updated 2026-12-10. Series 3: full restart using the user's latest Bench Press i
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Romanian deadlift** (`rdl`).
+Next missing: **Back squat** (`squat`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
-| squat | Back squat | selected |
-| bench | Bench press | selected |
+| squat | Back squat | missing |
+| bench | Bench press | missing |
 | rdl | Romanian deadlift | missing |
 | row | Chest-supported row | missing |
 | split | Bulgarian split squat | missing |
@@ -56,6 +56,4 @@ Next missing: **Romanian deadlift** (`rdl`).
 - Trap-bar deadlift, landmine press, leg curl and lat pulldown are excluded by the current gym equipment filter.
 - Native 2560×1440 resolution and app integration are tracked separately.
 
-- Series 3 selected: Back squat, generation af86c23c-566a-4732-96cd-d791d1d2e604; one exercise, four panels, visually checked. Not yet integrated.
 
-- Series 3 selected: Bench press, generation 14fd6f47-58ed-4d6f-900d-49ce5de8521a; standalone four-panel guide. Not yet integrated.
