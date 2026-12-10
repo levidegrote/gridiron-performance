@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Incline dumbbell press** (`incline`).
+Next missing: **Dumbbell shrug** (`shrug`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -22,7 +22,7 @@ Next missing: **Incline dumbbell press** (`incline`).
 | deadlift | Conventional deadlift | selected |
 | dbbench | Dumbbell bench press | selected |
 | front | Front squat | selected |
-| incline | Incline dumbbell press | missing |
+| incline | Incline dumbbell press | selected |
 | shrug | Dumbbell shrug | missing |
 | curl | Dumbbell curl | missing |
 | calf | Single-leg calf raise | missing |
@@ -75,3 +75,5 @@ Next missing: **Incline dumbbell press** (`incline`).
 - Series 4 selected: Dumbbell bench press, generation a1de976c-30ce-4413-9b40-3e0a39fdaea0; standalone four-step guide. Not yet installed.
 
 - Series 4 selected: Front squat, generation 38ac6e52-06b4-4e94-a5ee-fed858546f18; standalone four-step guide. Not yet installed.
+
+- Series 4 selected: Incline dumbbell press, generation c0567329-00ff-4322-8f2e-e87a63238977; standalone four-step guide. Not yet installed.
