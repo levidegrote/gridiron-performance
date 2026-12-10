@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Bird dog** (`birdDog`).
+Next missing: **Prone Y raise** (`proneY`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -45,7 +45,7 @@ Next missing: **Bird dog** (`birdDog`).
 | pushup | Push-up / incline push-up | selected |
 | bridge | Glute bridge | selected |
 | reverseLunge | Bodyweight reverse lunge | selected |
-| birdDog | Bird dog | missing |
+| birdDog | Bird dog | review |
 | proneY | Prone Y raise | missing |
 | plank | Plank | missing |
 
@@ -121,3 +121,5 @@ Next missing: **Bird dog** (`birdDog`).
 - Series 4 selected: Glute bridge, generation 109241e1-28f3-4149-9500-59333780dca6; standalone four-step guide. Not yet installed.
 
 - Series 4 selected: Reverse lunge, generation a7bb548e-116d-4ee9-bc59-59e31a8ca238; standalone four-step guide. Not yet installed.
+
+- Series 4 review: Bird dog, generation 13a98d33-2962-402b-bc0e-b41f0d229a46; standalone four-step guide, but extended poses appear to retain an extra supporting hand. Correct anatomical rendering before installation. Not yet installed.
