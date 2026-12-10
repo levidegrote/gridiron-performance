@@ -8,11 +8,11 @@ Updated 2026-12-10. Series 3: full restart using the user's latest Bench Press i
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Back squat** (`squat`).
+Next missing: **Bench press** (`bench`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
-| squat | Back squat | missing |
+| squat | Back squat | selected |
 | bench | Bench press | missing |
 | rdl | Romanian deadlift | missing |
 | row | Chest-supported row | missing |
@@ -54,3 +54,5 @@ Next missing: **Back squat** (`squat`).
 - Generate the first missing ID only; visually inspect and commit the result before choosing the next missing ID. Reject wrong exercises, duplicates and combined posters. Never regenerate a selected ID unless explicitly asked.
 - Trap-bar deadlift, landmine press, leg curl and lat pulldown are excluded by the current gym equipment filter.
 - Native 2560×1440 resolution and app integration are tracked separately.
+
+- Series 3 selected: Back squat, generation af86c23c-566a-4732-96cd-d791d1d2e604; one exercise, four panels, visually checked. Not yet integrated.
