@@ -1,6 +1,6 @@
 # Gridiron exercise image production checklist
 
-Updated 2026-12-10. Series 2: restarted at user's request, using the approved chest-supported dumbbell row reference. Scope: 35 enabled exercises. Selected means a matching draft has been generated or explicitly approved in chat, not uploaded or professionally form-reviewed. Older series is retained in Git history.
+Updated 2026-12-10. Series 3: full restart using the user's latest Bench Press image as the exact visual template. 35 enabled exercises. Selected means a standalone matching guide was generated and visually checked in this series; not uploaded to the app or professionally form-reviewed.
 
 ## Workflow
 1. Read this list before each generation. Select the first `missing` ID; specify that single exercise and its equipment.
@@ -8,14 +8,14 @@ Updated 2026-12-10. Series 2: restarted at user's request, using the approved ch
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing in current batch: **Romanian deadlift** (`rdl`).
+Next missing: **Back squat** (`squat`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
-| squat | Back squat | selected |
-| bench | Bench press | selected |
+| squat | Back squat | missing |
+| bench | Bench press | missing |
 | rdl | Romanian deadlift | missing |
-| row | Chest-supported row | selected |
+| row | Chest-supported row | missing |
 | split | Bulgarian split squat | missing |
 | front | Front squat | missing |
 | incline | Incline dumbbell press | missing |
@@ -49,7 +49,8 @@ Next missing in current batch: **Romanian deadlift** (`rdl`).
 | plank | Plank | missing |
 
 ## Notes
-- Chest-supported row: user-approved template supplied 2026-12-10.
-- Back squat: first new-series guide generated, four poses, landscape, black/purple. Use rack safeties when lifting.
-- Trap-bar deadlift, landmine press, leg curl and lat pulldown are excluded by the app's current gym equipment filter. Pull-up is not an enabled exercise definition.
-- Selected guides have not been integrated by this checklist commit. Native 2560×1440 is not verified.
+- Reference: user-supplied Bench Press design, 2026-12-10.
+- One image = one exercise title, one header, one muscles-worked inset, exactly four numbered photo panels arranged 2×2. No combined exercise posters or checklist in artwork.
+- Generate the first missing ID only; visually inspect and commit the result before choosing the next missing ID. Reject wrong exercises, duplicates and combined posters. Never regenerate a selected ID unless explicitly asked.
+- Trap-bar deadlift, landmine press, leg curl and lat pulldown are excluded by the current gym equipment filter.
+- Native 2560×1440 resolution and app integration are tracked separately.
