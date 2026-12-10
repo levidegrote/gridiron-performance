@@ -452,6 +452,29 @@ body .difficulty-hero .feedback-athlete .four-photo-frame{width:100%;aspect-rati
 body .difficulty-hero .feedback-athlete .phone-photo-frame{margin:0;border:0;border-radius:0}
 body .difficulty-hero .feedback-athlete .athlete-pair{grid-template-columns:1fr}
 body .difficulty-hero .feedback-athlete .athlete-shot:not(:first-child),body .difficulty-hero .feedback-athlete .athlete-pair:after{display:none}
+
+/* Phone reference proportions and accessible text. */
+html[data-workout-page="true"] body main#app{width:100%;max-width:700px;padding-inline:clamp(10px,3vw,18px)}
+html[data-workout-page="true"] body .reference-layout .four-photo-guide{gap:7px}
+html[data-workout-page="true"] body .reference-layout .face-pull-guide .four-photo-frame{aspect-ratio:3/2}
+html[data-workout-page="true"] body .reference-layout .four-photo-guide figcaption{font-size:11px;min-height:32px;padding:5px 6px;letter-spacing:0}
+html[data-workout-page="true"] body .reference-layout .athlete-coaching h3{font-size:16px}
+html[data-workout-page="true"] body .reference-layout .coach-muscle-figures{max-width:280px;gap:8px}
+html[data-workout-page="true"] body .reference-layout .coach-muscle-figures .muscle-figure svg{max-height:175px}
+html[data-workout-page="true"] body .reference-layout .coach-muscle-caption{font-size:12px;line-height:1.4}
+html[data-workout-page="true"] body .reference-layout .workout-entry-card{padding:9px}
+html[data-workout-page="true"] body .reference-layout .workout-entry-card label{font-size:11px;letter-spacing:.04em}
+html[data-workout-page="true"] body .reference-layout .entry-line .row{grid-template-columns:38px minmax(0,1fr) 38px}
+html[data-workout-page="true"] body .reference-layout .entry-line .row>.step{width:38px;min-height:44px;height:44px;background:linear-gradient(145deg,#302c3d,#1b1926);border-color:#9e82bd55;color:#f8f4ff}
+html[data-workout-page="true"] body .reference-layout .entry-line .row>.step.primary{background:linear-gradient(145deg,#d790ff,#9e3ce1)!important;color:#190a25!important}
+html[data-workout-page="true"] body .reference-layout .entry-line input.biginput{font-size:clamp(23px,5.7vw,32px)!important}
+html[data-workout-page="true"] body .reference-layout .workout-action-card .donebtn{font-size:clamp(16px,4.2vw,21px);min-height:58px}
+html[data-workout-page="true"] body .reference-layout .workout-action-card .skip-exercise,html[data-workout-page="true"] body .reference-checkin{background:linear-gradient(145deg,#262333,#15141f);border-color:#a18cb86b;color:#f6f0ff}
+html[data-workout-page="true"] body .reference-layout .workout-action-card p,html[data-workout-page="true"] body .reference-layout .workout-action-card #liveSetHeading{font-size:12px;line-height:1.4}
+html[data-workout-page="true"] body .reference-layout .visual-extra-details summary{font-size:14px}
+html[data-workout-page="true"] body .reference-layout .visual-extra-details .coach{font-size:12px}
+@media(max-width:360px){html[data-workout-page="true"] body .reference-layout .workout-entry-grid{grid-template-columns:1fr}html[data-workout-page="true"] body .reference-layout .four-photo-guide figcaption{font-size:10px}}
+
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -1086,13 +1109,11 @@ function restoreExercise(p,i){
  if(p.finished&&p.ex.some(v=>v.sets.some(z=>z.done)))throw Error('This session has already been saved.');
  p.finished=false;delete e.skipped;delete e.skippedAt;focusChoice=[i,e.sets.findIndex(z=>!z.done)];restEnd=0;save();return e
 }
-const skipWorkoutView=workouts;
-workouts=function(){
- const html=skipWorkoutView();
- if(!account||!S.profile||baselinePage||checkinOpen||formSelected||day>4)return html;
- const p=plan(),count=skippedCount(p);if(!count||readinessFor(current())?.sore==='pain')return html;
+function skippedSettingsPanel(){
+ if(!account||!S.profile||baselinePage||checkinOpen||formSelected||formLibraryOpen||day>4)return '';
+ const p=plan(),count=skippedCount(p);if(!count||readinessFor(current())?.sore==='pain')return '';
  const canUndo=!p.finished||!p.ex.some(e=>e.sets.some(z=>z.done));
- return html+'<div class="program-banner"><div class="eyebrow">SKIPPED · '+count+' UNLOGGED SET'+(count===1?'':'S')+'</div>'+p.ex.map((e,i)=>e.skipped?'<div class="row between" style="padding:8px 0"><span>'+esc(E[e.id][0])+'<small style="display:block">'+e.sets.filter(z=>!z.done).length+' skipped</small></span>'+(canUndo?'<button type="button" data-unskipex="'+i+'">Resume</button>':'')+'</div>':'').join('')+'<small>Only completed sets count toward your training history.</small></div>'
+ return '<div class="program-banner"><div class="eyebrow">SKIPPED · '+count+' UNLOGGED SET'+(count===1?'':'S')+'</div>'+p.ex.map((e,i)=>e.skipped?'<div class="row between" style="padding:8px 0"><span>'+esc(E[e.id][0])+'<small style="display:block">'+e.sets.filter(z=>!z.done).length+' skipped</small></span>'+(canUndo?'<button type="button" data-unskipex="'+i+'">Resume</button>':'')+'</div>':'').join('')+'<small>Only completed sets count toward your training history.</small></div>'
 };
 const skipProgressView=progress;
 progress=function(){
@@ -1106,8 +1127,8 @@ app.addEventListener('click',ev=>{
  const skipping=b.dataset.skipex!==undefined,restoring=b.dataset.unskipex!==undefined;
  if(!skipping&&!restoring)return;
  ev.preventDefault();ev.stopImmediatePropagation();
- if(tab!=='workouts'||current()>today()||readinessFor(current())?.sore==='pain')return;
- try{const p=plan(),e=skipping?skipExercise(p,Number(b.dataset.skipex)):restoreExercise(p,Number(b.dataset.unskipex));msg=E[e.id][0]+(skipping?' skipped. Completed sets are kept.':' restored.');render();window.scrollTo(0,0)}
+ if((tab!=='workouts'&&!(restoring&&tab==='profile'))||current()>today()||readinessFor(current())?.sore==='pain')return;
+ try{const p=plan(),e=skipping?skipExercise(p,Number(b.dataset.skipex)):restoreExercise(p,Number(b.dataset.unskipex));msg=E[e.id][0]+(skipping?' skipped. Completed sets are kept.':' restored.');if(restoring)tab='workouts';render();window.scrollTo(0,0)}
  catch(e){msg=e.message;render()}
 },true);
 
@@ -2155,6 +2176,33 @@ formLibrary=function(){
 formImagePage=function(){
  const id=formSelected?.id||(E[formSelected?.key]?formSelected.key:Object.keys(formMatches).find(k=>formMatches[k]===formSelected?.key));
  return '<div class="row between"><div class="page-kicker">TECHNIQUE GUIDE</div><button id="closeFormImage">Back</button></div>'+(id&&gymAllowed(id)?'<h1>'+esc(E[id][0])+'</h1>'+currentExerciseArtwork(id,true)+(benchGuideByExercise[id]!==undefined?benchSetupPanel(benchGuideByExercise[id]):''):'<h1>Exercise form</h1><p>This guide is not available in the matching athlete library.</p>');
+};
+
+
+/* Use the previously generated face-pull photo sheet; no external athlete imagery. */
+const facePullSheet="data:image/webp;base64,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";
+matchingAthleteIds.add('face');
+const previousFacePhoto=exercisePhoto;
+exercisePhoto=function(id){
+ if(id!=='face')return previousFacePhoto(id);
+ return '<div class="four-photo-guide face-pull-guide">'+['Start position','Pull toward face','Separate rope ends','Return slowly'].map((label,i)=>'<figure><div class="four-photo-frame" role="img" aria-label="'+esc(label)+'" style="background-image:url('+facePullSheet+');background-position:'+(i%2*100)+'% '+(Math.floor(i/2)*100)+'%"></div><figcaption><b>'+(i+1)+'</b>'+esc(label)+'</figcaption></figure>').join('')+'</div>';
+};
+if(gymAllowed('face')&&!formFiles.includes('face'))formFiles.push('face');
+const settingsWithResume=profile;
+profile=function(){return settingsWithResume()+skippedSettingsPanel()};
+const compactReferenceRender=render;
+render=function(){
+ compactReferenceRender();
+ if(tab!=='workouts')return;
+ const focus=app.querySelector('.panel.focus.reference-layout');
+ if(!focus)return;
+ const art=focus.querySelector('.inline-exercise-art'),grid=focus.querySelector('.workout-entry-grid'),technique=focus.querySelector('.visual-extra-details'),notes=focus.querySelector('.entry-details');
+ if(art)art.classList.add('reference-art');
+ if(technique&&notes){while(notes.children.length>1)technique.append(notes.children[1]);notes.remove()}
+ if(technique)technique.open=!art;
+ const check=app.querySelector('#openCheckin');if(check)check.classList.add('reference-checkin');
+ const log=focus.querySelector('.donebtn');if(log)log.textContent='Log this set →';
+ if(grid)grid.classList.add('reference-controls');
 };
 
 jumpToday();applyLandingTab();
