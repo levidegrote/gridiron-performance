@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Bulgarian split squat** (`split`).
+Next missing: **Face pull** (`face`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -17,7 +17,7 @@ Next missing: **Bulgarian split squat** (`split`).
 | bench | Bench press | selected |
 | rdl | Romanian deadlift | selected |
 | row | Chest-supported row | selected |
-| split | Bulgarian split squat | missing |
+| split | Bulgarian split squat | selected |
 | face | Face pull | missing |
 | deadlift | Conventional deadlift | missing |
 | dbbench | Dumbbell bench press | missing |
@@ -65,3 +65,5 @@ Next missing: **Bulgarian split squat** (`split`).
 - Series 4 selected: Romanian deadlift, generation c3b75052-c1f2-4538-8175-1a00a0e75bea; standalone four-step guide. Not yet installed.
 
 - Series 4 selected: Chest-supported row, generation 3f637f14-a8d0-4f98-b4fa-eeac8dba6164; standalone four-step guide. Not yet installed.
+
+- Series 4 selected: Bulgarian split squat, generation b5e6b37b-4aea-44f3-982f-3e172282629e; standalone four-step guide. Not yet installed.
