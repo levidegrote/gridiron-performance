@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **10-yard acceleration** (`sprint`).
+Next missing: **5-10-5 shuttle** (`cod`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -29,7 +29,7 @@ Next missing: **10-yard acceleration** (`sprint`).
 | pallof | Pallof press | selected |
 | jump | Box jump | selected |
 | broad | Broad jump | selected |
-| sprint | 10-yard acceleration | missing |
+| sprint | 10-yard acceleration | selected |
 | cod | 5-10-5 shuttle | missing |
 | med | Rotational medicine-ball throw | missing |
 | hip | 90/90 hip switches | missing |
@@ -89,3 +89,5 @@ Next missing: **10-yard acceleration** (`sprint`).
 - Series 4 selected: Box jump, generation dff06b4d-f78a-44b1-b6fb-75706e93a348; standalone four-step guide. Not yet installed.
 
 - Series 4 selected: Broad jump, generation c2f73d30-9ac6-470c-974e-be816dad55ef; standalone four-step guide. Not yet installed.
+
+- Series 4 selected: 10-yard acceleration, generation 428883d1-cc61-456a-bc3d-e5c899ecaa70; standalone four-step guide, run through the line then slow safely. Not yet installed.
