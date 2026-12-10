@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **90/90 hip switches** (`hip`).
+Next missing: **Dead bug** (`deadbug`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -32,7 +32,7 @@ Next missing: **90/90 hip switches** (`hip`).
 | sprint | 10-yard acceleration | selected |
 | cod | 5-10-5 shuttle | selected |
 | med | Rotational medicine-ball throw | selected |
-| hip | 90/90 hip switches | missing |
+| hip | 90/90 hip switches | review |
 | deadbug | Dead bug | missing |
 | neck | Gentle neck isometric | missing |
 | pausebench | Paused bench press | missing |
@@ -95,3 +95,5 @@ Next missing: **90/90 hip switches** (`hip`).
 - Series 4 selected: 5-10-5 shuttle, generation 44f3a173-4806-4e8c-822d-170c2efdead0; standalone four-step guide. Not yet installed.
 
 - Series 4 selected: Rotational medicine-ball throw, generation b9becd73-d57e-4d73-80d7-db6ac3b87986; standalone four-step guide. Not yet installed.
+
+- Series 4 review: 90/90 hip switches, generation bd9951d3-242e-467a-98b7-a8dffbb36410; standalone four-step guide, but setup and opposite-side poses do not clearly demonstrate mirrored 90/90 positions. Needs correction before installation. Not yet installed.
