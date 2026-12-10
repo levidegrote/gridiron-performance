@@ -9,7 +9,7 @@ Updated 2026-12-10. Series 4: reset to zero at user's request. Exact approved bl
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Plank** (`plank`).
+Next correction: **90/90 hip switches** (`hip`), then **Bird dog** (`birdDog`). No missing entries remain.
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
@@ -47,7 +47,7 @@ Next missing: **Plank** (`plank`).
 | reverseLunge | Bodyweight reverse lunge | selected |
 | birdDog | Bird dog | review |
 | proneY | Prone Y raise | selected |
-| plank | Plank | missing |
+| plank | Plank | selected |
 
 ## Notes
 - Reference: user-supplied Bench Press design, 2026-12-10.
@@ -125,3 +125,5 @@ Next missing: **Plank** (`plank`).
 - Series 4 review: Bird dog, generation 13a98d33-2962-402b-bc0e-b41f0d229a46; standalone four-step guide, but extended poses appear to retain an extra supporting hand. Correct anatomical rendering before installation. Not yet installed.
 
 - Series 4 selected: Prone Y raise, generation 033e9790-a8a9-4e24-9cb9-9b36cb8dbd53; standalone four-step guide. Not yet installed.
+
+- Series 4 selected: Plank, generation 5802dc59-c243-4fa2-9da2-cb2cb62e29b8; standalone four-step guide. Not yet installed.
