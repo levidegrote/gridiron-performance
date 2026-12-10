@@ -9,12 +9,12 @@ Updated 2026-12-10. Series 3: full restart using the user's latest Bench Press i
 3. Inspect the actual result: exercise title, equipment, pose sequence and style. If duplicate, retain the first matching guide, leave missing status unchanged and do not count it. If wrong equipment or misleading cues, flag for review rather than counting as selected.
 4. Change status only after generation; track actual image dimensions and upload separately. After all missing IDs, handle review entries. Do not claim deployment until verified.
 
-Next missing: **Bench press** (`bench`).
+Next missing: **Romanian deadlift** (`rdl`).
 
 | Exercise ID | Exercise | New guide status |
 |---|---|---|
 | squat | Back squat | selected |
-| bench | Bench press | missing |
+| bench | Bench press | selected |
 | rdl | Romanian deadlift | missing |
 | row | Chest-supported row | missing |
 | split | Bulgarian split squat | missing |
@@ -57,3 +57,5 @@ Next missing: **Bench press** (`bench`).
 - Native 2560×1440 resolution and app integration are tracked separately.
 
 - Series 3 selected: Back squat, generation af86c23c-566a-4732-96cd-d791d1d2e604; one exercise, four panels, visually checked. Not yet integrated.
+
+- Series 3 selected: Bench press, generation 14fd6f47-58ed-4d6f-900d-49ce5de8521a; standalone four-panel guide. Not yet integrated.
