@@ -623,7 +623,11 @@ html body .series4-viewer-note{font-size:12px;margin:8px 0 0}
 /* Separate the workout scroll viewport from the Liquid Glass dock. */
 /* Lock the app shell to the stable viewport, not Safari's scroll-dependent dynamic viewport. */
 html[data-workout-dock="true"],html[data-workout-dock="true"] body{height:100%;overflow:hidden;overscroll-behavior:none}
-html[data-workout-dock="true"] body main#app{position:fixed;top:0;left:0;right:0;margin:0 auto;width:100%;height:100vh;height:100svh;max-height:100svh;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0;overflow:hidden;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important}
+html[data-workout-dock="true"] body main#app{position:fixed;top:0;left:0;right:0;margin:0 auto;width:100%;height:100vh;height:100svh;max-height:100svh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;overflow:hidden;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important}
+/* Header and calendar occupy their own non-scrolling row above the content. */
+html[data-workout-dock="true"] body .app-pinned-top{min-width:0;min-height:0;position:relative;z-index:35;overflow:visible;overflow-anchor:none}
+html[data-workout-dock="true"] body .app-pinned-top>header.ui-header{position:relative;top:auto;inset-block-start:auto;transform:none;transition:none;margin-bottom:8px}
+html[data-workout-dock="true"] body .app-pinned-top>.workout-day-selector{margin-bottom:8px}
 html[data-workout-dock="true"] body .workout-scroll-viewport{min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:18px;scroll-padding-bottom:16px;touch-action:pan-y pinch-zoom}
 html[data-workout-dock="true"] body .workout-dock-footer{position:relative;min-width:0;padding:6px 0 0;z-index:40;display:grid;gap:4px;align-content:end;align-self:end;overflow-anchor:none;flex-shrink:0}
 html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:680px;margin:0 auto;padding:4px;border-radius:30px;transition:none!important}
@@ -2765,6 +2769,11 @@ render=function(){
  if(!active)return;
  const viewport=document.createElement('div');viewport.className='workout-scroll-viewport';viewport.dataset.page=tab;
  const footer=document.createElement('div');footer.className='workout-dock-footer';
+ const top=document.createElement('div');top.className='app-pinned-top';
+ const header=app.querySelector('header.ui-header');
+ const calendar=tab==='workouts'?app.querySelector('.workout-day-selector'):null;
+ if(header)top.append(header);
+ if(calendar)top.append(calendar);
  const expand=app.querySelector('#uiExpand');
  for(const node of [...app.childNodes]){
   if(node===dock||node===expand||(node.nodeType===1&&node.matches('dialog')))continue;
@@ -2774,7 +2783,7 @@ render=function(){
  if(timer)footer.append(timer);
  if(expand)footer.append(expand);
  footer.append(dock);
- app.prepend(viewport);app.append(footer);
+ app.prepend(top,viewport);app.append(footer);
  tick();
  viewport.scrollTop=previousTop;
  requestAnimationFrame(()=>{uiSnapDock();uiSampleBackdrop()});
