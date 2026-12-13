@@ -621,12 +621,14 @@ html body .series4-viewer [hidden],html body #series4File[hidden]{display:none!i
 html body .series4-viewer-note{font-size:12px;margin:8px 0 0}
 
 /* Separate the workout scroll viewport from the Liquid Glass dock. */
+/* Lock the app shell to the stable viewport, not Safari's scroll-dependent dynamic viewport. */
 html[data-workout-dock="true"],html[data-workout-dock="true"] body{height:100%;overflow:hidden;overscroll-behavior:none}
-html[data-workout-dock="true"] body main#app{height:100dvh;max-height:100dvh;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0;overflow:hidden;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important}
-html[data-workout-dock="true"] body .workout-scroll-viewport{min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding-bottom:18px;scroll-padding-bottom:16px}
-html[data-workout-dock="true"] body .workout-dock-footer{position:relative;min-width:0;padding:6px 0 0;z-index:40;display:grid;gap:4px;align-content:end}
-html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock{position:relative;inset:auto;transform:none;width:100%;max-width:680px;margin:0 auto;padding:4px;border-radius:30px}
-html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button{min-height:48px;gap:3px;padding:4px 0}
+html[data-workout-dock="true"] body main#app{position:fixed;top:0;left:0;right:0;margin:0 auto;width:100%;height:100vh;height:100svh;max-height:100svh;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0;overflow:hidden;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important}
+html[data-workout-dock="true"] body .workout-scroll-viewport{min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:18px;scroll-padding-bottom:16px;touch-action:pan-y pinch-zoom}
+html[data-workout-dock="true"] body .workout-dock-footer{position:relative;min-width:0;padding:6px 0 0;z-index:40;display:grid;gap:4px;align-content:end;align-self:end;overflow-anchor:none;flex-shrink:0}
+html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:680px;margin:0 auto;padding:4px;border-radius:30px;transition:none!important}
+html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button{height:48px;min-height:48px;max-height:48px;gap:3px;padding:4px 0;transition:color .15s}
+html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button span{max-height:16px;opacity:1}
 html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button svg{width:22px;height:22px}
 html[data-workout-dock="true"] body .workout-dock-footer #uiExpand{position:relative;inset:auto;justify-self:end}
 html[data-workout-dock="true"] body .workout-scroll-viewport .reference-layout .series4-guide-image img{width:100%;height:auto;max-height:none;object-fit:contain}
@@ -2123,11 +2125,7 @@ function uiSampleBackdrop(){
  }
 }
 function uiOnScroll(){
- if(uiScrollQueued)return;uiScrollQueued=true;
- requestAnimationFrame(()=>{uiScrollQueued=false;const y=Math.max(0,app.querySelector('.workout-scroll-viewport')?.scrollTop??window.scrollY??0),dy=y-uiLastY;uiLastY=y;
- if(uiCompact&&!uiGesture)uiSetCompact(false);
- uiSampleBackdrop();if(dy)uiLightAt(30,Math.max(0,Math.min(45,15+dy*.45)))
- })
+ // Scrolling changes content only. Keep dock geometry, selected tab and glass lighting stable.
 }
 /* A single pointer lifecycle handles taps and slides, including iOS implicit capture. */
 function uiReleaseGesture(cancel=false,e=null){
@@ -2759,27 +2757,26 @@ function appScrollTo(...args){
 const workoutDockRender=render;
 render=function(){
  const previous=app.querySelector('.workout-scroll-viewport');
- const previousTop=previous?.scrollTop||0;
+ const previousTop=previous?.dataset.page===tab?previous.scrollTop:0;
  workoutDockRender();
  const dock=app.querySelector('nav.ui-dock');
- const active=tab==='workouts'&&!!dock&&dock.style.display!=='none'&&!dock.hidden;
+ const active=!!dock&&dock.style.display!=='none'&&!dock.hidden&&!baselinePage;
  document.documentElement.dataset.workoutDock=String(active);
  if(!active)return;
- const viewport=document.createElement('div');viewport.className='workout-scroll-viewport';
+ const viewport=document.createElement('div');viewport.className='workout-scroll-viewport';viewport.dataset.page=tab;
  const footer=document.createElement('div');footer.className='workout-dock-footer';
  const expand=app.querySelector('#uiExpand');
  for(const node of [...app.childNodes]){
   if(node===dock||node===expand||(node.nodeType===1&&node.matches('dialog')))continue;
   viewport.append(node);
  }
- const timer=viewport.querySelector('#timer');
+ const timer=tab==='workouts'?viewport.querySelector('#timer'):null;
  if(timer)footer.append(timer);
  if(expand)footer.append(expand);
  footer.append(dock);
  app.prepend(viewport);app.append(footer);
  tick();
  viewport.scrollTop=previousTop;
- viewport.addEventListener('scroll',uiOnScroll,{passive:true});
  requestAnimationFrame(()=>{uiSnapDock();uiSampleBackdrop()});
 };
 
