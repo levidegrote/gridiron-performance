@@ -630,6 +630,40 @@ html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button{min-
 html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button svg{width:22px;height:22px}
 html[data-workout-dock="true"] body .workout-dock-footer #uiExpand{position:relative;inset:auto;justify-self:end}
 html[data-workout-dock="true"] body .workout-scroll-viewport .reference-layout .series4-guide-image img{width:100%;height:auto;max-height:none;object-fit:contain}
+/* Training polish: quiet, readable cards and a non-overlapping recovery strip. */
+html body .restbanner[hidden],html body .rest-clock-actions button[hidden]{display:none!important}
+html body .workout-dock-footer>.restbanner{margin:0;padding:7px 10px;border:1px solid var(--ui-line);border-radius:15px;background:var(--ui-surface)}
+html body .rest-clock{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+html body .rest-clock-label{display:block;font-size:9px;font-weight:800;letter-spacing:.07em;color:var(--ui-muted)}
+html body .rest-clock-value{font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--ui-ink)}
+html body .rest-clock-actions{display:flex;gap:5px}
+html body .rest-clock-actions button{min-height:38px;padding:5px 10px;font-size:12px;border-radius:10px}
+html body .training-plan-card{margin:0 0 12px;padding:14px;min-width:0}
+html body .training-plan-card h2{margin:4px 0;font-size:19px}
+html body .training-plan-card>.full{margin:9px 0 0;min-height:44px}
+html body .training-plan-details{margin-top:10px;padding-top:8px;border-top:1px solid var(--ui-line)}
+html body .training-plan-ex{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--ui-line);font-size:13px}
+html body .training-plan-ex>div{min-width:0}
+html body .training-plan-ex small{display:block;font-size:11px;line-height:1.3}
+html body .training-plan-ex>span{flex-shrink:0;font-size:12px;color:var(--ui-muted);font-variant-numeric:tabular-nums}
+html body .training-trend{padding:15px;margin-bottom:12px}
+html body .training-trend h2{margin:4px 0 12px}
+html body .training-trend-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html body .training-trend-summary strong{font-size:26px;line-height:1.1;color:var(--ui-ink)}
+html body .training-trend-summary small{display:block}
+html body .training-trend-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0 8px;text-align:center}
+html body .training-trend-bars b{font-size:12px;font-variant-numeric:tabular-nums}
+html body .training-trend-track{height:64px;background:var(--ui-raised);border-radius:6px;display:flex;align-items:end;overflow:hidden;margin:4px 0}
+html body .training-trend-track i{display:block;width:100%;background:var(--ui-line);border-radius:5px 5px 0 0}
+html body .training-trend-track i.current{background:var(--ui-accent)}
+html body .training-trend-bars small{font-size:10px}
+html body .training-recommendation{padding:10px;margin:10px 0}
+html body .training-recommendation h3{font-size:15px;margin:5px 0}
+html body .training-recommendation p{font-size:13px;margin:3px 0 9px}
+html body .quick-effort-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:10px}
+html body .quick-effort-options button{min-height:44px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px;font-size:11px;white-space:normal}
+html body .quick-effort-options b{font-size:16px;line-height:1}
+@media(max-width:360px){html body .training-plan-ex{gap:5px}html body .training-plan-ex>span{font-size:11px}html body .quick-effort-options button{font-size:10px}}
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script src="./forms/athletes/index.js"></script><script src="./forms/series4/index.js"></script><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -796,7 +830,22 @@ const smartWorkout=workouts;
 workouts=function(){if(checkinOpen)return readinessPanel();if(baselinePage||day>4)return smartWorkout();let p=plan(),q=readinessFor(current());if(q?.sore==='pain')return '<div class="page-kicker">RECOVERY FIRST</div><h1>Training paused.</h1><p>You reported pain or possible injury. Avoid painful training and speak with a qualified coach or healthcare professional before resuming.</p><button id="openCheckin" class="full">Review check-in</button>';applyReadiness(p);let html=smartWorkout();if(current()===today()&&S.preferences.checkin&&!q)return '<div class="elite-settings-row"><div class="elite-title">OPTIONAL CHECK-IN</div><button id="openCheckin" class="full">How are you feeling today? →</button></div>'+html;return html};
 const priorAuto=autoAdjust;
 autoAdjust=function(e,x,j){let q=readinessFor(current());if(caution(q)&&x.reps>=x.target&&x.rpe<=6){for(let k=j+1;k<e.sets.length;k++){let z=e.sets[k];if(!z.done&&!E[e.id][6]){z.w=x.w;z.why='Recovery check-in: hold load today.'}}return 'Recovery check-in: no increase today. Hold at '+x.w+' lb for the next set.'}return priorAuto(e,x,j)};
-const oldTick=tick;tick=function(){oldTick();let el=$('timer');if(!el||!restEnd)return;let sec=Math.max(0,Math.ceil((restEnd-Date.now())/1000));el.innerHTML='<div class="row between"><span>'+(sec?'REST · '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'):'READY FOR NEXT SET')+'</span><span style="display:flex;gap:5px">'+(sec?'<button data-restaction="add" style="min-height:32px;padding:4px 8px;font-size:11px">+30s</button><button data-restaction="skip" style="min-height:32px;padding:4px 8px;font-size:11px">End</button>':'')+'</span></div>'};
+/* Stable rest timer controls: update the clock, never replace a pressed button. */
+tick=function(){
+ const el=$('timer');if(!el)return;
+ el.hidden=!restEnd;
+ if(!restEnd)return;
+ const sec=Math.max(0,Math.ceil((restEnd-Date.now())/1000));
+ if(!el.querySelector('.rest-clock')){
+  el.innerHTML='<div class="rest-clock"><div><small class="rest-clock-label">RECOVERY</small><strong class="rest-clock-value"></strong></div><div class="rest-clock-actions"><button type="button" data-restaction="add" aria-label="Add 30 seconds to rest">+30s</button><button type="button" data-restaction="skip">End</button><button type="button" data-rest-dismiss hidden>Done</button></div></div>';
+ }
+ const label=sec?'REST BETWEEN SETS':'READY WHEN YOU ARE',value=sec?Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'):'Rest complete';
+ const title=el.querySelector('.rest-clock-label'),clock=el.querySelector('.rest-clock-value');
+ if(title.textContent!==label)title.textContent=label;
+ if(clock.textContent!==value)clock.textContent=value;
+ for(const b of el.querySelectorAll('[data-restaction]'))b.hidden=!sec;
+ el.querySelector('[data-rest-dismiss]').hidden=!!sec;
+};
 const betterProgress=progress;
 progress=function(){let all=S.history,ids=[...new Set(all.filter(x=>x.w>0&&!E[x.ex]?.[6]).map(x=>x.ex))],best=ids.map(id=>({id,w:Math.max(...all.filter(x=>x.ex===id).map(x=>x.w))})).sort((a,b)=>b.w-a.w),week=dates(0),n=all.filter(x=>week.includes(x.date)),complete=n.filter(x=>x.reps>=x.target).length;return betterProgress()+'<div class="elite-section"><h2>Performance insights</h2></div><div class="elite-metrics" style="grid-template-columns:1fr 1fr"><div><div class="stat">'+(n.length?Math.round(100*complete/n.length)+'%':'—')+'</div><div class="statlabel">REP TARGETS MET</div></div><div><div class="stat">'+(n.some(x=>x.rpe!=null)?(n.filter(x=>x.rpe!=null).reduce((s,x)=>s+x.rpe,0)/n.filter(x=>x.rpe!=null).length).toFixed(1):'—')+'</div><div class="statlabel">AVG RPE THIS WEEK</div></div></div><h2 style="margin-top:22px">Heaviest logged sets</h2>'+(best.length?best.map(b=>'<div class="elite-settings-row row between"><b>'+esc(E[b.id][0])+'</b><span class="tag">'+b.w+' lb</span></div>').join(''):'<p>Log your first weighted set to see your records.</p>')+'<p>Heaviest logged sets are not estimated one-rep maxes.</p>'};
 const checkProfile=profile;profile=function(){let html=checkProfile();if(baselinePage)return html;return html+'<div class="elite-settings-row row between"><div><h3>Daily readiness check-in</h3><p>Optional energy and recovery feedback.</p></div><button id="toggleCheckin" class="'+(S.preferences.checkin?'primary':'')+'">'+(S.preferences.checkin?'ON':'OFF')+'</button></div>'};
@@ -2723,9 +2772,12 @@ render=function(){
   if(node===dock||node===expand||(node.nodeType===1&&node.matches('dialog')))continue;
   viewport.append(node);
  }
+ const timer=viewport.querySelector('#timer');
+ if(timer)footer.append(timer);
  if(expand)footer.append(expand);
  footer.append(dock);
  app.prepend(viewport);app.append(footer);
+ tick();
  viewport.scrollTop=previousTop;
  viewport.addEventListener('scroll',uiOnScroll,{passive:true});
  requestAnimationFrame(()=>{uiSnapDock();uiSampleBackdrop()});
@@ -2778,6 +2830,81 @@ document.addEventListener('click',ev=>{
  }
  focusChoice=null;pending=null;score=null;restEnd=0;
  save();render();
+},true);
+/* Training experience improvements: detailed plan, recent performance, quick feedback. */
+const performancePlan=schedule;
+schedule=function(){
+ if(mode!=='football')return performancePlan();
+ const ds=dates(0),base=defaults(),rows=base.map((d,i)=>{
+  const rest=S.restDays.includes(i)||!d.ex.length,stored=S.plans[ds[i]],logs=S.history.filter(x=>x.date===ds[i]);
+  const planned=stored?.ex?.length&&workoutStarted(stored)?stored.ex:d.ex.map(id=>({id,sets:[]}));
+  const done=stored?.finished?'Saved':logs.length?logs.length+' sets logged':rest?'Recovery':'Planned';
+  return '<section class="panel training-plan-card"><div class="row between"><div class="grow"><div class="eyebrow">'+weekdays[i]+' · '+esc(ds[i].slice(5).replace('-','/'))+'</div><h2>'+esc(rest?'Rest day':d.name)+'</h2><small>'+esc(done)+(rest?'':' · '+planned.length+' exercises')+'</small></div><button type="button" data-breakday="'+i+'" class="'+(rest?'primary':'')+'">'+(rest?'Restore':'Rest')+'</button></div>'+(!rest?'<details class="training-plan-details"><summary>Exercise breakdown</summary>'+planned.map(e=>{const id=e.id,done=e.sets.filter(z=>z.done).length;return '<div class="training-plan-ex"><div><b>'+esc(E[id][0])+'</b><small>'+esc(E[id][5])+'</small></div><span>'+ (e.skipped?'Skipped':done?done+'/'+e.sets.length+' logged':(e.sets.length||recommendedSetCount(id))+' × '+E[id][2])+'</span></div>'}).join('')+'</details><button type="button" class="full" data-plan-day="'+i+'">'+(stored?.finished?'View saved workout':logs.length?'Resume / view workout':'View workout')+' →</button>':'')+'</section>';
+ }).join('');
+ return '<div class="page-kicker">WEEKLY PROGRAM</div><h1>Schedule.</h1><p>Position-based training · '+(agilityEnabled()?'Speed &amp; agility on':'Speed &amp; agility off')+'. Keep rest days and stop if you feel pain.</p>'+rows+'<div class="panel"><div class="eyebrow">WEEKEND</div><h2>Recovery</h2><p>Saturday and Sunday are fixed rest days.</p></div><small>Recommended sets may differ from your saved set preferences. Rest-day changes preserve logged training.</small>';
+};
+function recentTrainingSummary(history,monday){
+ return Array.from({length:4},(_,i)=>{
+  const start=new Date(monday);start.setDate(start.getDate()-(3-i)*7);
+  const end=new Date(start);end.setDate(end.getDate()+7);
+  const a=dateStr(start),b=dateStr(end);
+  const rows=history.filter(x=>x.date>=a&&x.date<b);
+  return {label:start.toLocaleDateString('en-US',{month:'short',day:'numeric'}),sets:rows.length,days:new Set(rows.map(x=>x.date)).size};
+ });
+}
+const performanceProgress=progress;
+progress=function(){
+ const html=performanceProgress();if(!account||!S.profile)return html;
+ const weeks=recentTrainingSummary(S.history,parse(dates(0)[0])),max=Math.max(1,...weeks.map(w=>w.sets)),latest=weeks.at(-1);
+ const section='<section class="panel training-trend"><div class="eyebrow">LAST FOUR WEEKS</div><h2>Training consistency</h2><div class="training-trend-summary"><div><strong>'+latest.sets+'</strong><small>Sets this week</small></div><div><strong>'+latest.days+'</strong><small>Training days</small></div></div><div class="training-trend-bars" role="img" aria-label="'+esc(weeks.map(w=>w.label+': '+w.sets+' sets').join('; '))+'">'+weeks.map((w,i)=>'<div><b>'+w.sets+'</b><div class="training-trend-track"><i class="'+(i===3?'current':'')+'" style="height:'+100*w.sets/max+'%"></i></div><small>'+esc(w.label)+'</small></div>').join('')+'</div><small>Actual logged sets, including bodyweight work. The current week may be incomplete.</small></section>';
+ return html.includes('<h1>Progress</h1>')?html.replace('<h1>Progress</h1>','<h1>Progress</h1>'+section):section+html;
+};
+function lastExerciseSession(history,id,date,session){
+ const rows=history.filter(x=>x.ex===id&&x.date<=date&&x.session!==session);
+ if(!rows.length)return [];
+ const last=rows.reduce((a,b)=>b.date>a.date||(b.date===a.date&&Number(b.stamp||0)>Number(a.stamp||0))?b:a);
+ return rows.filter(x=>x.session===last.session&&x.date===last.date).sort((a,b)=>a.set-b.set);
+}
+const performanceRender=render;
+render=function(){
+ performanceRender();
+ if(tab!=='workouts'||!account||!S.profile||day>4||baselinePage||formSelected||checkinOpen||programOpen)return;
+ const focus=app.querySelector('.panel.focus.reference-layout');if(!focus)return;
+ const p=plan(),a=activeSet(p);if(!a)return;
+ const e=p.ex[a[0]],x=e.sets[a[1]],previous=lastExerciseSession(S.history,e.id,current(),p.session);
+ const guide=app.querySelector('.scroll-coach-dialog')||focus.querySelector('.visual-extra-details')||focus;
+ const card=document.createElement('section');card.className='panel training-recommendation';
+ card.innerHTML='<div class="eyebrow">YOUR TRAINING</div><h3>Current load guidance</h3><p>'+esc(x.why||'Choose a comfortable load you can control.')+'</p>'+(previous.length?'<h3>Last logged session · '+esc(previous[0].date)+'</h3>'+previous.map(z=>'<div class="training-plan-ex"><b>Set '+esc(z.set)+'</b><span>'+esc(z.w)+' lb × '+esc(z.reps)+(z.rpe==null?'':' · effort '+esc(z.rpe)+'/10')+'</span></div>').join(''):'<small>No previous session for this exercise yet.</small>');
+ guide.append(card);
+};
+const performanceRpe=openRpe;
+openRpe=function(i,j){
+ performanceRpe(i,j);
+ const rating=dlg.querySelector('.difficulty-rating');if(!rating)return;
+ const quick=document.createElement('div');quick.className='quick-effort-options';quick.setAttribute('aria-label','Quick effort choices');
+ quick.innerHTML=[[4,'Easy'],[6,'Moderate'],[8,'Hard'],[9,'Very hard']].map(([n,t])=>'<button type="button" data-quick-effort="'+n+'" aria-pressed="false"><b>'+n+'</b><span>'+t+'</span></button>').join('');
+ rating.append(quick);
+};
+const performanceDifficulty=selectDifficulty;
+selectDifficulty=function(n){
+ const ok=performanceDifficulty(n);
+ if(ok)for(const b of dlg.querySelectorAll('[data-quick-effort]')){
+  const active=Number(b.dataset.quickEffort)===Number(n);
+  b.setAttribute('aria-pressed',String(active));b.classList.toggle('active',active);
+ }
+ return ok;
+};
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-plan-day],[data-rest-dismiss],[data-quick-effort]');
+ if(!b)return;
+ if(b.dataset.quickEffort!==undefined){ev.preventDefault();ev.stopImmediatePropagation();selectDifficulty(Number(b.dataset.quickEffort));return}
+ if(!account||!S.profile)return;
+ ev.preventDefault();ev.stopImmediatePropagation();
+ if(b.hasAttribute('data-rest-dismiss')){restEnd=0;tick();return}
+ const i=Number(b.dataset.planDay);
+ if(!Number.isInteger(i)||i<0||i>4||tab!=='schedule')return;
+ tab='workouts';offset=0;day=i;followToday=current()===today();focusChoice=null;pending=null;score=null;restEnd=0;msg='';
+ render();appScrollTo(0,0);
 },true);
 jumpToday();applyLandingTab();
 render();setInterval(tick,500);
