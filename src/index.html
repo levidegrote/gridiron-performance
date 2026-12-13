@@ -621,16 +621,18 @@ html body .series4-viewer [hidden],html body #series4File[hidden]{display:none!i
 html body .series4-viewer-note{font-size:12px;margin:8px 0 0}
 
 /* Separate the workout scroll viewport from the Liquid Glass dock. */
-/* Lock the app shell to the stable viewport, not Safari's scroll-dependent dynamic viewport. */
+/* Fill the available app window. Use actual safe areas once, without reserving Safari toolbar space in the installed app. */
 html[data-workout-dock="true"],html[data-workout-dock="true"] body{height:100%;overflow:hidden;overscroll-behavior:none}
-html[data-workout-dock="true"] body main#app{position:fixed;top:0;left:0;right:0;margin:0 auto;width:100%;height:100vh;height:100svh;max-height:100svh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;overflow:hidden;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important}
+html[data-workout-dock="true"] body main#app{position:fixed;inset:0;margin:0 auto;width:100%;height:auto;max-height:none;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;overflow:hidden;padding-top:max(8px,env(safe-area-inset-top,0px))!important;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important;padding-inline:max(10px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px))!important}
+html.ios-standalone[data-workout-dock="true"] body main#app{height:auto;max-height:none;bottom:0}
+/* Older iOS can report a smaller viewport in a home-screen app. Inset positioning fills its actual containing block. */
 /* Header and calendar occupy their own non-scrolling row above the content. */
 html[data-workout-dock="true"] body .app-pinned-top{min-width:0;min-height:0;position:relative;z-index:35;overflow:visible;overflow-anchor:none}
-html[data-workout-dock="true"] body .app-pinned-top>header.ui-header{position:relative;top:auto;inset-block-start:auto;transform:none;transition:none;margin-bottom:8px}
+html[data-workout-dock="true"] body .app-pinned-top>header.ui-header{position:relative!important;inset:auto!important;transform:none!important;transition:none;margin:0 0 8px;min-height:52px;max-width:100%;width:100%;box-sizing:border-box}
 html[data-workout-dock="true"] body .app-pinned-top>.workout-day-selector{margin-bottom:8px}
 html[data-workout-dock="true"] body .workout-scroll-viewport{min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:18px;scroll-padding-bottom:16px;touch-action:pan-y pinch-zoom}
-html[data-workout-dock="true"] body .workout-dock-footer{position:relative;min-width:0;padding:6px 0 0;z-index:40;display:grid;gap:4px;align-content:end;align-self:end;overflow-anchor:none;flex-shrink:0}
-html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:680px;margin:0 auto;padding:4px;border-radius:30px;transition:none!important}
+html[data-workout-dock="true"] body .workout-dock-footer{position:relative;min-width:0;padding:4px 0 0;margin:0;z-index:40;display:grid;gap:4px;align-content:end;align-self:end;overflow-anchor:none;flex-shrink:0}
+html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:100%;margin:0;padding:4px!important;border-radius:30px;transition:none!important;grid-template-columns:repeat(5,minmax(0,1fr));box-sizing:border-box}
 html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button{height:48px;min-height:48px;max-height:48px;gap:3px;padding:4px 0;transition:color .15s}
 html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button span{max-height:16px;opacity:1}
 html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button svg{width:22px;height:22px}
