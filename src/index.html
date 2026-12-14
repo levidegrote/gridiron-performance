@@ -672,6 +672,10 @@ html body .quick-effort-options{display:grid;grid-template-columns:repeat(4,minm
 html body .quick-effort-options button{min-height:44px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px;font-size:11px;white-space:normal}
 html body .quick-effort-options b{font-size:16px;line-height:1}
 @media(max-width:360px){html body .training-plan-ex{gap:5px}html body .training-plan-ex>span{font-size:11px}html body .quick-effort-options button{font-size:10px}}
+html body .rest-movement-note{border-top:1px solid var(--ui-line);margin-top:6px;padding-top:5px;font-size:11px;font-weight:550;line-height:1.35;color:var(--ui-muted)}
+html body .extra-guide-pair{min-width:0;width:100%;overflow:hidden}
+html body .extra-guide-pair img{display:block;width:100%;height:auto;border-radius:10px;object-fit:contain}
+html body .extra-guide-pair small{display:block;margin-top:4px;font-size:10px}
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script src="./forms/athletes/index.js"></script><script src="./forms/series4/index.js"></script><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -1248,7 +1252,7 @@ dlg.addEventListener('click',ev=>{
 /* Repeat today's session without replacing any logged sets or usual preferences. */
 function archivedSessions(d){return Array.isArray(S.completedSessions?.[d])?S.completedSessions[d]:[]}
 function canRestartToday(){
- if(!account||!S.profile||day>4||current()!==today()||!(S.schedule[day]?.ex.length||mode==='individual'&&S.plans[today()]?.muscleFocus)||readinessFor(today())?.sore==='pain')return false;
+ if(!account||!S.profile||day>4||current()!==today()||!(S.schedule[day]?.ex.length||S.plans[today()]?.muscleFocus)||readinessFor(today())?.sore==='pain')return false;
  const p=S.plans[today()];return !!p&&p.ex.some(e=>e.sets.some(z=>z.done))&&(p.finished||!activeSet(p))
 }
 function restartToday(){
@@ -1257,7 +1261,7 @@ function restartToday(){
  if(!S.completedSessions||typeof S.completedSessions!=='object')S.completedSessions={};
  if(!archive.some(p=>p.session===old.session))S.completedSessions[d]=[...archive,{...old,finished:true}];
  const n=Math.max(1,...S.completedSessions[d].map(p=>Number(p.sessionNumber)||1))+1;
- const ex=(mode==='individual'&&old.muscleFocus?old.ex.map(e=>e.id):S.schedule[day].ex).map(id=>{
+ const ex=(old.muscleFocus?old.ex.map(e=>e.id):S.schedule[day].ex).map(id=>{
   const base=make(id),previous=old.ex.find(e=>e.id===id),logged=previous?.sets.filter(z=>z.done)||[];
   const first=base.sets[0]||rec(id,0),previousStart=previous?.sets[0],w=previousStart?.done?Math.max(0,Number(previousStart.w)||0):Math.max(0,Number(first.w)||0);
   const count=setCountPrefs()[countContext()]?.[id],n=validCount(count,id)?count:recommendedSetCount(id);return {...base,sets:Array.from({length:n},(_,j)=>({...rec(id,j),w:achievableLoad(id,w,first.w),why:'Additional session: repeat the previous starting weight only if recovered. Stop if technique or recovery suffers.',done:false}))}
@@ -1278,7 +1282,7 @@ workouts=function(){
  if(canRestartToday())html+=repeatButton();return html
 };
 const restartHome=home;
-home=function(){let html=restartHome();if(!account||!S.profile||editing||programOpen||recoveryOpen||checkinOpen)return html;let p=S.plans[today()];if(p?.finished&&(S.schedule[(new Date().getDay()+6)%7]?.ex.length||mode==='individual'&&p.muscleFocus)&&readinessFor(today())?.sore!=='pain')html+=repeatButton();return html};
+home=function(){let html=restartHome();if(!account||!S.profile||editing||programOpen||recoveryOpen||checkinOpen)return html;let p=S.plans[today()];if(p?.finished&&(S.schedule[(new Date().getDay()+6)%7]?.ex.length||p.muscleFocus)&&readinessFor(today())?.sore!=='pain')html+=repeatButton();return html};
 const restartProgress=progress;
 progress=function(){
  let html=restartProgress();if(!account||!S.profile)return html;
@@ -1356,7 +1360,7 @@ function firstSessionToday(){
  if(p&&sessionNo(p)===1)return p;
  return archivedSessions(today()).find(v=>sessionNo(v)===1)||null
 }
-function canResetFirst(){return !!account&&!!S.profile&&!!(S.schedule[(new Date().getDay()+6)%7]?.ex.length||mode==='individual'&&firstSessionToday()?.muscleFocus)&&!!firstSessionToday()}
+function canResetFirst(){return !!account&&!!S.profile&&!!(S.schedule[(new Date().getDay()+6)%7]?.ex.length||firstSessionToday()?.muscleFocus)&&!!firstSessionToday()}
 function resetFirstSession(){
  if(!canResetFirst())throw Error('There is no first session to reset today.');
  jumpToday();const d=today(),first=firstSessionToday(),active=S.plans[d];
@@ -1364,7 +1368,7 @@ function resetFirstSession(){
  if(active&&active.session!==first.session&&!archive.some(p=>p.session===active.session))archive.push({...active,finished:true});
  S.completedSessions=S.completedSessions||{};S.completedSessions[d]=archive;
  S.history=S.history.filter(x=>x.session!==first.session||x.date!==d);
- const ex=(mode==='individual'&&first.muscleFocus?first.ex.map(e=>e.id):S.schedule[day].ex).map(make);
+ const ex=(first.muscleFocus?first.ex.map(e=>e.id):S.schedule[day].ex).map(make);
  S.plans[d]={name:first.muscleFocus?first.name:S.schedule[day].name,muscleFocus:first.muscleFocus,session:d+'-reset-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),sessionNumber:1,ex,finished:false,setCountConfirmed:false};
  focusChoice=null;restEnd=0;pending=null;score=null;tab='workouts';msg='Session 1 reset. Your other sessions and set preferences are kept.';save();return S.plans[d]
 }
@@ -1693,51 +1697,52 @@ function muscleFigure(back=false){
  return '<div class="muscle-figure"><svg viewBox="0 0 200 390" role="img" aria-label="'+(back?'Back':'Front')+' muscle map">'+outline+parts+'</svg><small class="eyebrow">'+(back?'BACK':'FRONT')+'</small></div>'
 }
 function muscleMapPage(){
- const groups=selectedMuscles(),ids=muscleWorkoutIds(groups),date=muscleDate(),existing=S.plans[date],locked=existing&&workoutStarted(existing);
- return '<section class="muscle-map"><div class="row between"><div class="page-kicker" style="margin:0">INDIVIDUAL · TARGETED TRAINING</div><button type="button" id="closeMuscleMap">Back</button></div><h1>Train your muscles.</h1><p>Tap the body map or select up to six muscle groups.</p><div class="muscle-figures">'+muscleFigure()+muscleFigure(true)+'</div><div class="row between"><small>Selected · '+groups.length+'/6</small><button type="button" class="textlink" id="clearMuscleMap">Clear all</button></div><div class="muscle-chips">'+Object.entries(muscleNames).map(([k,n])=>'<button type="button" data-muscle-toggle="'+k+'" aria-pressed="'+groups.includes(k)+'" class="'+(groups.includes(k)?'active':'')+'" '+(!muscleOptions()[k]?.length?'disabled title="Not available with your equipment"':'')+'>'+n+'</button>').join('')+'</div><label for="muscleDate">Workout date</label><select id="muscleDate">'+muscleDates().map(d=>'<option value="'+d+'" '+(d===date?'selected':'')+'>'+esc(d===today()?'Today · '+d:parse(d).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}))+'</option>').join('')+'</select><div class="program-banner"><div class="eyebrow">YOUR TARGETED WORKOUT</div><h2>'+(groups.length?groups.map(k=>muscleNames[k]).join(' · '):'Choose muscle groups')+'</h2><p>'+equipmentLabels[effectiveEquipment()]+' · '+ids.length+' exercises</p><small>Some exercises train supporting muscles too. Leave reps in reserve.</small></div>'+ids.map(id=>{const p=prescription(id,date,(parse(date).getDay()+6)%7);return '<div class="muscle-preview"><h3>'+esc(E[id][0])+'</h3><small>'+p.sets+' recommended sets · '+p.reps+' reps</small></div>'}).join('')+(locked?'<p class="notice">This date already has recorded training. Choose another date to preserve it.</p>':'')+'<button type="button" class="primary full" id="startMuscleWorkout" '+(!ids.length||locked?'disabled':'')+'>'+(date===today()?'Start targeted workout':'Plan targeted workout')+' →</button><small>Only this date changes; your usual weekly program stays saved. Bodyweight options may train some groups indirectly.</small></section>'
+ const groups=selectedMuscles(),ids=muscleWorkoutIds(groups),date=muscleDate(),existing=S.plans[date],rest=S.restDays.includes((parse(date).getDay()+6)%7),locked=!!(existing&&workoutStarted(existing));
+ return '<section class="muscle-map"><div class="row between"><div class="page-kicker" style="margin:0">'+esc(modeLabels[mode].toUpperCase())+' · TARGETED TRAINING</div><button type="button" id="closeMuscleMap">Back</button></div><h1>Train your muscles.</h1><p>Tap the body map or select up to six muscle groups.</p><div class="muscle-figures">'+muscleFigure()+muscleFigure(true)+'</div><div class="row between"><small>Selected · '+groups.length+'/6</small><button type="button" class="textlink" id="clearMuscleMap">Clear all</button></div><div class="muscle-chips">'+Object.entries(muscleNames).map(([k,n])=>'<button type="button" data-muscle-toggle="'+k+'" aria-pressed="'+groups.includes(k)+'" class="'+(groups.includes(k)?'active':'')+'" '+(!muscleOptions()[k]?.length?'disabled title="Not available with your equipment"':'')+'>'+n+'</button>').join('')+'</div><label for="muscleDate">Workout date</label><select id="muscleDate">'+muscleDates().map(d=>'<option value="'+d+'" '+(d===date?'selected':'')+'>'+esc(d===today()?'Today · '+d:parse(d).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}))+'</option>').join('')+'</select><div class="program-banner"><div class="eyebrow">YOUR TARGETED WORKOUT</div><h2>'+(groups.length?groups.map(k=>muscleNames[k]).join(' · '):'Choose muscle groups')+'</h2><p>'+equipmentLabels[effectiveEquipment()]+' · '+ids.length+' exercises</p><small>Some exercises train supporting muscles too. Leave reps in reserve.</small></div>'+ids.map(id=>{const p=mode==='football'?{sets:E[id][1],reps:E[id][2]}:prescription(id,date,(parse(date).getDay()+6)%7);return '<div class="muscle-preview"><h3>'+esc(E[id][0])+'</h3><small>'+p.sets+' recommended sets · '+p.reps+' reps</small></div>'}).join('')+(locked?'<p class="notice">This date already has recorded training. Choose another date to preserve it.</p>':rest?'<p class="notice">This is a chosen rest day. Pick another date.</p>':'')+'<button type="button" class="primary full" id="startMuscleWorkout" '+(!ids.length||locked||rest?'disabled':'')+'>'+(date===today()?'Start targeted workout':'Plan targeted workout')+' →</button><small>Only this date changes; your usual weekly program stays saved. Bodyweight options may train some groups indirectly.</small></section>'
 }
 function openMuscleDate(d){offset=Math.floor((parse(d)-parse(dates(0)[0])+3600000)/604800000);day=(parse(d).getDay()+6)%7;followToday=d===today();focusChoice=null;pending=null;restEnd=0;tab='workouts'}
 function startMuscleWorkout(groups,d){
- if(mode!=='individual'||!account||!S.profile||!muscleDates().includes(d))throw Error('Choose an available Individual workout date.');
+ if(!account||!S.profile||!muscleDates().includes(d))throw Error('Choose an available workout date.');
+ if(S.restDays.includes((parse(d).getDay()+6)%7))throw Error('This is a chosen rest day. Pick another date or restore the day in Plan.');
  const ids=muscleWorkoutIds(groups);if(!ids.length)throw Error('Select at least one available muscle group.');
  if(S.plans[d]&&workoutStarted(S.plans[d]))throw Error('This date already has training recorded.');
  if(readinessFor(d)?.sore==='pain')throw Error('Training paused because pain was reported.');
  openMuscleDate(d);
- S.plans[d]={name:'Focus · '+groups.map(k=>muscleNames[k]).join(' + '),session:d+'-focus-'+Date.now(),ex:ids.map(make),finished:false,program:'individual',week:cycleWeek(d),sessionNumber:1,muscleFocus:[...groups],setCountConfirmed:false};
+ S.plans[d]={name:'Focus · '+groups.map(k=>muscleNames[k]).join(' + '),session:d+'-focus-'+Date.now(),ex:ids.map(make),finished:false,program:mode,week:cycleWeek(d),sessionNumber:1,muscleFocus:[...groups],setCountConfirmed:false};
  muscleMapOpen=false;score=null;msg=d===today()?'Targeted workout ready.':'Targeted workout planned for '+d+'.';save();return S.plans[d]
 }
 function muscleEntry(){return '<section class="muscle-entry"><div class="eyebrow">BUILD YOUR OWN SESSION</div><h2>Muscle focus</h2><p>Choose specific muscle groups on an interactive body map.</p><button type="button" class="full" id="openMuscleMap">Choose muscle groups →</button></section>'}
 const muscleHome=home;
 home=function(){
- if(mode==='individual'&&muscleMapOpen&&!programOpen&&!editing&&!recoveryOpen&&!checkinOpen)return muscleMapPage();
+ if(muscleMapOpen&&!programOpen&&!editing&&!recoveryOpen&&!checkinOpen)return muscleMapPage();
  const i=(new Date().getDay()+6)%7,p=S.plans[today()];let html;
- if(mode==='individual'&&p?.muscleFocus&&i<5&&S.schedule[i]){const old=S.schedule[i];try{S.schedule[i]={name:p.name,ex:p.ex.map(e=>e.id)};html=muscleHome()}finally{S.schedule[i]=old}}
+ if(p?.muscleFocus&&i<5&&S.schedule[i]){const old=S.schedule[i];try{S.schedule[i]={name:p.name,ex:p.ex.map(e=>e.id)};html=muscleHome()}finally{S.schedule[i]=old}}
  else html=muscleHome();
  if(mode!=='individual'||!account||!S.profile||editing||programOpen||recoveryOpen||checkinOpen)return html;
  const marker='<div class="elite-section"><h2>This week</h2>';return html.includes(marker)?html.replace(marker,muscleEntry()+marker):html+muscleEntry()
 };
 const muscleWorkouts=workouts;
-workouts=function(){const html=muscleWorkouts();if(mode!=='individual'||!account||!S.profile||baselinePage||checkinOpen||formSelected)return html;const p=day<5?plan():null;if(p?.muscleFocus)return '<div class="muscle-focus-label"><div class="eyebrow">TARGETED TRAINING</div><small>'+p.muscleFocus.map(k=>muscleNames[k]).join(' · ')+'</small></div>'+html;if(!p||!workoutStarted(p))return '<div class="row between muscle-focus-label"><small>Train a specific area</small><button type="button" class="textlink" id="openMuscleMap">Muscle map →</button></div>'+html;return html};
+workouts=function(){const html=muscleWorkouts();if(!account||!S.profile||baselinePage||checkinOpen||formSelected)return html;const p=day<5?plan():null;if(p?.muscleFocus)return '<div class="muscle-focus-label"><div class="eyebrow">TARGETED TRAINING</div><small>'+p.muscleFocus.map(k=>muscleNames[k]).join(' · ')+'</small></div>'+html;if(mode==='individual'&&(!p||!workoutStarted(p)))return '<div class="row between muscle-focus-label"><small>Train a specific area</small><button type="button" class="textlink" id="openMuscleMap">Muscle map →</button></div>'+html;return html};
 const muscleSchedule=schedule;
 schedule=function(){const html=muscleSchedule();if(mode!=='individual'||!S.profile)return html;const custom=Object.entries(S.plans).filter(([d,p])=>dates(0).includes(d)&&p.muscleFocus);return html+(custom.length?'<div class="program-banner"><div class="eyebrow">TARGETED SESSIONS THIS WEEK</div>'+custom.map(([d,p])=>'<div class="row between" style="padding:10px 0"><span>'+esc(d)+'<small style="display:block">'+esc(p.name)+'</small></span><button type="button" data-open-muscle-date="'+d+'">View</button></div>').join('')+'</div>':'')+muscleEntry()};
 app.addEventListener('click',ev=>{
  const hit=ev.target.closest('[data-muscle]'),b=ev.target.closest('button');
  if(b&&(b.dataset.tab||b.dataset.program||b.id==='openPrograms'||b.id==='localLogout'))muscleMapOpen=false;
- if(mode!=='individual'||!account||!S.profile)return;
+ if(!account||!S.profile)return;
  const key=hit?.dataset.muscle||b?.dataset.muscleToggle,action=b?.id;
  if(!key&&!['openMuscleMap','closeMuscleMap','clearMuscleMap','startMuscleWorkout'].includes(action)&&!b?.dataset.openMuscleDate)return;
  ev.preventDefault();ev.stopImmediatePropagation();
  try{
  if(key&&muscleMapOpen){if(!muscleOptions()[key]?.length)return;const sel=selectedMuscles();if(sel.includes(key))S.muscleSelection=sel.filter(k=>k!==key);else if(sel.length<6)S.muscleSelection=[...sel,key];else return;save()}
  else if(action==='openMuscleMap'){S.muscleDate=day<5&&muscleDates().includes(current())?current():muscleDates()[0];muscleMapOpen=true;tab='home';appScrollTo(0,0)}
- else if(action==='closeMuscleMap'){muscleMapOpen=false;tab='home';appScrollTo(0,0)}
+ else if(action==='closeMuscleMap'){muscleMapOpen=false;tab='schedule';appScrollTo(0,0)}
  else if(action==='clearMuscleMap')S.muscleSelection=[];
  else if(action==='startMuscleWorkout'){startMuscleWorkout(selectedMuscles(),muscleDate());appScrollTo(0,0)}
  else if(b?.dataset.openMuscleDate){muscleMapOpen=false;openMuscleDate(b.dataset.openMuscleDate);appScrollTo(0,0)}
  save();render()
  }catch(e){msg=e.message;render()}
 },true);
-app.addEventListener('change',ev=>{if(ev.target.id==='muscleDate'&&muscleMapOpen&&mode==='individual'){ev.stopImmediatePropagation();S.muscleDate=ev.target.value;save();render()}},true);
+app.addEventListener('change',ev=>{if(ev.target.id==='muscleDate'&&muscleMapOpen){ev.stopImmediatePropagation();S.muscleDate=ev.target.value;save();render()}},true);
 
 
 /* Calendar labels use actual training first, then the current schedule. */
@@ -2845,9 +2850,9 @@ schedule=function(){
  if(mode!=='football')return performancePlan();
  const ds=dates(0),base=defaults(),rows=base.map((d,i)=>{
   const rest=S.restDays.includes(i)||!d.ex.length,stored=S.plans[ds[i]],logs=S.history.filter(x=>x.date===ds[i]);
-  const planned=stored?.ex?.length&&workoutStarted(stored)?stored.ex:d.ex.map(id=>({id,sets:[]}));
+  const planned=stored?.ex?.length&&(stored.muscleFocus||workoutStarted(stored))?stored.ex:d.ex.map(id=>({id,sets:[]}));
   const done=stored?.finished?'Saved':logs.length?logs.length+' sets logged':rest?'Recovery':'Planned';
-  return '<section class="panel training-plan-card"><div class="row between"><div class="grow"><div class="eyebrow">'+weekdays[i]+' · '+esc(ds[i].slice(5).replace('-','/'))+'</div><h2>'+esc(rest?'Rest day':d.name)+'</h2><small>'+esc(done)+(rest?'':' · '+planned.length+' exercises')+'</small></div><button type="button" data-breakday="'+i+'" class="'+(rest?'primary':'')+'">'+(rest?'Restore':'Rest')+'</button></div>'+(!rest?'<details class="training-plan-details"><summary>Exercise breakdown</summary>'+planned.map(e=>{const id=e.id,done=e.sets.filter(z=>z.done).length;return '<div class="training-plan-ex"><div><b>'+esc(E[id][0])+'</b><small>'+esc(E[id][5])+'</small></div><span>'+ (e.skipped?'Skipped':done?done+'/'+e.sets.length+' logged':(e.sets.length||recommendedSetCount(id))+' × '+E[id][2])+'</span></div>'}).join('')+'</details><button type="button" class="full" data-plan-day="'+i+'">'+(stored?.finished?'View saved workout':logs.length?'Resume / view workout':'View workout')+' →</button>':'')+'</section>';
+  return '<section class="panel training-plan-card"><div class="row between"><div class="grow"><div class="eyebrow">'+weekdays[i]+' · '+esc(ds[i].slice(5).replace('-','/'))+'</div><h2>'+esc(rest?'Rest day':stored?.muscleFocus?stored.name:d.name)+'</h2><small>'+esc(done)+(rest?'':' · '+planned.length+' exercises')+'</small></div><button type="button" data-breakday="'+i+'" class="'+(rest?'primary':'')+'">'+(rest?'Restore':'Rest')+'</button></div>'+(!rest?'<details class="training-plan-details"><summary>Exercise breakdown</summary>'+planned.map(e=>{const id=e.id,done=e.sets.filter(z=>z.done).length;return '<div class="training-plan-ex"><div><b>'+esc(E[id][0])+'</b><small>'+esc(E[id][5])+'</small></div><span>'+ (e.skipped?'Skipped':done?done+'/'+e.sets.length+' logged':(e.sets.length||recommendedSetCount(id))+' × '+E[id][2])+'</span></div>'}).join('')+'</details><button type="button" class="full" data-plan-day="'+i+'">'+(stored?.finished?'View saved workout':logs.length?'Resume / view workout':'View workout')+' →</button>':'')+'</section>';
  }).join('');
  return '<div class="page-kicker">WEEKLY PROGRAM</div><h1>Schedule.</h1><p>Position-based training · '+(agilityEnabled()?'Speed &amp; agility on':'Speed &amp; agility off')+'. Keep rest days and stop if you feel pain.</p>'+rows+'<div class="panel"><div class="eyebrow">WEEKEND</div><h2>Recovery</h2><p>Saturday and Sunday are fixed rest days.</p></div><small>Recommended sets may differ from your saved set preferences. Rest-day changes preserve logged training.</small>';
 };
@@ -2914,6 +2919,116 @@ document.addEventListener('click',ev=>{
  tab='workouts';offset=0;day=i;followToday=current()===today();focusChoice=null;pending=null;score=null;restEnd=0;msg='';
  render();appScrollTo(0,0);
 },true);
+/* Targeted training in every program, with equipment-aware exercise choices. */
+const universalTargetSchedule=schedule;
+schedule=function(){
+ const html=universalTargetSchedule();
+ if(!account||!S.profile||mode==='individual')return html;
+ const targeted=Object.entries(S.plans).filter(([d,p])=>dates(0).includes(d)&&p.muscleFocus);
+ return muscleEntry()+html+(targeted.length?'<section class="program-banner"><div class="eyebrow">TARGETED SESSIONS THIS WEEK</div>'+targeted.map(([d,p])=>'<div class="row between"><span>'+esc(d)+'<small style="display:block">'+esc(p.name)+'</small></span><button type="button" data-open-muscle-date="'+esc(d)+'">View</button></div>').join('')+'</section>':'');
+};
+const universalTargetIds=muscleWorkoutIds;
+muscleWorkoutIds=function(groups){
+ const eq=muscleOptions(),ids=[],available=id=>gymAllowed(id)&&(!isAgilityDrill(id)||agilityEnabled());
+ for(const group of groups){
+  const id=(eq[group]||[]).find(v=>available(v)&&!ids.includes(v));
+  if(id&&ids.length<6)ids.push(id);
+ }
+ for(const group of groups){
+  const id=(eq[group]||[]).find(v=>available(v)&&!ids.includes(v));
+  if(id&&ids.length<6)ids.push(id);
+ }
+ return ids;
+};
+/* Recovery movement is intentionally light, optional and separate from logged sets. */
+const restMovementChoices=[
+ ['Easy walk','Walk slowly for 10–20 seconds in a clear space.'],
+ ['Ankle circles','Seated or standing supported, make 3 gentle circles each way.'],
+ ['Shoulder rolls','Do 5 slow, relaxed shoulder rolls without weights.'],
+ ['Hand open / close','Relax your grip; open and close your hands 5 times.'],
+ ['Slow breathing','Take 3–5 relaxed breaths; then continue resting.'],
+ ['Gentle ankle pumps','While seated, move your ankles up and down 5 times.']
+];
+function recoveryMovement(last,readiness,age){
+ if(!last)return restMovementChoices[4];
+ if(last.rpe==null||Number(last.rpe)>=8||age<13||readiness?.sore==='high'||readiness?.sore==='pain'||readiness?.energy==='low'||readiness?.energy==='verylow'||E[last.ex]?.[6]==='speed'||E[last.ex]?.[6]==='power')return ['Rest and breathe','Recover fully before your next set. No extra exercises needed.'];
+ const lower=(coachMuscleSets[last.ex]?.[0]||[]).some(k=>['quads','hamstrings','glutes','calves'].includes(k));
+ const pool=lower?[2,3,4]:[0,1,4,5];
+ return restMovementChoices[pool[(Math.max(1,Number(last.set)||1)-1)%pool.length]];
+}
+const baseRecoveryTick=tick;
+tick=function(){
+ baseRecoveryTick();
+ const el=$('timer');if(!el)return;
+ let note=el.querySelector('.rest-movement-note');
+ const show=!!restEnd&&restEnd>Date.now()&&tab==='workouts'&&account&&S.profile&&day<5&&S.preferences?.restMovement!==false;
+ if(!show){if(note)note.remove();return}
+ if(!note){note=document.createElement('div');note.className='rest-movement-note';el.append(note)}
+ const p=S.plans[current()],last=[...S.history].reverse().find(x=>x.session===p?.session&&x.date===current());
+ const [name,cue]=recoveryMovement(last,readinessFor(current()),Number(S.profile.age)||0);
+ const message='OPTIONAL · '+name+' — '+cue;
+ if(note.textContent!==message)note.textContent=message;
+};
+/* Supplemental image pack: separate keys in the existing offline image database. */
+const extraGuideIds=Object.keys(expandedExercises),extraGuidePhotos=new Map();
+let extraGuideBusy=false,extraGuideStatus='';
+async function loadExtraGuides(){
+ const db=await series4OpenDB();
+ try{
+  const rows=await new Promise((resolve,reject)=>{
+   const tx=db.transaction('images','readonly'),store=tx.objectStore('images'),out=[];
+   for(const id of extraGuideIds){const q=store.get('extra:'+id);q.onsuccess=()=>{if(q.result instanceof Blob)out.push([id,q.result])}}
+   tx.oncomplete=()=>resolve(out);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+  });
+  for(const url of extraGuidePhotos.values())URL.revokeObjectURL(url);
+  extraGuidePhotos.clear();for(const [id,blob] of rows)extraGuidePhotos.set(id,URL.createObjectURL(blob));
+  return rows.length;
+ }finally{db.close()}
+}
+async function installExtraGuides(file){
+ if(!file||extraGuideBusy)return;
+ extraGuideBusy=true;extraGuideStatus='Checking guide pack…';
+ const status=$('extraGuideStatus');if(status)status.textContent=extraGuideStatus;
+ try{
+  if(file.size>5_000_000)throw Error('Guide pack exceeds 5 MB.');
+  const pack=JSON.parse(await file.text());
+  if(pack.format!=='gridiron-expanded-exercise-guides'||pack.version!==1||!pack.images||Object.keys(pack.images).length!==extraGuideIds.length)throw Error('Choose gridiron-extra-guides.json.');
+  const rows=extraGuideIds.map(id=>{
+   const item=pack.images[id];
+   if(!item||typeof item.webp!=='string'||item.webp.length>500000||!(/^[A-Za-z0-9+/]+={0,2}$/).test(item.webp))throw Error('Missing guide: '+id);
+   const bytes=Uint8Array.from(atob(item.webp),c=>c.charCodeAt(0));
+   if(bytes.length<12||String.fromCharCode(...bytes.slice(0,4))!=='RIFF'||String.fromCharCode(...bytes.slice(8,12))!=='WEBP')throw Error('Invalid image: '+id);
+   return [id,new Blob([bytes],{type:'image/webp'})];
+  });
+  const db=await series4OpenDB();
+  try{await new Promise((resolve,reject)=>{const tx=db.transaction('images','readwrite'),store=tx.objectStore('images');for(const [id,blob] of rows)store.put(blob,'extra:'+id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}finally{db.close()}
+  const count=await loadExtraGuides();extraGuideStatus=count+' / '+extraGuideIds.length+' new exercise guides installed.';
+ }catch(e){extraGuideStatus='Could not install: '+(e.message||'Choose the pack again.')}
+ finally{extraGuideBusy=false;render()}
+}
+const priorExtraGuidePhoto=exercisePhoto;
+exercisePhoto=function(id){
+ const url=extraGuidePhotos.get(id);
+ if(url)return '<div class="extra-guide-pair"><img src="'+esc(url)+'" alt="'+esc(E[id][0])+' start and movement positions" decoding="async"><div class="phone-photo-labels"><span>01 · Setup</span><span>02 · Movement</span></div><small>AI-assisted reference · follow the written coaching cues.</small></div>';
+ if(!expandedExercises[id])return priorExtraGuidePhoto(id);
+ const item=expandedExercises[id];
+ return '<div class="panel"><div class="eyebrow">TECHNIQUE GUIDE</div><ol>'+item.steps.slice(1).map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol><small>Install the supplemental guide pack in Settings for matching images.</small></div>';
+};
+const universalTrainingProfile=profile;
+profile=function(){
+ const html=universalTrainingProfile();
+ if(!account||!S.profile||editing||programOpen||baselinePage||formSelected||formLibraryOpen||recoveryOpen||checkinOpen)return html;
+ const on=S.preferences?.restMovement!==false;
+ return html+'<section class="elite-settings-row"><div class="row between"><div class="grow"><h3>Between-set movement</h3><p>Optional gentle movement suggestions during your rest timer. Full rest after hard sets.</p></div><button type="button" id="toggleRestMovement" role="switch" aria-checked="'+on+'" class="'+(on?'primary':'')+'">'+(on?'ON':'OFF')+'</button></div></section><section class="elite-settings-row"><h3>New exercise images</h3><p>'+extraGuidePhotos.size+' / '+extraGuideIds.length+' supplemental guides installed. Install once; images remain available offline.</p><button type="button" class="full" id="importExtraGuides" '+(extraGuideBusy?'disabled':'')+'>Install new exercise images</button><input type="file" id="extraGuideFile" accept=".json,application/json" hidden><small id="extraGuideStatus" role="status">'+esc(extraGuideStatus||'Choose gridiron-extra-guides.json. Your original 35 guides and training history stay saved.')+'</small></section>';
+};
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('#toggleRestMovement,#importExtraGuides');if(!b||!account||!S.profile)return;
+ ev.preventDefault();ev.stopImmediatePropagation();
+ if(b.id==='importExtraGuides'){$('extraGuideFile')?.click();return}
+ S.preferences=S.preferences||{};S.preferences.restMovement=S.preferences.restMovement===false;save();render();
+},true);
+document.addEventListener('change',ev=>{if(ev.target.id==='extraGuideFile'){ev.stopImmediatePropagation();installExtraGuides(ev.target.files?.[0])}},true);
+loadExtraGuides().then(n=>{if(n&&account)render()}).catch(()=>{});
 jumpToday();applyLandingTab();
 render();setInterval(tick,500);
 </script></body></html>
