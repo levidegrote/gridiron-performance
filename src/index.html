@@ -677,11 +677,11 @@ html body .extra-guide-pair{min-width:0;width:100%;overflow:hidden}
 html body .extra-guide-pair img{display:block;width:100%;height:auto;border-radius:10px;object-fit:contain}
 html body .extra-guide-pair small{display:block;margin-top:4px;font-size:10px}
 /* Floating Liquid Glass navigation: the scrolling page continues behind the rounded dock. */
-html[data-workout-dock="true"] body main#app{grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);padding-bottom:0!important}
-html[data-workout-dock="true"] body .app-pinned-top{grid-row:1;grid-column:1;align-self:start}
+html[data-workout-dock="true"] body main#app{display:block;position:fixed!important;inset:0!important;overflow:hidden!important;padding:0!important;--shell-gutter:10px;--shell-top:max(8px,env(safe-area-inset-top,0px));--header-clearance:var(--shell-top)}
+html[data-workout-dock="true"] body .app-pinned-top{position:absolute!important;top:var(--shell-top);left:max(var(--shell-gutter),env(safe-area-inset-left,0px));right:max(var(--shell-gutter),env(safe-area-inset-right,0px));z-index:50;overflow:visible;transform:none!important;flex:none;touch-action:manipulation}
 html[data-workout-dock="true"] body .app-pinned-top>.reference-checkin-card{margin:0 0 8px}
-html[data-workout-dock="true"] body .workout-scroll-viewport{grid-row:2;grid-column:1;padding-bottom:calc(var(--floating-dock-clearance,90px) + 16px);scroll-padding-bottom:calc(var(--floating-dock-clearance,90px) + 16px)}
-html[data-workout-dock="true"] body .workout-dock-footer{grid-row:2;grid-column:1;align-self:end;justify-self:stretch;min-height:0;padding:0 0 max(8px,env(safe-area-inset-bottom,0px));background:transparent!important;box-shadow:none!important;pointer-events:none}
+html[data-workout-dock="true"] body .workout-scroll-viewport{position:absolute!important;top:var(--header-clearance);bottom:0;left:max(var(--shell-gutter),env(safe-area-inset-left,0px));right:max(var(--shell-gutter),env(safe-area-inset-right,0px));height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;isolation:isolate;padding-bottom:calc(var(--floating-dock-clearance,90px) + 16px);scroll-padding-bottom:calc(var(--floating-dock-clearance,90px) + 16px)}
+html[data-workout-dock="true"] body .workout-dock-footer{position:absolute!important;bottom:0;left:max(var(--shell-gutter),env(safe-area-inset-left,0px));right:max(var(--shell-gutter),env(safe-area-inset-right,0px));min-height:0;padding:0 0 max(8px,env(safe-area-inset-bottom,0px));background:transparent!important;box-shadow:none!important;pointer-events:none}
 html[data-workout-dock="true"] body .workout-dock-footer>*{pointer-events:auto}
 html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock.ui-island{isolation:isolate;background:transparent!important;border:1px solid var(--ui-line)!important;box-shadow:0 4px 18px #0003,inset 0 1px 0 #ffffff20!important;border-radius:999px;overflow:visible}
 html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock.ui-island::before{display:block;z-index:-1;border-radius:inherit;background:linear-gradient(150deg,#ffffff15,transparent 55%),rgba(30,23,43,.65);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%)}
@@ -2791,6 +2791,7 @@ render=function(){
  const dock=app.querySelector('nav.ui-dock');
  const active=!!dock&&dock.style.display!=='none'&&!dock.hidden&&!baselinePage;
  document.documentElement.dataset.workoutDock=String(active);
+ app.style.removeProperty('--header-clearance');
  if(!active)return;
  const viewport=document.createElement('div');viewport.className='workout-scroll-viewport';viewport.dataset.page=tab;
  const footer=document.createElement('div');footer.className='workout-dock-footer';
@@ -2813,9 +2814,15 @@ render=function(){
  footer.append(dock);
  app.prepend(top,viewport);app.append(footer);
  tick();
- const measureDock=()=>{if(!footer.isConnected)return;viewport.style.setProperty('--floating-dock-clearance',Math.ceil(footer.getBoundingClientRect().height)+'px')};
+ const measureDock=()=>{
+  if(!footer.isConnected||!top.isConnected)return;
+  const shell=app.getBoundingClientRect(),head=top.getBoundingClientRect();
+  // Reserve the exact measured header height; never put it inside the scroll pane.
+  app.style.setProperty('--header-clearance',Math.max(0,Math.ceil(head.bottom-shell.top))+'px');
+  viewport.style.setProperty('--floating-dock-clearance',Math.ceil(footer.getBoundingClientRect().height)+'px');
+ };
  measureDock();
- if(typeof ResizeObserver!=='undefined'){floatingDockObserver=new ResizeObserver(measureDock);floatingDockObserver.observe(footer)}
+ if(typeof ResizeObserver!=='undefined'){floatingDockObserver=new ResizeObserver(measureDock);floatingDockObserver.observe(top);floatingDockObserver.observe(footer);floatingDockObserver.observe(app)}
  viewport.scrollTop=previousTop;
  requestAnimationFrame(()=>{measureDock();uiSnapDock();uiSampleBackdrop()});
 };
