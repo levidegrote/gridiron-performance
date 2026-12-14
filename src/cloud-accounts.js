@@ -59,10 +59,12 @@ async function enterCloud(user,copy=null){
  conflicts.clear();
  let copied=false,copyBlocked=false;
  if(copy&&Object.keys(copy).length){
-  const hasCache=MODES.some(m=>localStorage.getItem(dataKey(id,m))!==null);
-  if(rows.size||hasCache)copyBlocked=true;
+  const meaningful=v=>validState(v)&&!!(v.profile||v.history.length||Object.keys(v.plans).length);
+  const hasCache=MODES.some(m=>meaningful(storedJSON(dataKey(id,m),null)));
+  const hasRemote=[...rows.values()].some(row=>meaningful(row.state));
+  if(hasRemote||hasCache)copyBlocked=true;
   else{
-   for(const [m,v] of Object.entries(copy)){localStorage.setItem(dataKey(id,m),JSON.stringify(v));writeMeta(id,m,{revision:0,dirty:true})}
+   for(const [m,v] of Object.entries(copy)){localStorage.setItem(dataKey(id,m),JSON.stringify(v));writeMeta(id,m,{revision:Number(rows.get(m)?.revision||0),dirty:true})}
    copied=true;
   }
  }
@@ -102,9 +104,10 @@ function scheduleSync(){
 }
 async function syncCloud(pull=false){
  if(!cloudAccount()||!cloudReady||cloudBusy)return false;
- const id=cloudId,c=await getClient();cloudBusy=true;
+ const id=cloudId;cloudBusy=true;
  let reload=false;
  try{
+  const c=await getClient();
   const {data:sessionData,error:sessionError}=await c.auth.getSession();
   if(sessionError||sessionData?.session?.user?.id!==id)throw Error('Sign in again to sync.');
   const rows=await remoteRows(c,id);
