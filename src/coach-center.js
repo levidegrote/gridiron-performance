@@ -3,12 +3,12 @@
 'use strict';
 const C=window.GridironCloud;if(!C)return;
 const T={coach:'gridiron_coaches',link:'gridiron_coach_links',assignment:'gridiron_coach_assignments',progress:'gridiron_coach_progress'};
-let dialog=null,owner='',links=[],incoming=[],registered=null,roster=[],reports=[],assigned=[],selected='',coachDate='',draft=[],view='athlete',busy=false,loading=false,notice='',shareTimer=null,shareFingerprint=new Map(),lastRefresh=0;
+let dialog=null,owner='',links=[],incoming=[],registered=null,roster=[],reports=[],assigned=[],selected='',coachDate='',draft=[],draftTitle='',view='athlete',busy=false,loading=false,notice='',shareTimer=null,shareFingerprint=new Map(),lastRefresh=0;
 const mine=()=>C.active()&&account?.id?.startsWith('cloud-')?account.id.slice(6):'';
 const clean=(v,n)=>String(v||'').trim().slice(0,n);
 const uuid=v=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 const weekday=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(parse(d).getTime())&&dateStr(parse(d))===d&&[1,2,3,4,5].includes(parse(d).getDay());
-const own=()=>{const id=mine();if(id!==owner){owner=id;links=[];incoming=[];registered=null;roster=[];reports=[];assigned=[];selected='';draft=[];shareFingerprint.clear();lastRefresh=0;if(dialog?.open)dialog.close()}return id};
+const own=()=>{const id=mine();if(id!==owner){owner=id;links=[];incoming=[];registered=null;roster=[];reports=[];assigned=[];selected='';draft=[];draftTitle='';coachDate='';shareFingerprint.clear();lastRefresh=0;if(dialog?.open)dialog.close()}return id};
 const rowKey=l=>l.athlete_id+'|'+l.program;
 const result=async q=>{const r=await q;if(r.error)throw r.error;return r.data};
 const authorized=async()=>{const id=own();if(!id)throw Error('Sign in with an online account first.');const a=await C.access();if(a.userId!==id||mine()!==id)throw Error('Account changed.');return a};
@@ -63,9 +63,9 @@ async function refreshData({show=false}={}){
 }
 const selectedLink=()=>roster.find(l=>rowKey(l)===selected);
 function loadDraft(){
- const l=selectedLink();if(!coachDate)coachDate=dates(0).find(d=>d>=today())||muscleDates()[0];
+ const l=selectedLink();if(!weekday(coachDate)||coachDate<today())coachDate=dates(0).find(d=>d>=today())||muscleDates()[0];
  const a=l&&assigned.find(x=>x.athlete_id===l.athlete_id&&x.program===l.program&&x.workout_date===coachDate);
- draft=a?.exercises?.map(x=>({...x}))||[];
+ draft=a?.exercises?.map(x=>({...x}))||[];draftTitle=a?.title||'';
 }
 function makeRow(e,i){
  return '<div class="coach-ex-row"><label>Exercise<select data-coach-id="'+i+'">'+exerciseIds().map(id=>'<option value="'+esc(id)+'" '+(e.id===id?'selected':'')+'>'+esc(E[id][0])+'</option>').join('')+'</select></label><label>Sets<input data-coach-sets="'+i+'" type="number" min="1" max="5" value="'+e.sets+'"></label><label>Reps<input data-coach-reps="'+i+'" type="number" min="1" max="20" value="'+e.reps+'"></label><button data-coach-remove="'+i+'" aria-label="Remove exercise">×</button></div>';
@@ -76,7 +76,7 @@ function coachBody(){
  const report=l&&reports.find(x=>x.athlete_id===l.athlete_id&&x.program===l.program);
  const logs=Array.isArray(report?.logs)?report.logs:[],days=new Set(logs.map(x=>x.date)).size;
  const week=Array.from({length:5},(_,i)=>{const d=parse(coachDate);d.setDate(d.getDate()-(d.getDay()+6)%7+i);return dateStr(d)});
- return '<div class="panel"><div class="eyebrow">YOUR COACH CODE</div><h3>'+esc(registered.display_name)+'</h3><p>Give this code directly to an athlete you coach. They must choose to connect and share their logs.</p><input readonly id="coachCode" value="'+esc(owner)+'"><button class="full" data-coach-act="copy">Copy code</button></div><div class="panel"><h3>Athletes · '+roster.length+'</h3>'+(!roster.length?'<p>No athletes connected yet.</p>':'<label>Select athlete<select id="coachAthlete">'+roster.map(x=>'<option value="'+esc(rowKey(x))+'" '+(selected===rowKey(x)?'selected':'')+'>'+esc(x.athlete_name+' · '+modeLabels[x.program])+'</option>').join('')+'</select></label><button class="full" data-coach-act="removeAthlete">Disconnect athlete</button>')+'</div>'+(!l?'':'<div class="panel"><div class="eyebrow">WEEKLY TRAINING PLAN</div><h3>Assign workouts</h3><label>Workout date<input type="date" id="coachDate" min="'+today()+'" value="'+esc(coachDate)+'"></label><div class="coach-week">'+week.map((d,i)=>{const item=assigned.find(x=>x.athlete_id===l.athlete_id&&x.program===l.program&&x.workout_date===d);return '<button data-coach-date="'+d+'" '+(d<today()?'disabled':'')+' class="'+(coachDate===d?'active':'')+'">'+weekdays[i].slice(0,3)+'<small>'+d.slice(8)+'</small><small>'+ (item?(item.exercises.length?'Set':'Rest'):'—')+'</small></button>'}).join('')+'</div><label>Session name<input id="coachTitle" maxlength="80" value="'+esc(a?.title||(draft.length?'Coach workout':'Coach rest day'))+'"></label><div id="coachDraft">'+draft.map(makeRow).join('')+'</div><button class="full" data-coach-act="addExercise" '+(draft.length>=8?'disabled':'')+'>+ Add exercise</button><button class="primary full" data-coach-act="assign">'+(draft.length?'Publish workout':'Assign rest day')+'</button>'+(a?'<button class="full" data-coach-act="cancelAssignment">Remove assignment</button>':'')+'<small>Use supervised, age-appropriate loads. Athletes choose safe loads; no forced max attempts. Empty workout = rest day.</small></div><div class="panel"><div class="eyebrow">SHARED TRAINING LOG</div><h3>'+esc(l.athlete_name)+'</h3><div class="row between"><span><b>'+logs.length+'</b> sets</span><span><b>'+days+'</b> days</span></div><small>Last 30 days, since athlete joined. Up to 500 most recent sets.</small>'+ (report?'<small> · Updated '+esc(new Date(report.updated_at).toLocaleString())+'</small>':'')+(logs.length?'<div class="coach-log">'+[...logs].reverse().map(x=>'<div class="training-plan-ex"><div><b>'+esc(x.exercise)+'</b><small>'+esc(x.date)+' · Set '+esc(x.set)+'</small></div><span>'+esc(x.weight)+' lb × '+esc(x.reps)+'</span></div>').join('')+'</div>':'<p>No shared sets yet.</p>')+'</div>');
+ return '<div class="panel"><div class="eyebrow">YOUR COACH CODE</div><h3>'+esc(registered.display_name)+'</h3><p>Give this code directly to an athlete you coach. They must choose to connect and share their logs.</p><input readonly id="coachCode" value="'+esc(owner)+'"><button class="full" data-coach-act="copy">Copy code</button></div><div class="panel"><h3>Athletes · '+roster.length+'</h3>'+(!roster.length?'<p>No athletes connected yet.</p>':'<label>Select athlete<select id="coachAthlete">'+roster.map(x=>'<option value="'+esc(rowKey(x))+'" '+(selected===rowKey(x)?'selected':'')+'>'+esc(x.athlete_name+' · '+modeLabels[x.program])+'</option>').join('')+'</select></label><button class="full" data-coach-act="removeAthlete">Disconnect athlete</button>')+'</div>'+(!l?'':'<div class="panel"><div class="eyebrow">WEEKLY TRAINING PLAN</div><h3>Assign workouts</h3><label>Workout date<input type="date" id="coachDate" min="'+today()+'" value="'+esc(coachDate)+'"></label><div class="coach-week">'+week.map((d,i)=>{const item=assigned.find(x=>x.athlete_id===l.athlete_id&&x.program===l.program&&x.workout_date===d);return '<button data-coach-date="'+d+'" '+(d<today()?'disabled':'')+' class="'+(coachDate===d?'active':'')+'">'+weekdays[i].slice(0,3)+'<small>'+d.slice(8)+'</small><small>'+ (item?(item.exercises.length?'Set':'Rest'):'—')+'</small></button>'}).join('')+'</div><label>Session name<input id="coachTitle" maxlength="80" value="'+esc(draftTitle||(draft.length?'Coach workout':'Coach rest day'))+'"></label><div id="coachDraft">'+draft.map(makeRow).join('')+'</div><button class="full" data-coach-act="addExercise" '+(draft.length>=8?'disabled':'')+'>+ Add exercise</button><button class="primary full" data-coach-act="assign">'+(draft.length?'Publish workout':'Assign rest day')+'</button>'+(a?'<button class="full" data-coach-act="cancelAssignment">Remove assignment</button>':'')+'<small>Use supervised, age-appropriate loads. Athletes choose safe loads; no forced max attempts. Empty workout = rest day.</small></div><div class="panel"><div class="eyebrow">SHARED TRAINING LOG</div><h3>'+esc(l.athlete_name)+'</h3><div class="row between"><span><b>'+logs.length+'</b> sets</span><span><b>'+days+'</b> days</span></div><small>Last 30 days, since athlete joined. Up to 500 most recent sets.</small>'+ (report?'<small> · Updated '+esc(new Date(report.updated_at).toLocaleString())+'</small>':'')+(logs.length?'<div class="coach-log">'+[...logs].reverse().map(x=>'<div class="training-plan-ex"><div><b>'+esc(x.exercise)+'</b><small>'+esc(x.date)+' · Set '+esc(x.set)+'</small></div><span>'+esc(x.weight)+' lb × '+esc(x.reps)+'</span></div>').join('')+'</div>':'<p>No shared sets yet.</p>')+'</div>');
 }
 function athleteBody(){
  const link=links.find(x=>x.athlete_id===owner&&x.program===mode);
@@ -89,6 +89,7 @@ function draw(){
 }
 function readDraft(){
  if(!dialog?.open)return;
+ draftTitle=dialog.querySelector('#coachTitle')?.value||draftTitle;
  draft=draft.map((e,i)=>({id:dialog.querySelector('[data-coach-id="'+i+'"]')?.value||e.id,sets:Number(dialog.querySelector('[data-coach-sets="'+i+'"]')?.value??e.sets),reps:Number(dialog.querySelector('[data-coach-reps="'+i+'"]')?.value??e.reps)}));
 }
 function applyAssignment(a){
@@ -115,7 +116,7 @@ async function handle(act,b){
  if(busy)return;
  if(act==='close'){dialog.close();return}
  if(act==='athlete'||act==='coach'){view=act;notice='';draw();return}
- if(act==='refresh'){notice='Refreshing…';draw();await refreshData({show:true});status('Updated.');return}
+ if(act==='refresh'){notice='Refreshing…';draw();await refreshData({show:true});if(notice==='Refreshing…')status('Updated.');return}
  if(act==='copy'){try{await navigator.clipboard.writeText(owner);status('Coach code copied.')}catch(e){dialog.querySelector('#coachCode')?.select();status('Select and copy the code.')}return}
  if(act==='addExercise'){readDraft();if(draft.length<8){const id=exerciseIds().find(id=>!draft.some(e=>e.id===id));if(id)draft.push({id,sets:2,reps:8})}draw();return}
  if(b.dataset.coachRemove!==undefined){readDraft();draft.splice(Number(b.dataset.coachRemove),1);draw();return}
@@ -156,8 +157,9 @@ function open(){
  if(!own()){alert('Sign in with an online account to use coaching.');return}
  if(!dialog){dialog=document.createElement('dialog');dialog.className='coach-dialog';document.body.append(dialog);
   dialog.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;handle(b.dataset.coachAct||'',b)});
-  dialog.addEventListener('change',e=>{if(e.target.id==='coachAthlete'){selected=e.target.value;loadDraft();draw()}else if(e.target.id==='coachDate'){coachDate=e.target.value;loadDraft();draw()}});
+  dialog.addEventListener('change',e=>{if(e.target.id==='coachAthlete'){selected=e.target.value;loadDraft();draw()}else if(e.target.id==='coachDate'){if(!weekday(e.target.value)||e.target.value<today()){status('Select today or a future weekday.');e.target.value=coachDate;return}coachDate=e.target.value;loadDraft();draw()}});
  }
+ if(!weekday(coachDate)||coachDate<today())loadDraft();
  notice='Loading coach center…';dialog.showModal();draw();refreshData({show:true}).then(()=>{if(dialog.open&&notice==='Loading coach center…')status('Ready.')});
 }
 const entry=()=>'<section class="panel coach-entry"><div class="eyebrow">TEAM TRAINING</div><h3>Coach center</h3><p>'+(C.active()?'Manage athletes, view assignments and share training logs.':'Sign in online to connect with a coach.')+'</p><button class="primary full" data-open-coach>Open coach center →</button></section>';
