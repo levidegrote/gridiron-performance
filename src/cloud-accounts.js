@@ -252,6 +252,12 @@ document.addEventListener('click',ev=>{
  if(b.id==='cloudDownload'){downloadSnapshot();return}
  if(b.id==='cloudUseRemote')useCloudCopy();
 },true);
+// Authenticated bridge for coach features; never exposes administrative credentials.
+window.GridironCloud=Object.freeze({
+ async access(){if(!cloudAccount()||!cloudReady)throw Error('Sign in to your online account first.');const c=await getClient();const user=await authenticatedUser(c);if(user.id!==cloudId||!cloudAccount())throw Error('Account changed.');return {client:c,userId:user.id}},
+ active:()=>cloudAccount()&&cloudReady,
+ sync:()=>syncCloud(true)
+});
 window.addEventListener('online',()=>{if(cloudAccount())scheduleSync()});
 window.addEventListener('focus',()=>{if(cloudAccount()&&!dialog?.open&&!dlg.open&&!pending&&!document.activeElement?.matches('input,select,textarea'))syncCloud(true).catch(()=>{})});
 const css=document.createElement('style');css.textContent='.cloud-auth-dialog{width:min(94vw,440px);max-height:85dvh;overflow:auto;padding:16px;background:var(--ui-surface,#1b1727);color:var(--ui-ink,#fff);border:1px solid var(--ui-line,#a681cf);border-radius:22px}.cloud-auth-dialog::backdrop{background:#000a}.cloud-dialog-content h2{margin:4px 0 10px}.cloud-dialog-content label{display:block}.cloud-dialog-content .cloud-migrate{display:flex;gap:8px;align-items:start;font-size:12px;line-height:1.5;margin:12px 0}.cloud-migrate input{flex:0 0 18px;width:18px;height:18px}.cloud-auth-switch>button{flex:1}.cloud-entry{margin:12px 0}.cloud-auth-dialog #cloudAuthStatus{min-height:1em;overflow-wrap:anywhere}';document.head.append(css);
