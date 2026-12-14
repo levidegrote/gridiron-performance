@@ -676,22 +676,22 @@ html body .rest-movement-note{border-top:1px solid var(--ui-line);margin-top:6px
 html body .extra-guide-pair{min-width:0;width:100%;overflow:hidden}
 html body .extra-guide-pair img{display:block;width:100%;height:auto;border-radius:10px;object-fit:contain}
 html body .extra-guide-pair small{display:block;margin-top:4px;font-size:10px}
-/* Transparent tab strip: selection is indicated by icon and label color only. */
-html body nav.ui-dock.ui-island{background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html body nav.ui-dock.ui-island::before,html body nav.ui-dock.ui-island::after{display:none!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
-html body .workout-dock-footer{background:transparent!important;box-shadow:none!important}
-html body nav.ui-dock.ui-island button{color:var(--ui-ink)!important}
-html body nav.ui-dock.ui-island button.active,html body nav.ui-dock.ui-island button.ui-preview{color:var(--ui-glass-accent)!important}
-html body nav.ui-dock.ui-island.ui-dragging button.active:not(.ui-preview){color:var(--ui-ink)!important}
-/* All elements of the top section remain outside the scrolling viewport. */
-html[data-workout-dock="true"] body .app-pinned-top{grid-row:1;align-self:start}
-html[data-workout-dock="true"] body .workout-scroll-viewport{grid-row:2}
-html[data-workout-dock="true"] body .workout-dock-footer{grid-row:3}
+/* Floating Liquid Glass navigation: the scrolling page continues behind the rounded dock. */
+html[data-workout-dock="true"] body main#app{grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);padding-bottom:0!important}
+html[data-workout-dock="true"] body .app-pinned-top{grid-row:1;grid-column:1;align-self:start}
 html[data-workout-dock="true"] body .app-pinned-top>.reference-checkin-card{margin:0 0 8px}
-html body nav.ui-dock.ui-island .ui-selection{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;opacity:0!important}
-html body nav.ui-dock.ui-island button,html body nav.ui-dock.ui-island button.active,html body nav.ui-dock.ui-island button.ui-preview{background:none!important;box-shadow:none!important;border-color:transparent!important}
-html body nav.ui-dock.ui-island button::before,html body nav.ui-dock.ui-island button::after{display:none!important}
-html body nav.ui-dock.ui-island button:focus-visible{outline:2px solid var(--ui-accent);outline-offset:-3px}
+html[data-workout-dock="true"] body .workout-scroll-viewport{grid-row:2;grid-column:1;padding-bottom:calc(var(--floating-dock-clearance,90px) + 16px);scroll-padding-bottom:calc(var(--floating-dock-clearance,90px) + 16px)}
+html[data-workout-dock="true"] body .workout-dock-footer{grid-row:2;grid-column:1;align-self:end;justify-self:stretch;min-height:0;padding:0 0 max(8px,env(safe-area-inset-bottom,0px));background:transparent!important;box-shadow:none!important;pointer-events:none}
+html[data-workout-dock="true"] body .workout-dock-footer>*{pointer-events:auto}
+html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock.ui-island{isolation:isolate;background:transparent!important;border:1px solid var(--ui-line)!important;box-shadow:0 4px 18px #0003,inset 0 1px 0 #ffffff20!important;border-radius:999px;overflow:visible}
+html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock.ui-island::before{display:block;z-index:-1;border-radius:inherit;background:linear-gradient(150deg,#ffffff15,transparent 55%),rgba(30,23,43,.65);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%)}
+html[data-ui-theme="light"][data-workout-dock="true"] body .workout-dock-footer nav.ui-dock.ui-island::before{background:linear-gradient(150deg,#ffffff66,transparent 55%),rgba(246,239,252,.7)}
+html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock.ui-island::after{display:block}
+html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button{color:var(--ui-ink)!important}
+html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button.active,html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button.ui-preview{color:var(--ui-glass-accent)!important}
+html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock.ui-dragging button.active:not(.ui-preview){color:var(--ui-ink)!important}
+html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock button:focus-visible{outline:2px solid var(--ui-accent);outline-offset:-3px}
+@media(prefers-reduced-transparency:reduce){html[data-workout-dock="true"] body .workout-dock-footer nav.ui-dock.ui-island::before{background:var(--ui-surface);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 </style></head><body><svg class="ui-optics-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs><filter id="uiGlassRefraction" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .034" numOctaves="1" seed="11" result="field"/><feDisplacementMap in="SourceGraphic" in2="field" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><main id="app"><header><b style="font-size:24px">GRIDIRON<span class="accent">.</span></b><div class="eyebrow">FOOTBALL PERFORMANCE</div></header><h1>Open Gridiron Performance</h1><section class="panel"><p>This preview cannot run the interactive workout app unless JavaScript is enabled.</p><p>Save the HTML file and open it in a browser or an HTML viewer that supports JavaScript. On iPhone, the Files preview may not support interactive HTML.</p><p>All workout features are included in this file. If this message remains visible in a JavaScript-enabled browser, the app could not start.</p></section></main><dialog id="feedback"></dialog><script src="./forms/athletes/index.js"></script><script src="./forms/series4/index.js"></script><script>
 if(window.navigator?.standalone===true)document.documentElement.classList.add('ios-standalone');
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios-device');
@@ -2782,7 +2782,9 @@ function appScrollTo(...args){
  window.scrollTo(...args);
 }
 const workoutDockRender=render;
+let floatingDockObserver=null;
 render=function(){
+ if(floatingDockObserver){floatingDockObserver.disconnect();floatingDockObserver=null}
  const previous=app.querySelector('.workout-scroll-viewport');
  const previousTop=previous?.dataset.page===tab?previous.scrollTop:0;
  workoutDockRender();
@@ -2811,8 +2813,11 @@ render=function(){
  footer.append(dock);
  app.prepend(top,viewport);app.append(footer);
  tick();
+ const measureDock=()=>{if(!footer.isConnected)return;viewport.style.setProperty('--floating-dock-clearance',Math.ceil(footer.getBoundingClientRect().height)+'px')};
+ measureDock();
+ if(typeof ResizeObserver!=='undefined'){floatingDockObserver=new ResizeObserver(measureDock);floatingDockObserver.observe(footer)}
  viewport.scrollTop=previousTop;
- requestAnimationFrame(()=>{uiSnapDock();uiSampleBackdrop()});
+ requestAnimationFrame(()=>{measureDock();uiSnapDock();uiSampleBackdrop()});
 };
 
 /* Register expanded guides without pretending a matching Series 4 poster exists. */
